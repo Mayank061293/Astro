@@ -1,0 +1,312 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/adminUsers/$(request.auth.uid))
+        && get(/databases/$(database)/documents/adminUsers/$(request.auth.uid)).data.role == 'owner'
+        && get(/databases/$(database)/documents/adminUsers/$(request.auth.uid)).data.status == 'active';
+    }
+
+    function hasOnly(keys) {
+      return request.resource.data.keys().hasOnly(keys);
+    }
+
+    function isSmallString(value, maxLength) {
+      return value is string && value.size() <= maxLength;
+    }
+
+    function optionalSmallString(field, maxLength) {
+      return !(field in request.resource.data)
+        || request.resource.data[field] == null
+        || isSmallString(request.resource.data[field], maxLength);
+    }
+
+    function validAmount(value) {
+      return value is number && value > 0 && value <= 10000000;
+    }
+
+    function validPaymentRequestCreate() {
+      return hasOnly([
+        'clientId', 'clientName', 'clientPhone', 'clientEmail', 'amount',
+        'currency', 'description', 'paymentMethod', 'token', 'status', 'qrOnly', 'createdAt', 'updatedAt'
+      ])
+      && isSmallString(request.resource.data.clientId, 80)
+      && optionalSmallString('clientName', 120)
+      && optionalSmallString('clientPhone', 30)
+      && optionalSmallString('clientEmail', 120)
+      && request.resource.data.amount is number
+      && request.resource.data.amount >= 0
+      && request.resource.data.amount <= 10000000
+      && request.resource.data.currency == 'INR'
+      && isSmallString(request.resource.data.description, 240)
+      && (!('paymentMethod' in request.resource.data) || request.resource.data.paymentMethod in ['idfc', 'kotak'])
+      && isSmallString(request.resource.data.token, 80)
+      && request.resource.data.status in ['pending', 'qr-shared']
+      && (!('qrOnly' in request.resource.data) || request.resource.data.qrOnly is bool);
+    }
+
+    function validPublicClientWrite() {
+      return request.resource.data.size() <= 40
+        && request.resource.data.requestSource == 'client-details-form'
+        && isSmallString(request.resource.data.fullName, 160)
+        && (!('folderSafeName' in request.resource.data) || isSmallString(request.resource.data.folderSafeName, 180))
+        && (!('email' in request.resource.data) || request.resource.data.email == '' || isSmallString(request.resource.data.email, 160))
+        && (!('city' in request.resource.data) || request.resource.data.city == '' || isSmallString(request.resource.data.city, 120))
+        && (!('state' in request.resource.data) || request.resource.data.state == '' || isSmallString(request.resource.data.state, 120))
+        && (!('country' in request.resource.data) || request.resource.data.country == '' || isSmallString(request.resource.data.country, 120))
+        && (!('notes' in request.resource.data) || request.resource.data.notes == '' || isSmallString(request.resource.data.notes, 3000));
+    }
+
+    function validRegistrationNotificationCreate() {
+      return request.resource.data.size() <= 20
+        && request.resource.data.type == 'registrationApproval'
+        && request.resource.data.status == 'Unread'
+        && isSmallString(request.resource.data.title, 160)
+        && isSmallString(request.resource.data.message, 500)
+        && isSmallString(request.resource.data.clientName, 160);
+    }
+
+    function validServiceRequestNotificationCreate() {
+      return request.resource.data.size() <= 20
+        && request.resource.data.type == 'serviceRequest'
+        && request.resource.data.status == 'Unread'
+        && isSmallString(request.resource.data.title, 160)
+        && isSmallString(request.resource.data.message, 500)
+        && isSmallString(request.resource.data.clientName, 160);
+    }
+
+    function validPaymentRequestPaidUpdate() {
+      return resource.data.status == 'pending'
+        && request.resource.data.status == 'paid'
+        && request.resource.data.token == resource.data.token
+        && request.resource.data.clientId == resource.data.clientId
+        && request.resource.data.amount == resource.data.amount
+        && request.resource.data.currency == resource.data.currency
+        && isSmallString(request.resource.data.transactionId, 80)
+        && isSmallString(request.resource.data.receiptNumber, 80)
+        && optionalSmallString('paymentMethod', 40)
+        && optionalSmallString('paymentMethodLabel', 80)
+        && optionalSmallString('upiId', 80)
+        && optionalSmallString('payerName', 120);
+    }
+
+    match /registrationRequests/{requestId} {
+      allow create: if request.resource.data.size() <= 25;
+      allow read, delete: if signedIn();
+      allow update: if signedIn()
+        || (
+          resource.data.requestSource == 'client-details-form'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['photoURL'])
+          && isSmallString(request.resource.data.photoURL, 1200)
+        );
+    }
+
+    match /notifications/{notificationId} {
+      allow create: if (signedIn() && request.resource.data.size() <= 20)
+        || validRegistrationNotificationCreate()
+        || validServiceRequestNotificationCreate();
+      allow read, update, delete: if signedIn();
+    }
+
+    match /adminUsers/{adminUid} {
+      allow read: if (signedIn() && request.auth.uid == adminUid) || isOwner();
+      allow create: if signedIn()
+        && (request.auth.uid == adminUid || isOwner())
+        && request.resource.data.size() <= 8
+        && request.resource.data.uid == adminUid
+        && request.resource.data.role in ['owner', 'admin', 'accountant', 'assistant']
+        && optionalSmallString('email', 180)
+        && optionalSmallString('displayName', 120)
+        && optionalSmallString('status', 40);
+      allow update: if (
+          signedIn()
+          && request.auth.uid == adminUid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+          && optionalSmallString('displayName', 120)
+        ) || (
+          isOwner()
+          && request.resource.data.size() <= 8
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.role in ['owner', 'admin', 'accountant', 'assistant']
+          && optionalSmallString('email', 180)
+          && optionalSmallString('displayName', 120)
+          && optionalSmallString('status', 40)
+        );
+      allow delete: if isOwner() && adminUid != request.auth.uid;
+    }
+
+    match /clients/{clientId} {
+      allow read: if signedIn();
+      allow create: if (signedIn() && request.resource.data.size() <= 80)
+        || validPublicClientWrite();
+      allow update: if (signedIn() && request.resource.data.size() <= 80)
+        || (
+          resource.data.requestSource == 'client-details-form'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['photoURL'])
+          && isSmallString(request.resource.data.photoURL, 1200)
+        );
+      allow delete: if signedIn();
+    }
+
+    match /tasks/{taskId} {
+      allow read: if signedIn();
+      allow create: if (signedIn() && request.resource.data.size() <= 40)
+        || (
+          request.resource.data.size() <= 40
+          && request.resource.data.requestSource == 'public-service-form'
+          && isSmallString(request.resource.data.clientName, 160)
+          && request.resource.data.taskType in ['Astrological Consultation', 'Matchmaking']
+          && request.resource.data.status == 'Pending'
+          && request.resource.data.paymentStatus == 'Pending'
+        );
+      allow update: if signedIn() && request.resource.data.size() <= 40;
+      allow delete: if signedIn();
+    }
+
+    match /matchMakingReports/{reportId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.resource.data.size() <= 80;
+      allow delete: if signedIn();
+    }
+
+    match /serviceRequests/{requestId} {
+      allow create: if request.resource.data.size() <= 40
+        && request.resource.data.requestSource == 'public-service-form'
+        && isSmallString(request.resource.data.clientName, 160)
+        && isSmallString(request.resource.data.clientPhone, 40)
+        && optionalSmallString('clientEmail', 180)
+        && request.resource.data.serviceMode in ['consultation', 'matchmaking']
+        && request.resource.data.serviceType in ['Astrological Consultation', 'Match Making'];
+      allow read, update, delete: if signedIn();
+    }
+
+    match /fileAudioLinks/{linkId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.resource.data.size() <= 30;
+      allow delete: if signedIn();
+    }
+
+    match /portalLinks/{tokenId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.resource.data.size() <= 20;
+      allow delete: if signedIn();
+    }
+
+    match /astroOfficeImports/{importId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.resource.data.size() <= 80;
+      allow delete: if signedIn();
+    }
+
+    match /invoices/{invoiceId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && request.resource.data.size() <= 80
+        && (!('amount' in request.resource.data) || validAmount(request.resource.data.amount))
+        && (!('finalAmount' in request.resource.data) || request.resource.data.finalAmount is number)
+        && (!('billAmount' in request.resource.data) || request.resource.data.billAmount is number)
+        && (!('outstandingAmount' in request.resource.data) || request.resource.data.outstandingAmount is number)
+        && (!('balance' in request.resource.data) || request.resource.data.balance is number)
+        && (!('paidAmount' in request.resource.data) || request.resource.data.paidAmount is number);
+      allow delete: if false;
+    }
+
+    match /customers/{customerId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.resource.data.size() <= 80;
+      allow delete: if false;
+    }
+
+    match /kundli_requests/{requestId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.resource.data.size() <= 80;
+      allow delete: if false;
+    }
+
+    match /kundli_reports/{reportId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.resource.data.size() <= 80;
+      allow delete: if false;
+    }
+
+    match /astro_api_logs/{logId} {
+      allow read: if signedIn();
+      allow create: if signedIn() || request.resource.data.size() <= 20;
+      allow update, delete: if false;
+    }
+
+    match /pdf_reports/{reportId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.resource.data.size() <= 40;
+      allow delete: if false;
+    }
+
+    match /payments/{paymentId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.resource.data.size() <= 50;
+      allow delete: if false;
+    }
+
+    match /receipts/{receiptId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.resource.data.size() <= 50;
+      allow delete: if false;
+    }
+
+    match /account_ledgers/{ledgerId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.size() <= 40;
+      allow update, delete: if false;
+    }
+
+    match /discount_settlements/{settlementId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.size() <= 30;
+      allow update, delete: if false;
+    }
+
+    match /account_settings/{settingId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.resource.data.size() <= 40;
+      allow delete: if false;
+    }
+
+    match /tally_sync_queue/{queueId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.resource.data.size() <= 40;
+      allow delete: if false;
+    }
+
+    match /auditLogs/{logId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.size() <= 12
+        && isSmallString(request.resource.data.action, 120)
+        && isSmallString(request.resource.data.actorUid, 128)
+        && optionalSmallString('actorEmail', 180)
+        && optionalSmallString('clientId', 120)
+        && optionalSmallString('clientName', 180)
+        && optionalSmallString('targetType', 80)
+        && optionalSmallString('targetPath', 600);
+      allow update, delete: if false;
+    }
+
+    match /paymentRequests/{requestId} {
+      allow read: if true;
+      allow create: if signedIn() && validPaymentRequestCreate();
+      allow update: if validPaymentRequestPaidUpdate()
+        || (signedIn() && request.resource.data.size() <= 30);
+      allow delete: if signedIn();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login | Bharat Patni Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+--bg:#090b18;
+--panel:#141b33;
+--panel-2:#1a2342;
+--text:#f6ecd5;
+--muted:#c5bddb;
+--gold:#d8b16d;
+--gold-strong:#f2d59a;
+--sky:#79c8e6;
+}
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:
+radial-gradient(circle at 18% 20%, rgba(121,200,230,0.14), transparent 18%),
+radial-gradient(circle at 78% 18%, rgba(216,177,109,0.14), transparent 16%),
+linear-gradient(180deg, #060813 0%, #0b1022 100%);
+font-family:Georgia, "Times New Roman", serif;
+color:var(--text);
+overflow:hidden;
+position:relative;
+}
+body::before{
+content:"";
+position:absolute;
+inset:0;
+background-image:
+radial-gradient(circle, rgba(255,255,255,0.45) 1px, transparent 1px),
+radial-gradient(circle, rgba(242,213,154,0.28) 1px, transparent 1px);
+background-size:120px 120px, 180px 180px;
+background-position:20px 30px, 80px 90px;
+opacity:0.35;
+pointer-events:none;
+}
+.login-box{
+background:linear-gradient(180deg, rgba(20,27,51,0.96), rgba(12,16,31,0.98));
+padding:42px;
+border-radius:28px;
+width:min(380px, calc(100vw - 40px));
+box-shadow:0 24px 60px rgba(0,0,0,0.35);
+border:1px solid rgba(216,177,109,0.18);
+position:relative;
+z-index:1;
+}
+.login-box::before{
+content:"Sun | Moon | Stars";
+display:block;
+text-align:center;
+letter-spacing:0.24em;
+text-transform:uppercase;
+font-size:11px;
+color:var(--sky);
+margin-bottom:14px;
+}
+input{
+padding:13px 14px;
+margin:10px 0;
+width:100%;
+border-radius:14px;
+border:1px solid rgba(121,200,230,0.16);
+background:rgba(9,13,28,0.82);
+color:var(--text);
+box-sizing:border-box;
+font-family:inherit;
+}
+button{
+padding:12px;
+width:100%;
+border:none;
+border-radius:999px;
+cursor:pointer;
+background:linear-gradient(180deg, var(--gold-strong), var(--gold));
+font-weight:bold;
+color:#22170a;
+font-family:inherit;
+letter-spacing:0.04em;
+}
+h3{
+margin:0 0 10px;
+font-size:28px;
+line-height:1.2;
+}
+p{
+margin:0 0 18px;
+color:var(--muted);
+text-align:center;
+font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+<h3 style="color:var(--gold-strong);text-align:center">Bharat Patni Astrology</h3>
+<p>Admin cosmic control room for clients, remedies, records, and reports.</p>
+<input id="loginId" type="text" placeholder="Admin ID">
+<input id="loginPass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="loginStatus" style="margin-top:12px;margin-bottom:0;"></p>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+<script src="js/modules/firebase-init.js?v=20260505a"></script>
+<script>
+function normalizeAdminEmail(value){
+  const clean = String(value || "").trim();
+  if(clean.includes("@")) return clean;
+  return `${clean}@bharatpatni.local`;
+}
+
+async function login(){
+  const loginId = document.getElementById("loginId")?.value?.trim() || "";
+  const loginPass = document.getElementById("loginPass")?.value || "";
+  const status = document.getElementById("loginStatus");
+
+  if(!loginId || !loginPass){
+    if(status) status.textContent = "Admin email/ID aur password enter kijiye.";
+    return;
+  }
+
+  try{
+    if(status) status.textContent = "Signing in securely...";
+    await firebase.auth().signInWithEmailAndPassword(normalizeAdminEmail(loginId), loginPass);
+    window.location.replace("dashboard.html");
+    return;
+  }catch(error){
+    console.error("Login error", error);
+    if(status){
+      status.textContent = "Firebase Auth login failed. Admin user Firebase Authentication me create hona chahiye.";
+    }
+  }
+}
+
+document.getElementById("loginPass")?.addEventListener("keydown", (event) => {
+  if(event.key === "Enter"){
+    login();
+  }
+});
+</script>
+
+</body>
+</html>

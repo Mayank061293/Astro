@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment | Bharat Patni Astrologer</title>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+<style>
+:root{
+  --bg:#f5f0e8;
+  --ink:#111827;
+  --muted:#5f6472;
+  --line:#e1c891;
+  --gold:#c97809;
+  --blue:#172b78;
+  --red:#a81525;
+  --green:#0f8a4b;
+}
+*{box-sizing:border-box;font-family:Arial, Helvetica, sans-serif;}
+body{
+  margin:0;
+  min-height:100vh;
+  background:#f5f0e8;
+  color:var(--ink);
+  padding:18px;
+}
+.shell{
+  width:min(1040px, 100%);
+  margin:0 auto;
+}
+.card{
+  background:#fffdf8;
+  border:2px solid var(--line);
+  border-radius:8px;
+  padding:22px;
+  box-shadow:0 18px 40px rgba(52,38,15,0.12);
+}
+.brand{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  align-items:flex-start;
+  border-bottom:4px solid var(--red);
+  padding-bottom:14px;
+  margin-bottom:18px;
+}
+h1,h2,h3{
+  margin:0;
+  font-style:italic;
+}
+h1{
+  color:var(--gold);
+  font-size:34px;
+}
+.subtitle{
+  margin:6px 0 0;
+  color:var(--muted);
+}
+.status-pill{
+  padding:8px 12px;
+  border-radius:999px;
+  background:#fff2d8;
+  color:#7a4300;
+  border:1px solid #e3bd70;
+  font-weight:700;
+}
+.amount{
+  font-size:42px;
+  color:var(--blue);
+  font-weight:800;
+  margin:8px 0 2px;
+}
+.summary-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:12px;
+  margin:18px 0;
+}
+.item{
+  border:1px solid #ead9b4;
+  background:#fff8eb;
+  border-radius:8px;
+  padding:12px;
+}
+.item span{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  margin-bottom:6px;
+}
+.item strong{
+  font-size:18px;
+}
+.payment-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:18px;
+}
+.payment-grid.single-method{
+  grid-template-columns:minmax(0, 520px);
+  justify-content:center;
+}
+.payment-method{
+  border:1px solid #dec48b;
+  border-radius:8px;
+  overflow:hidden;
+  background:#ffffff;
+}
+.method-head{
+  min-height:56px;
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:#f8ead0;
+  border-bottom:1px solid #e2c68d;
+}
+.method-head strong{
+  font-size:20px;
+  color:var(--blue);
+}
+.method-head span{
+  color:var(--muted);
+  font-weight:700;
+}
+.qr-wrap{
+  padding:14px;
+  display:grid;
+  place-items:center;
+}
+.qr-wrap img{
+  width:100%;
+  max-width:360px;
+  border-radius:6px;
+  border:1px solid #e6dcc8;
+}
+.method-details{
+  padding:14px 16px;
+  display:grid;
+  gap:8px;
+  border-top:1px solid #eee3cc;
+}
+.upi-id{
+  color:var(--red);
+  font-size:18px;
+  font-weight:800;
+  word-break:break-all;
+}
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:10px;
+}
+button,
+.pay-link{
+  border:none;
+  border-radius:8px;
+  padding:11px 15px;
+  background:var(--blue);
+  color:#ffffff;
+  font-weight:800;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+button.secondary{
+  background:#fff8eb;
+  color:var(--blue);
+  border:1px solid #d8bd82;
+}
+button:disabled{
+  opacity:0.55;
+  cursor:not-allowed;
+}
+.confirm-box{
+  margin-top:18px;
+  border:2px solid #d7bd80;
+  border-radius:8px;
+  padding:18px;
+  background:#fff8eb;
+}
+.confirm-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:12px;
+  margin-top:12px;
+}
+label{
+  display:grid;
+  gap:6px;
+  color:var(--muted);
+  font-weight:700;
+}
+input,select{
+  width:100%;
+  border:1px solid #d9c492;
+  border-radius:8px;
+  padding:11px 12px;
+  font-size:15px;
+  color:var(--ink);
+  background:#ffffff;
+}
+.message{
+  margin-top:12px;
+  color:var(--muted);
+  line-height:1.5;
+}
+.message.error{color:#b42318;}
+.receipt{
+  margin-top:18px;
+  border:2px solid #8bcfa8;
+  background:#f1fff6;
+  border-radius:8px;
+  padding:18px;
+}
+.receipt h2{
+  color:var(--green);
+  margin-bottom:12px;
+}
+.receipt-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid #d4eadb;
+  padding:8px 0;
+}
+.receipt-row span{
+  color:#53635a;
+}
+.hidden{display:none;}
+@media(max-width:780px){
+  .brand{display:grid;}
+  .summary-grid,
+  .payment-grid,
+  .confirm-grid{grid-template-columns:1fr;}
+  h1{font-size:28px;}
+  .amount{font-size:34px;}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+<section class="card">
+<div class="brand">
+<div>
+<h1>Bharat Patni Astrologer</h1>
+<p class="subtitle">QR / UPI payment page</p>
+</div>
+<div id="statusPill" class="status-pill">Loading</div>
+</div>
+<div id="paymentBody">
+<p class="message">Loading payment details...</p>
+</div>
+</section>
+</main>
+
+<script>
+firebase.initializeApp({
+apiKey:"AIzaSyD106wvdrJI0PKO93UOWCLRg94pck9O7EU",
+authDomain:"astrology-automation.firebaseapp.com",
+projectId:"astrology-automation",
+storageBucket:"astrology-automation.firebasestorage.app",
+messagingSenderId:"121376511405",
+appId:"1:121376511405:web:f78dbff52d26b22640fd24"
+});
+
+const db = firebase.firestore();
+const token = new URLSearchParams(window.location.search).get("token") || "";
+const body = document.getElementById("paymentBody");
+const statusPill = document.getElementById("statusPill");
+const PAYMENT_METHODS = {
+  idfc: {
+    label:"IDFC FIRST Bank",
+    upi:"BHARATPAT.09@idfcbank",
+    name:"Bharat Patni Astrologer",
+    image:"assets/payment-idfc.jpeg",
+    account:"Current Account | 10167588633 | IFSC IDFB0041264"
+  },
+  kotak: {
+    label:"Kotak Mahindra Bank",
+    upi:"vedicastrologer@kotak",
+    name:"Bharat Patni",
+    image:"assets/payment-kotak.jpeg",
+    account:"Savings | 9755099450 | IFSC KKBK0005951"
+  }
+};
+let activeRequestId = "";
+
+function money(amount){
+  return "INR " + Number(amount || 0).toLocaleString("en-IN");
+}
+
+function upiLink(methodKey){
+  const method = PAYMENT_METHODS[methodKey];
+  const params = new URLSearchParams({
+    pa: method.upi,
+    pn: method.name,
+    cu: "INR",
+    tn: "Bharat Patni Astrologer Payment"
+  });
+  return "upi://pay?" + params.toString();
+}
+
+function renderReceipt(request){
+  statusPill.textContent = "Receipt Ready";
+  const method = PAYMENT_METHODS[request.paymentMethod || "idfc"] || PAYMENT_METHODS.idfc;
+  body.innerHTML = `
+    <div class="receipt">
+      <h2>Payment Receipt</h2>
+      <div class="receipt-row"><span>Receipt No.</span><strong>${request.receiptNumber || "-"}</strong></div>
+      <div class="receipt-row"><span>Transaction ID</span><strong>${request.transactionId || "-"}</strong></div>
+      <div class="receipt-row"><span>Amount</span><strong>${money(request.amount)}</strong></div>
+      <div class="receipt-row"><span>Payment Method</span><strong>${method.label}</strong></div>
+      <div class="receipt-row"><span>Client</span><strong>${request.clientName || "-"}</strong></div>
+      <div class="receipt-row"><span>Status</span><strong>${request.status || "paid"}</strong></div>
+      <p class="message">Payment receipt generated. Transaction details Bharat Patni Astrologer records me save ho gaye hain.</p>
+      <div class="actions">
+        <button type="button" onclick="window.print()">Print Receipt</button>
+      </div>
+    </div>
+  `;
+}
+
+function methodCard(key){
+  const method = PAYMENT_METHODS[key];
+  return `
+    <div class="payment-method">
+      <div class="method-head">
+        <strong>${method.label}</strong>
+        <span>${key.toUpperCase()}</span>
+      </div>
+      <div class="qr-wrap">
+        <img src="${method.image}" alt="${method.label} QR Code">
+      </div>
+      <div class="method-details">
+        <div class="upi-id">UPI: ${method.upi}</div>
+        <div>${method.account}</div>
+        <div class="actions">
+          <a class="pay-link" href="${upiLink(key)}">Open UPI App</a>
+          <button class="secondary" type="button" onclick="copyText('${method.upi}')">Copy UPI</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function getRequestedMethodKey(request){
+  return PAYMENT_METHODS[request.paymentMethod] ? request.paymentMethod : "idfc";
+}
+
+function renderRequest(request){
+  if(request.status === "paid"){
+    renderReceipt(request);
+    return;
+  }
+
+  statusPill.textContent = "Pending";
+  const methodKey = getRequestedMethodKey(request);
+  const method = PAYMENT_METHODS[methodKey];
+  body.innerHTML = `
+    <h2>${method.label} Payment QR</h2>
+    <div class="summary-grid">
+      <div class="item"><span>Client</span><strong>${request.clientName || "-"}</strong></div>
+      <div class="item"><span>UPI ID</span><strong>${method.upi}</strong></div>
+      <div class="item"><span>QR Selected</span><strong>${method.label}</strong></div>
+    </div>
+    <div class="payment-grid single-method">
+      ${methodCard(methodKey)}
+    </div>
+    <div class="confirm-box">
+      <h3>Payment Instructions</h3>
+      <p class="message">Is QR ko scan karke payment kijiye. Amount aap apne UPI app me manually enter kar sakte hain. QR image fixed rahegi.</p>
+      <div class="actions">
+        <button type="button" onclick="copyText('${method.upi}')">Copy UPI ID</button>
+        <button class="secondary" type="button" onclick="window.print()">Print Page</button>
+      </div>
+    </div>
+  `;
+}
+
+function copyText(value){
+  navigator.clipboard.writeText(value).then(() => alert("Copied"));
+}
+
+function renderInvalid(message){
+  statusPill.textContent = "Invalid";
+  body.innerHTML = `<p class="message error">${message || "Payment link is invalid or expired."}</p>`;
+}
+
+async function loadRequest(){
+  if(!token){
+    renderInvalid("Payment token missing.");
+    return;
+  }
+
+  try{
+    const snapshot = await db.collection("paymentRequests")
+      .where("token", "==", token)
+      .limit(1)
+      .get();
+
+    if(snapshot.empty){
+      renderInvalid("Payment link not found.");
+      return;
+    }
+
+    activeRequestId = snapshot.docs[0].id;
+    renderRequest({ id: activeRequestId, ...snapshot.docs[0].data() });
+  }catch(error){
+    console.error("Payment load error", error);
+    renderInvalid("Unable to load payment details.");
+  }
+}
+
+loadRequest();
+</script>
+</body>
+</html>

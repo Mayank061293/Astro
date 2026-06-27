@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="1100" viewBox="0 0 880 1100" role="img" aria-label="Bharat Patni portrait illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f9f4ea"/>
+      <stop offset="72%" stop-color="#f7f0e4"/>
+      <stop offset="72%" stop-color="#e0be82"/>
+      <stop offset="100%" stop-color="#e0be82"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f4f4f4"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="1100" fill="url(#bg)"/>
+  <ellipse cx="462" cy="170" rx="136" ry="112" fill="#d7d0c4" opacity=".35"/>
+  <g transform="translate(118 78)">
+    <path d="M210 754c0-117 68-188 174-188s174 71 174 188v228H210z" fill="url(#shirt)"/>
+    <path d="M290 646l42 74M355 622l-18 110M420 622l18 110M484 646l-42 74" stroke="#d8d8d8" stroke-width="5" opacity=".7"/>
+    <ellipse cx="384" cy="320" rx="148" ry="178" fill="#b87c57"/>
+    <path d="M246 338c0-120 64-212 170-212 106 0 170 92 170 212 0 34-7 58-18 82-18 42-42 75-75 104-26 22-59 34-93 34-34 0-67-12-93-34-33-29-57-62-75-104-11-24-18-48-18-82z" fill="#c6875f"/>
+    <path d="M263 321c0-108 62-191 153-191 110 0 161 80 161 175l-32-38c-9-11-22-18-36-18H308c-17 0-34 8-45 22l-17 20c11-106 72-161 170-161 119 0 183 82 183 205 0 48-12 92-28 126-18-18-28-40-28-70v-29c0-25-20-45-45-45H300c-25 0-45 20-45 45v29c0 26-7 47-22 65-18-38-30-89-30-135z" fill="#6d6b67"/>
+    <path d="M335 217c56-18 124-14 177 6" stroke="#8f8d88" stroke-width="10" stroke-linecap="round"/>
+    <rect x="282" y="300" width="110" height="54" rx="20" fill="none" stroke="#46555f" stroke-width="9"/>
+    <rect x="399" y="300" width="110" height="54" rx="20" fill="none" stroke="#46555f" stroke-width="9"/>
+    <path d="M392 326h12" stroke="#46555f" stroke-width="8" stroke-linecap="round"/>
+    <path d="M315 322c10-15 25-21 44-21 18 0 32 6 43 18M421 319c12-12 26-18 43-18 18 0 34 7 44 21" stroke="#716d67" stroke-width="6" stroke-linecap="round" opacity=".45"/>
+    <circle cx="349" cy="329" r="13" fill="#2d2d2d"/>
+    <circle cx="458" cy="329" r="13" fill="#2d2d2d"/>
+    <path d="M405 338c-4 20-12 46-18 64 12 5 26 5 38 0-6-17-15-44-20-64z" fill="#9e6948"/>
+    <path d="M336 429c16 21 38 32 69 32 31 0 55-11 70-32" stroke="#754634" stroke-width="8" stroke-linecap="round"/>
+    <path d="M319 392c8 18 24 28 47 28 22 0 37-8 47-24M452 396c10 16 25 24 47 24 23 0 39-10 47-28" stroke="#aa7350" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+    <path d="M334 462c15 30 38 44 74 44 38 0 61-14 77-44" stroke="#7a4734" stroke-width="6" stroke-linecap="round" opacity=".4"/>
+    <path d="M340 438c16 10 40 15 65 15 24 0 47-6 64-16" stroke="#e4b9a4" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+    <path d="M289 377c-28-11-46 0-55 26M521 403c9-26 27-37 55-26" stroke="#8e5e46" stroke-width="8" stroke-linecap="round" opacity=".45"/>
+    <path d="M372 506h74l-10 52h-54z" fill="#bb825d"/>
+    <path d="M260 660c54-64 125-92 144-102 17-9 42-9 59 0 19 10 89 38 144 102" stroke="#e7e7e7" stroke-width="10" fill="none"/>
+  </g>
+</svg>

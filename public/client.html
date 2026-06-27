@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bharat Patni Astrology Portal</title>
+
+<style>
+:root{
+  --bg:#090b18;
+  --panel:#141b33;
+  --panel-2:#1c2444;
+  --text:#f6ecd5;
+  --muted:#c5bddb;
+  --gold:#d8b16d;
+  --sky:#79c8e6;
+}
+body{
+  margin:0;
+  font-family:Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(circle at top left, rgba(121,200,230,0.12), transparent 18%),
+    radial-gradient(circle at top right, rgba(216,177,109,0.12), transparent 18%),
+    linear-gradient(180deg, #060813 0%, #0c1021 100%);
+  color:var(--text);
+  padding:20px;
+  min-height:100vh;
+}
+.card{
+  background:linear-gradient(180deg, rgba(20,27,51,0.96), rgba(11,15,30,0.98));
+  padding:24px;
+  border-radius:24px;
+  margin-bottom:20px;
+  border:1px solid rgba(216,177,109,0.16);
+  box-shadow:0 22px 50px rgba(0,0,0,0.35);
+}
+.file-item{
+  background:#202a4c;
+  padding:12px 14px;
+  border-radius:14px;
+  margin:6px 0;
+  border:1px solid rgba(121,200,230,0.12);
+}
+.audio-item{
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid rgba(121,200,230,0.14);
+  font-size:14px;
+}
+.audio-label{
+  display:block;
+  margin-bottom:5px;
+  color:var(--sky);
+  font-size:12px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+}
+a{
+  color:var(--gold);
+  text-decoration:none;
+}
+.center{
+  text-align:center;
+  margin-top:100px;
+}
+.hidden{
+  display:none;
+}
+.folder-title{
+  margin-top:20px;
+  font-weight:bold;
+  font-size:16px;
+  border-bottom:1px solid rgba(216,177,109,0.26);
+  padding-bottom:8px;
+  color:var(--sky);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+}
+.subtitle{
+  margin-top:0;
+  color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<div id="portal" class="card hidden">
+<h2 id="clientName"></h2>
+<p class="subtitle">Your personalized astrology documents and media are ready below.</p>
+<h3>Your Files</h3>
+<div id="files"></div>
+</div>
+
+<div id="invalid" class="center hidden">
+<h2>Invalid or Expired Link</h2>
+<p class="subtitle">Please contact Bharat Patni Astrology for a fresh secure access link.</p>
+</div>
+
+<script>
+const searchParams = new URLSearchParams(window.location.search);
+const token = searchParams.get("token") || searchParams.get("accessToken") || searchParams.get("shareToken");
+const sharePathMatch = window.location.pathname.match(/\/share\/(.+)$/i);
+const shareFileName = sharePathMatch ? decodeURIComponent((sharePathMatch[1] || "").replace(/-and-more$/i, "")) : "";
+const portal = document.getElementById("portal");
+const invalid = document.getElementById("invalid");
+const filesBox = document.getElementById("files");
+const clientNameBox = document.getElementById("clientName");
+
+function showInvalid(){
+  portal.classList.add("hidden");
+  invalid.classList.remove("hidden");
+}
+
+function addText(parent, text){
+  parent.appendChild(document.createTextNode(text || ""));
+}
+
+function renderPortal(data){
+  clientNameBox.innerText = "Hello, " + (data.client?.fullName || "Client");
+  filesBox.innerHTML = "";
+
+  const grouped = {};
+  (data.files || []).forEach(file => {
+    const folder = file.folder || "Files";
+    if(!grouped[folder]){
+      grouped[folder] = [];
+    }
+    grouped[folder].push(file);
+  });
+
+  Object.keys(grouped)
+    .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }))
+    .forEach(folder => {
+    const title = document.createElement("div");
+    title.className = "folder-title";
+    addText(title, folder);
+    filesBox.appendChild(title);
+
+    grouped[folder]
+      .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" }))
+      .forEach(file => {
+      const item = document.createElement("div");
+      item.className = "file-item";
+
+      const link = document.createElement("a");
+      link.href = file.url;
+      link.target = "_blank";
+      link.download = file.name || "";
+      addText(link, file.name || file.path || "Download file");
+
+      item.appendChild(link);
+
+      (file.audios || []).forEach(audio => {
+        const audioBox = document.createElement("div");
+        audioBox.className = "audio-item";
+
+        const label = document.createElement("span");
+        label.className = "audio-label";
+        addText(label, "Attached Audio");
+        audioBox.appendChild(label);
+
+        const audioLink = document.createElement("a");
+        audioLink.href = audio.url;
+        audioLink.target = "_blank";
+        audioLink.download = audio.name || "";
+        addText(audioLink, audio.name || "Open audio");
+        audioBox.appendChild(audioLink);
+        item.appendChild(audioBox);
+      });
+
+      filesBox.appendChild(item);
+      });
+    });
+
+  if(!data.files || data.files.length === 0){
+    filesBox.innerHTML = "<p class='subtitle'>No files are available right now.</p>";
+  }
+
+  invalid.classList.add("hidden");
+  portal.classList.remove("hidden");
+}
+
+async function loadPortal(){
+  if(!token){
+    showInvalid();
+    return;
+  }
+
+  try{
+    const apiUrl = new URL("/api/clientPortal", window.location.origin);
+    apiUrl.searchParams.set("token", token);
+    if(shareFileName){
+      apiUrl.searchParams.set("fileName", shareFileName);
+    }
+    const response = await fetch(apiUrl.toString());
+    const data = await response.json();
+
+    if(!response.ok || !data.success){
+      showInvalid();
+      return;
+    }
+
+    renderPortal(data);
+    if(shareFileName && Array.isArray(data.files) && data.files.length === 1 && data.files[0]?.url){
+      const singleFile = data.files[0];
+      const singleLink = document.createElement("a");
+      singleLink.href = singleFile.url;
+      singleLink.target = "_blank";
+      singleLink.download = singleFile.name || "";
+      singleLink.textContent = "Open " + (singleFile.name || "file");
+      singleLink.style.display = "inline-block";
+      singleLink.style.marginBottom = "12px";
+      filesBox.prepend(singleLink);
+      if((singleFile.name || "").toLowerCase().endsWith(".pdf")){
+        const frame = document.createElement("iframe");
+        frame.src = singleFile.url;
+        frame.style.width = "100%";
+        frame.style.height = "78vh";
+        frame.style.border = "0";
+        frame.style.marginTop = "16px";
+        filesBox.appendChild(frame);
+      }
+    }
+  }catch(error){
+    console.error("Portal load failed", error);
+    showInvalid();
+  }
+}
+
+loadPortal();
+</script>
+</body>
+</html>

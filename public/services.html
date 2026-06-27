@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharat Patni Astrology | Jyotish Services</title>
+<style>
+:root{
+--bg:#07101f;
+--bg-2:#0e1830;
+--panel:rgba(18,26,48,0.82);
+--panel-strong:rgba(20,30,57,0.96);
+--text:#f7edd4;
+--muted:#c6c0de;
+--gold:#d8b06a;
+--gold-strong:#f2d59a;
+--sky:#7ed6ff;
+--violet:#6c63d8;
+--rose:#d37ca0;
+--green:#6fca9c;
+--stroke:rgba(216,176,106,0.16);
+--shadow:0 24px 60px rgba(0,0,0,0.28);
+}
+
+*{box-sizing:border-box}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+margin:0;
+font-family:Georgia, "Times New Roman", serif;
+color:var(--text);
+background:
+radial-gradient(circle at 15% 18%, rgba(126,214,255,0.12), transparent 18%),
+radial-gradient(circle at 84% 10%, rgba(216,176,106,0.14), transparent 18%),
+radial-gradient(circle at 50% 0%, rgba(108,99,216,0.14), transparent 24%),
+linear-gradient(180deg, #050b16 0%, #0b1225 44%, #09101d 100%);
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background-image:
+radial-gradient(circle, rgba(255,255,255,0.34) 1px, transparent 1px),
+radial-gradient(circle, rgba(242,213,154,0.22) 1px, transparent 1px);
+background-size:120px 120px, 180px 180px;
+background-position:20px 20px, 80px 100px;
+opacity:0.26;
+pointer-events:none;
+}
+
+a{
+color:inherit;
+text-decoration:none;
+}
+
+.site-shell{
+position:relative;
+z-index:1;
+}
+
+.topbar{
+position:sticky;
+top:0;
+z-index:20;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:18px;
+padding:16px 28px;
+backdrop-filter:blur(16px);
+background:rgba(7,12,24,0.78);
+border-bottom:1px solid rgba(216,176,106,0.12);
+}
+
+.brand{
+display:grid;
+gap:4px;
+}
+
+.brand-kicker{
+margin:0;
+font-size:11px;
+letter-spacing:0.24em;
+text-transform:uppercase;
+color:var(--sky);
+}
+
+.brand strong{
+font-size:24px;
+color:var(--gold-strong);
+}
+
+.brand span{
+font-size:13px;
+color:var(--muted);
+}
+
+.nav{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+justify-content:flex-end;
+}
+
+.nav a,
+.cta-link,
+.primary-btn,
+.secondary-btn{
+border-radius:999px;
+padding:11px 18px;
+font-family:inherit;
+cursor:pointer;
+transition:0.25s ease;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+}
+
+.nav a{
+border:1px solid rgba(216,176,106,0.12);
+background:rgba(28,36,66,0.68);
+font-size:13px;
+color:var(--muted);
+}
+
+.nav a:hover,
+.cta-link:hover,
+.secondary-btn:hover{
+transform:translateY(-1px);
+border-color:rgba(242,213,154,0.28);
+color:var(--text);
+}
+
+.hero{
+max-width:1280px;
+margin:0 auto;
+padding:64px 28px 36px;
+display:grid;
+grid-template-columns:1.2fr 0.9fr;
+gap:28px;
+align-items:center;
+}
+
+.hero-copy{
+display:grid;
+gap:18px;
+}
+
+.hero-copy h1{
+margin:0;
+font-size:clamp(40px, 6vw, 74px);
+line-height:0.98;
+letter-spacing:-0.03em;
+}
+
+.hero-copy p{
+margin:0;
+max-width:720px;
+font-size:18px;
+line-height:1.65;
+color:var(--muted);
+}
+
+.hero-actions{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.primary-btn{
+background:linear-gradient(180deg, var(--gold-strong), var(--gold));
+color:#211507;
+font-weight:700;
+box-shadow:var(--shadow);
+}
+
+.secondary-btn{
+border:1px solid rgba(126,214,255,0.18);
+background:rgba(18,27,52,0.72);
+color:var(--text);
+}
+
+.hero-visual{
+position:relative;
+min-height:520px;
+border-radius:34px;
+overflow:hidden;
+background:
+radial-gradient(circle at 30% 18%, rgba(126,214,255,0.28), transparent 20%),
+radial-gradient(circle at 72% 24%, rgba(216,176,106,0.24), transparent 18%),
+linear-gradient(180deg, rgba(21,30,58,0.96), rgba(10,16,32,0.98));
+border:1px solid rgba(216,176,106,0.16);
+box-shadow:var(--shadow);
+}
+
+.hero-visual::before,
+.hero-visual::after{
+content:"";
+position:absolute;
+border-radius:50%;
+filter:blur(4px);
+animation:floatOrb 9s ease-in-out infinite;
+}
+
+.hero-visual::before{
+width:180px;
+height:180px;
+top:48px;
+right:56px;
+background:radial-gradient(circle, rgba(242,213,154,0.82), rgba(216,176,106,0.08) 68%);
+}
+
+.hero-visual::after{
+width:130px;
+height:130px;
+bottom:92px;
+left:48px;
+background:radial-gradient(circle, rgba(126,214,255,0.72), rgba(126,214,255,0.06) 70%);
+animation-delay:-4s;
+}
+
+.astro-panel{
+position:absolute;
+inset:28px;
+display:grid;
+grid-template-rows:auto auto 1fr;
+gap:18px;
+padding:28px;
+border-radius:28px;
+background:linear-gradient(180deg, rgba(12,18,36,0.62), rgba(14,22,42,0.92));
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.astro-label{
+font-size:12px;
+letter-spacing:0.22em;
+text-transform:uppercase;
+color:var(--sky);
+}
+
+.astro-title{
+margin:0;
+font-size:34px;
+line-height:1.08;
+color:var(--gold-strong);
+}
+
+.planet-ring{
+display:grid;
+place-items:center;
+position:relative;
+height:100%;
+min-height:260px;
+}
+
+.planet-ring .center-sun{
+width:92px;
+height:92px;
+border-radius:50%;
+background:radial-gradient(circle at 35% 30%, #fff0b7, #e4b45f 70%);
+box-shadow:0 0 40px rgba(228,180,95,0.55);
+display:grid;
+place-items:center;
+color:#251808;
+font-weight:700;
+z-index:2;
+}
+
+.orbit{
+position:absolute;
+border:1px solid rgba(126,214,255,0.18);
+border-radius:50%;
+animation:spin 20s linear infinite;
+}
+
+.orbit.one{width:210px;height:210px;}
+.orbit.two{width:320px;height:320px;animation-duration:30s;}
+.orbit.three{width:420px;height:420px;animation-duration:40s;}
+
+.orbit::before{
+content:"";
+position:absolute;
+top:-6px;
+left:50%;
+width:14px;
+height:14px;
+margin-left:-7px;
+border-radius:50%;
+background:linear-gradient(180deg, #9fe2ff, #5ca7da);
+box-shadow:0 0 16px rgba(126,214,255,0.55);
+}
+
+.stats-strip{
+max-width:1280px;
+margin:0 auto;
+padding:0 28px 24px;
+display:grid;
+grid-template-columns:repeat(4, 1fr);
+gap:16px;
+}
+
+.stat-card,
+.feature-card,
+.tool-card,
+.mini-card,
+.learn-card{
+background:linear-gradient(180deg, rgba(20,29,57,0.92), rgba(13,20,40,0.96));
+border:1px solid var(--stroke);
+border-radius:24px;
+box-shadow:var(--shadow);
+}
+
+.stat-card{
+padding:20px 22px;
+display:grid;
+gap:8px;
+}
+
+.stat-card span{
+color:var(--sky);
+font-size:12px;
+letter-spacing:0.18em;
+text-transform:uppercase;
+}
+
+.stat-card strong{
+font-size:32px;
+color:var(--gold-strong);
+}
+
+.section{
+max-width:1280px;
+margin:0 auto;
+padding:26px 28px 8px;
+}
+
+.section-head{
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:18px;
+margin-bottom:18px;
+}
+
+.section-head h2{
+margin:0;
+font-size:38px;
+color:var(--gold-strong);
+}
+
+.section-head p{
+margin:0;
+max-width:720px;
+color:var(--muted);
+line-height:1.6;
+}
+
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(3, 1fr);
+gap:18px;
+}
+
+.live-grid{
+display:grid;
+grid-template-columns:1.15fr 0.85fr;
+gap:18px;
+}
+
+.feature-card{
+padding:24px;
+display:grid;
+gap:14px;
+position:relative;
+overflow:hidden;
+}
+
+.feature-card::before{
+content:"";
+position:absolute;
+right:-40px;
+top:-40px;
+width:140px;
+height:140px;
+border-radius:50%;
+background:radial-gradient(circle, rgba(126,214,255,0.16), transparent 70%);
+}
+
+.feature-badge{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:56px;
+height:56px;
+border-radius:18px;
+font-size:22px;
+background:linear-gradient(180deg, rgba(242,213,154,0.18), rgba(126,214,255,0.16));
+border:1px solid rgba(216,176,106,0.18);
+}
+
+.feature-card h3,
+.tool-card h3,
+.learn-card h3,
+.mini-card h3{
+margin:0;
+font-size:28px;
+color:var(--gold-strong);
+}
+
+.feature-card p,
+.tool-card p,
+.learn-card p,
+.mini-card p{
+margin:0;
+line-height:1.6;
+color:var(--muted);
+}
+
+.feature-meta{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+padding-top:12px;
+border-top:1px solid rgba(255,255,255,0.06);
+}
+
+.feature-meta strong{
+font-size:12px;
+letter-spacing:0.18em;
+text-transform:uppercase;
+color:var(--sky);
+}
+
+.tool-grid{
+display:grid;
+grid-template-columns:repeat(2, 1fr);
+gap:18px;
+}
+
+.tool-card{
+padding:24px;
+display:grid;
+gap:12px;
+}
+
+.tool-list{
+display:grid;
+grid-template-columns:repeat(3, 1fr);
+gap:16px;
+margin-top:18px;
+}
+
+.transit-board,
+.calc-panel{
+padding:24px;
+display:grid;
+gap:16px;
+background:linear-gradient(180deg, rgba(20,29,57,0.92), rgba(13,20,40,0.96));
+border:1px solid var(--stroke);
+border-radius:24px;
+box-shadow:var(--shadow);
+}
+
+.transit-topline{
+display:flex;
+justify-content:space-between;
+gap:14px;
+flex-wrap:wrap;
+align-items:flex-start;
+}
+
+.transit-topline h3,
+.calc-panel h3{
+margin:0;
+font-size:30px;
+color:var(--gold-strong);
+}
+
+.transit-meta{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.transit-meta span{
+padding:8px 12px;
+border-radius:999px;
+background:rgba(126,214,255,0.08);
+border:1px solid rgba(126,214,255,0.12);
+font-size:13px;
+color:var(--text);
+}
+
+.planet-grid{
+display:grid;
+grid-template-columns:repeat(3, 1fr);
+gap:14px;
+}
+
+.planet-card{
+padding:16px;
+border-radius:18px;
+background:rgba(10,17,34,0.52);
+border:1px solid rgba(216,176,106,0.10);
+display:grid;
+gap:8px;
+}
+
+.planet-card small{
+font-size:12px;
+letter-spacing:0.16em;
+text-transform:uppercase;
+color:var(--sky);
+}
+
+.planet-card strong{
+font-size:24px;
+color:var(--gold-strong);
+}
+
+.planet-card span{
+color:var(--muted);
+}
+
+.tool-form{
+display:grid;
+grid-template-columns:repeat(2, minmax(0, 1fr));
+gap:12px;
+}
+
+.tool-form label{
+display:grid;
+gap:6px;
+font-size:14px;
+color:var(--muted);
+}
+
+.tool-form input,
+.tool-form select{
+width:100%;
+padding:12px 14px;
+border-radius:14px;
+border:1px solid rgba(216,176,106,0.12);
+background:rgba(10,17,34,0.82);
+color:var(--text);
+font-family:inherit;
+}
+
+.result-strip{
+display:grid;
+grid-template-columns:repeat(2, 1fr);
+gap:12px;
+}
+
+.result-card{
+padding:16px;
+border-radius:18px;
+background:rgba(126,214,255,0.08);
+border:1px solid rgba(126,214,255,0.12);
+display:grid;
+gap:8px;
+}
+
+.result-card small{
+font-size:11px;
+letter-spacing:0.18em;
+text-transform:uppercase;
+color:var(--sky);
+}
+
+.result-card strong{
+font-size:24px;
+color:var(--gold-strong);
+}
+
+.result-card span{
+color:var(--muted);
+line-height:1.5;
+}
+
+.mini-card{
+padding:20px;
+display:grid;
+gap:10px;
+}
+
+.mini-card small{
+font-size:12px;
+letter-spacing:0.16em;
+text-transform:uppercase;
+color:var(--sky);
+}
+
+.learn-grid{
+display:grid;
+grid-template-columns:1.1fr 0.9fr;
+gap:18px;
+}
+
+.learn-card{
+padding:24px;
+display:grid;
+gap:14px;
+}
+
+.topic-grid{
+display:grid;
+grid-template-columns:repeat(2, 1fr);
+gap:14px;
+}
+
+.topic-chip{
+padding:14px 16px;
+border-radius:18px;
+background:rgba(126,214,255,0.08);
+border:1px solid rgba(126,214,255,0.12);
+color:var(--text);
+}
+
+.footer{
+max-width:1280px;
+margin:26px auto 0;
+padding:28px;
+display:flex;
+justify-content:space-between;
+gap:18px;
+flex-wrap:wrap;
+color:var(--muted);
+border-top:1px solid rgba(216,176,106,0.12);
+}
+
+.cta-link{
+border:1px solid rgba(216,176,106,0.18);
+background:rgba(20,29,57,0.8);
+}
+
+@keyframes spin{
+from{transform:rotate(0deg)}
+to{transform:rotate(360deg)}
+}
+
+@keyframes floatOrb{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+}
+
+@media (max-width: 1120px){
+.hero,
+.learn-grid,
+.live-grid{
+grid-template-columns:1fr;
+}
+
+.feature-grid,
+.tool-list,
+.planet-grid,
+.stats-strip{
+grid-template-columns:repeat(2, 1fr);
+}
+
+.tool-grid{
+grid-template-columns:1fr;
+}
+}
+
+@media (max-width: 760px){
+.topbar{
+padding:14px 18px;
+}
+
+.nav{
+display:none;
+}
+
+.hero,
+.stats-strip,
+.section,
+.footer{
+padding-left:18px;
+padding-right:18px;
+}
+
+.feature-grid,
+.tool-list,
+.stats-strip,
+.topic-grid,
+.planet-grid,
+.result-strip,
+.tool-form{
+grid-template-columns:1fr;
+}
+
+.hero-visual{
+min-height:420px;
+}
+}
+</style>
+</head>
+<body>
+<div class="site-shell">
+  <header class="topbar">
+    <div class="brand">
+      <p class="brand-kicker">Cosmic Research Workspace</p>
+      <strong>Bharat Patni Astrology</strong>
+      <span>Kundli, Transit, Panchang, Muhurat, Learning and Live Jyotish Tools</span>
+    </div>
+
+    <nav class="nav">
+      <a href="#services">Services</a>
+      <a href="#tools">Jyotish Tools</a>
+      <a href="#timing">Panchang & Muhurat</a>
+      <a href="#learn">Learn Astrology</a>
+      <a class="cta-link" href="register.html">Client Details Form</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="brand-kicker">Applied Astrology Inspired Public Experience</p>
+      <h1>Live Jyotish platform for Kundli, Matchmaking, Transit, Panchang and Muhurat guidance.</h1>
+      <p>
+        Yeh public-facing astrology experience aapke current admin portal ke saath connect ho sakta hai. Isme kundli reports,
+        kundli match, live transit, panchang timing, calculators, subh muhurat cards, aur learning-focused astrology journeys
+        ek hi visual system me milte hain.
+      </p>
+      <div class="hero-actions">
+        <a class="primary-btn" href="register.html">Client Details Form</a>
+        <a class="secondary-btn" href="service-request.html">Service Request Form</a>
+        <a class="secondary-btn" href="dashboard.html">Open Admin Workspace</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="astro-panel">
+        <div class="astro-label">Current Planet Engine</div>
+        <h2 class="astro-title">Current Graha View, Panchang Logic, Muhurat Clarity and Consultation Speed.</h2>
+        <div class="planet-ring">
+          <div class="orbit one"></div>
+          <div class="orbit two"></div>
+          <div class="orbit three"></div>
+          <div class="center-sun">Surya</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-strip">
+    <div class="stat-card">
+      <span>Module Set</span>
+      <strong>08+</strong>
+    </div>
+    <div class="stat-card">
+      <span>Core Tools</span>
+      <strong>12+</strong>
+    </div>
+    <div class="stat-card">
+      <span>Timing Features</span>
+      <strong>07</strong>
+    </div>
+    <div class="stat-card">
+      <span>Consultation Speed</span>
+      <strong>Fast</strong>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="section-head">
+      <div>
+        <h2>Main Astrology Experiences</h2>
+        <p>Yahan woh major sections hain jo aapne mention kiye the: Kundli, Match, Tools, Live Transit, Panchang, Muhurat, Calendar aur Learn Astrology.</p>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-card">
+        <div class="feature-badge">KS</div>
+        <h3>Kundli Success</h3>
+        <p>North Indian chart presentation, report generation, consultation notes, varga views, PDF output aur client-folder delivery.</p>
+        <div class="feature-meta"><strong>Primary Module</strong><span>Birth chart engine</span></div>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-badge">KM</div>
+        <h3>Kundli Match Success</h3>
+        <p>Ashtakoot, guna milan, deeper match notes, marriage timing, remedy direction aur dossier style compatibility page.</p>
+        <div class="feature-meta"><strong>Marriage Module</strong><span>Pair analysis</span></div>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-badge">JT</div>
+        <h3>Jyotish Tool Success</h3>
+        <p>Moon sign, nakshatra, navamsha, sade-sati, calculators, quick interpretation blocks aur astrologer-use shortcuts.</p>
+        <div class="feature-meta"><strong>Free Tools</strong><span>Conversion + calculation</span></div>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-badge">LT</div>
+        <h3>Live Transit</h3>
+        <p>Current graha positions, sign-wise movement, retrograde states, combust checks, fixed-sequence tables aur transit observation sheets.</p>
+        <div class="feature-meta"><strong>Feature 4</strong><span>Daily motion view</span></div>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-badge">PA</div>
+        <h3>Panchang</h3>
+        <p>Tithi, vaar, nakshatra, yoga, karana, lunar timing and consultation-ready daily panchang sections.</p>
+        <div class="feature-meta"><strong>Feature 5</strong><span>Daily time logic</span></div>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-badge">MU</div>
+        <h3>Muhurat & Calendar</h3>
+        <p>Subha muhurat, Rahu Kaal, Choghadiya, Abhijit Muhurat, Purnima, Amavasya, Ekadashi, Sankranti and date planner.</p>
+        <div class="feature-meta"><strong>Feature 6</strong><span>Timing calendar</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="section-head">
+      <div>
+        <h2>Free Calculators & Jyotish Tools</h2>
+        <p>Applied-style public tool library ke equivalent ke liye yeh block direct user-facing calculators ko showcase karta hai.</p>
+      </div>
+    </div>
+
+    <div class="tool-grid">
+      <article class="tool-card">
+        <h3>Free Rashi Calculator</h3>
+        <p>Find your accurate Moon sign aur direct consultation-ready summary pao.</p>
+        <a class="secondary-btn" href="dashboard.html">Open Rashi Flow</a>
+      </article>
+
+      <article class="tool-card">
+        <h3>Free Nakshatra Calculator</h3>
+        <p>Accurate Janam Nakshatra, pada aur supporting interpretation blocks.</p>
+        <a class="secondary-btn" href="dashboard.html">Open Nakshatra Flow</a>
+      </article>
+
+      <article class="tool-card">
+        <h3>Free Navamsa Calculator</h3>
+        <p>D9 chart generation with report framing, marriage lens aur supporting observations.</p>
+        <a class="secondary-btn" href="dashboard.html">Open Navamsa Flow</a>
+      </article>
+
+      <article class="tool-card">
+        <h3>Shani Sade Sati Calculator</h3>
+        <p>Janma Rashi based Sade-Sati stage, active range aur reading support tools.</p>
+        <a class="secondary-btn" href="dashboard.html">Open Sade-Sati Flow</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="live">
+    <div class="section-head">
+      <div>
+        <h2>Live Transit & Daily Timing</h2>
+        <p>Yeh working layer current ephemeris record aur daily muhurat timing ko public experience me laati hai, taaki site sirf brochure na lage balki actual use bhi ho.</p>
+      </div>
+    </div>
+
+    <div class="live-grid">
+      <article class="transit-board">
+        <div class="transit-topline">
+          <div>
+            <p class="brand-kicker" style="margin:0 0 8px">Current Planet Section</p>
+            <h3>Current Planetary Positions</h3>
+          </div>
+          <div class="transit-meta">
+            <span id="transitDateBadge">Date</span>
+            <span id="transitTimeBadge">Sidereal Time</span>
+          </div>
+        </div>
+        <div id="currentPlanetGrid" class="planet-grid"></div>
+      </article>
+
+      <article class="calc-panel">
+        <div>
+          <p class="brand-kicker" style="margin:0 0 8px">Transit Utility</p>
+          <h3>Shani Sade Sati Calculator</h3>
+        </div>
+        <div class="tool-form">
+          <label>
+            Janma Rashi
+            <select id="sadeSatiRashi">
+              <option>Mesh</option>
+              <option>Vrishabh</option>
+              <option>Mithun</option>
+              <option>Kark</option>
+              <option>Simha</option>
+              <option>Kanya</option>
+              <option>Tula</option>
+              <option>Vrischik</option>
+              <option>Dhanu</option>
+              <option>Makar</option>
+              <option>Kumbh</option>
+              <option selected>Meen</option>
+            </select>
+          </label>
+          <label>
+            Transit Date
+            <input id="sadeSatiDate" type="date">
+          </label>
+        </div>
+        <div class="hero-actions" style="margin-top:-4px">
+          <button class="primary-btn" type="button" onclick="runSadeSatiCalculator()">Check Sade Sati</button>
+        </div>
+        <div id="sadeSatiResultCards" class="result-strip"></div>
+      </article>
+    </div>
+
+    <div class="live-grid" style="margin-top:18px">
+      <article class="calc-panel">
+        <div>
+          <p class="brand-kicker" style="margin:0 0 8px">Daily Muhurat</p>
+          <h3>Rahu Kaal & Abhijit</h3>
+        </div>
+        <div class="tool-form">
+          <label>
+            Date
+            <input id="muhuratDate" type="date">
+          </label>
+          <label>
+            Sunrise
+            <input id="sunriseTime" type="time" value="06:00">
+          </label>
+          <label>
+            Sunset
+            <input id="sunsetTime" type="time" value="18:00">
+          </label>
+          <label>
+            Weekday
+            <input id="weekdayLabel" type="text" readonly>
+          </label>
+        </div>
+        <div class="hero-actions" style="margin-top:-4px">
+          <button class="primary-btn" type="button" onclick="runDailyMuhurat()">Calculate Timing</button>
+        </div>
+        <div id="muhuratResultCards" class="result-strip"></div>
+      </article>
+
+      <article class="calc-panel">
+        <div>
+          <p class="brand-kicker" style="margin:0 0 8px">Consultation Snapshot</p>
+          <h3>Today’s Jyotish Summary</h3>
+        </div>
+        <div id="dailyTransitNarrative" class="mini-card" style="background:rgba(126,214,255,0.08);border:1px solid rgba(126,214,255,0.12)"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="timing">
+    <div class="section-head">
+      <div>
+        <h2>Panchang Timing Cards</h2>
+        <p>Yeh wahi timing set hai jo aapne explicitly mention kiya: Rahu Kaal, Choghadiya, Abhijit Muhurat, Purnima, Amavasya, Ekadashi aur Sankranti.</p>
+      </div>
+    </div>
+
+    <div class="tool-list">
+      <article class="mini-card">
+        <small>Subha Muhurat</small>
+        <h3>Rahu Kaal</h3>
+        <p>See Rahu Kaal</p>
+      </article>
+      <article class="mini-card">
+        <small>Subha Muhurat</small>
+        <h3>Choghadiya</h3>
+        <p>See Choghadiya</p>
+      </article>
+      <article class="mini-card">
+        <small>Subha Muhurat</small>
+        <h3>Abhijit Muhurat</h3>
+        <p>See Abhijit Muhurat</p>
+      </article>
+      <article class="mini-card">
+        <small>Lunar Dates</small>
+        <h3>Purnima Dates</h3>
+        <p>See Purnima Dates</p>
+      </article>
+      <article class="mini-card">
+        <small>Lunar Dates</small>
+        <h3>Amavasya Dates</h3>
+        <p>See Amavasya Dates</p>
+      </article>
+      <article class="mini-card">
+        <small>Festival Timing</small>
+        <h3>Ekadashi</h3>
+        <p>See Ekadashi</p>
+      </article>
+      <article class="mini-card">
+        <small>Solar Movement</small>
+        <h3>Sankranti</h3>
+        <p>See Sankranti</p>
+      </article>
+      <article class="mini-card">
+        <small>Calendar View</small>
+        <h3>Astro Calendar</h3>
+        <p>Monthly timing and event planner</p>
+      </article>
+      <article class="mini-card">
+        <small>Consultation Sync</small>
+        <h3>Muhurat Calendar</h3>
+        <p>Event-ready date shortlist</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="learn">
+    <div class="section-head">
+      <div>
+        <h2>Learn Astrology</h2>
+        <p>Public website ko sirf calculators nahi, balki learning journey bhi chahiye. Is section se beginner to consultation-use topics cover honge.</p>
+      </div>
+    </div>
+
+    <div class="learn-grid">
+      <article class="learn-card">
+        <h3>Learning Library</h3>
+        <p>Rashi, graha, drishti, houses, nakshatra, dasha, gochar, combust, retrograde aur muhurat ke explainers ko structured learning format me dikhaya ja sakta hai.</p>
+        <div class="topic-grid">
+          <div class="topic-chip">Planet meanings and graha nature</div>
+          <div class="topic-chip">House-wise interpretation basics</div>
+          <div class="topic-chip">Transit reading framework</div>
+          <div class="topic-chip">Muhurat decision method</div>
+        </div>
+      </article>
+
+      <article class="learn-card">
+        <h3>Consultation-Ready Design Language</h3>
+        <p>Golden cosmic palette, glass panels, subtle orbit motion, astrology icon blocks, chart surfaces, and trust-building landing sections.</p>
+        <a class="primary-btn" href="register.html">Open Client Details Form</a>
+        <a class="secondary-btn" href="service-request.html">Open Service Request Form</a>
+      </article>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <strong style="color:var(--gold-strong)">Bharat Patni Astrology</strong>
+      <div>Public Jyotish experience layer for kundli, transit, panchang and consultation workflows.</div>
+    </div>
+    <div id="footerYear"></div>
+  </footer>
+</div>
+
+<script>
+const RASHI_ORDER = ["Mesh","Vrishabh","Mithun","Kark","Simha","Kanya","Tula","Vrischik","Dhanu","Makar","Kumbh","Meen"];
+const PLANET_SEQUENCE = [
+  ["sun","Ravi"],
+  ["moon","Chandra"],
+  ["mars","Mangal"],
+  ["mercury","Budh"],
+  ["jupiter","Guru"],
+  ["venus","Shukra"],
+  ["saturn","Shani"],
+  ["rahu","Rahu"],
+  ["ketu","Ketu"]
+];
+let ephemerisData = null;
+
+document.getElementById("footerYear").textContent =
+  "Cosmic interface roadmap " + new Date().getFullYear();
+
+function todayInputValue(){
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function toPdfDate(input){
+  const date = new Date(input);
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  return `${day}/${month}/${date.getFullYear()}`;
+}
+
+function parsePdfDate(value){
+  const [day, month, year] = value.split("/").map(Number);
+  return new Date(year, month - 1, day);
+}
+
+function formatMinutes(total){
+  const hrs = Math.floor(total / 60);
+  const mins = Math.round(total % 60);
+  return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}`;
+}
+
+function timeToMinutes(value){
+  const [hrs, mins] = String(value || "00:00").split(":").map(Number);
+  return (hrs || 0) * 60 + (mins || 0);
+}
+
+function getNearestRecord(inputDate){
+  const target = new Date(inputDate);
+  const sorted = [...ephemerisData.records].sort((a, b) => parsePdfDate(a.date) - parsePdfDate(b.date));
+  let nearest = sorted[0];
+  for(const record of sorted){
+    if(parsePdfDate(record.date) <= target){
+      nearest = record;
+    }else{
+      break;
+    }
+  }
+  return nearest;
+}
+
+function renderCurrentPlanetSection(record){
+  const grid = document.getElementById("currentPlanetGrid");
+  const dateBadge = document.getElementById("transitDateBadge");
+  const timeBadge = document.getElementById("transitTimeBadge");
+  if(!grid || !record) return;
+
+  dateBadge.textContent = `Date: ${record.date}`;
+  timeBadge.textContent = `Sidereal: ${record.siderealTime}`;
+
+  grid.innerHTML = PLANET_SEQUENCE.map(([key, label]) => {
+    const planet = record.planets[key] || {};
+    return `
+      <div class="planet-card">
+        <small>${label}</small>
+        <strong>${planet.sign || "-"}</strong>
+        <span>${planet.value || "-"}</span>
+      </div>
+    `;
+  }).join("");
+}
+
+function getSadeSatiSigns(moonSign){
+  const index = RASHI_ORDER.indexOf(moonSign);
+  if(index === -1) return [];
+  return [
+    RASHI_ORDER[(index + 11) % 12],
+    RASHI_ORDER[index],
+    RASHI_ORDER[(index + 1) % 12]
+  ];
+}
+
+function runSadeSatiCalculator(){
+  if(!ephemerisData) return;
+  const rashi = document.getElementById("sadeSatiRashi").value;
+  const inputDate = document.getElementById("sadeSatiDate").value || todayInputValue();
+  const record = getNearestRecord(inputDate);
+  const shaniSign = record?.planets?.saturn?.sign || "-";
+  const sadeSigns = getSadeSatiSigns(rashi);
+  const active = sadeSigns.includes(shaniSign);
+  const phase = shaniSign === sadeSigns[0] ? "Start Phase" : shaniSign === sadeSigns[1] ? "Peak Phase" : shaniSign === sadeSigns[2] ? "Ending Phase" : "Outside";
+
+  document.getElementById("sadeSatiResultCards").innerHTML = `
+    <div class="result-card">
+      <small>Shani Sign</small>
+      <strong>${shaniSign}</strong>
+      <span>${record.date} ke ephemeris record ke hisaab se.</span>
+    </div>
+    <div class="result-card">
+      <small>Sade Sati Status</small>
+      <strong>${active ? "Active" : "Not Active"}</strong>
+      <span>Signs: ${sadeSigns.join(", ")} | Phase: ${phase}</span>
+    </div>
+  `;
+}
+
+function runDailyMuhurat(){
+  const dateValue = document.getElementById("muhuratDate").value || todayInputValue();
+  const sunrise = timeToMinutes(document.getElementById("sunriseTime").value);
+  const sunset = timeToMinutes(document.getElementById("sunsetTime").value);
+  const date = new Date(dateValue);
+  const weekday = date.getDay();
+  const weekdayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  document.getElementById("weekdayLabel").value = weekdayNames[weekday];
+
+  const dayLength = sunset - sunrise;
+  const slot = dayLength / 8;
+  const rahuIndexMap = [7,1,6,4,5,3,2];
+  const rahuIndex = rahuIndexMap[weekday];
+  const rahuStart = sunrise + slot * rahuIndex;
+  const rahuEnd = rahuStart + slot;
+  const midday = sunrise + (dayLength / 2);
+  const abhijitHalfSpan = dayLength / 30;
+
+  document.getElementById("muhuratResultCards").innerHTML = `
+    <div class="result-card">
+      <small>Rahu Kaal</small>
+      <strong>${formatMinutes(rahuStart)} - ${formatMinutes(rahuEnd)}</strong>
+      <span>Weekday-based 1/8 daylight division ke hisaab se.</span>
+    </div>
+    <div class="result-card">
+      <small>Abhijit Muhurat</small>
+      <strong>${formatMinutes(midday - abhijitHalfSpan)} - ${formatMinutes(midday + abhijitHalfSpan)}</strong>
+      <span>Local midday centered auspicious window.</span>
+    </div>
+  `;
+}
+
+function renderDailyTransitNarrative(record){
+  const box = document.getElementById("dailyTransitNarrative");
+  if(!box || !record) return;
+  const shani = record.planets.saturn;
+  const guru = record.planets.jupiter;
+  const chandra = record.planets.moon;
+  box.innerHTML = `
+    <small>Transit Note</small>
+    <h3 style="font-size:28px;margin:0;color:var(--gold-strong)">Today’s Reading Tone</h3>
+    <p>On ${record.date}, Shani is in <b>${shani.sign}</b> at <b>${shani.value}</b>, Guru is in <b>${guru.sign}</b>, and Chandra is in <b>${chandra.sign}</b>. Is combo ko consultation me slow karma, expansion tone aur emotional mood ke quick cross-check ke liye use kiya ja sakta hai.</p>
+  `;
+}
+
+async function bootPublicAstrologyPage(){
+  const today = todayInputValue();
+  document.getElementById("sadeSatiDate").value = today;
+  document.getElementById("muhuratDate").value = today;
+  document.getElementById("weekdayLabel").value = new Date(today).toLocaleDateString("en-US", { weekday: "long" });
+
+  try{
+    const response = await fetch("data/ephemeris-2026-2028.json");
+    ephemerisData = await response.json();
+    const record = getNearestRecord(today);
+    renderCurrentPlanetSection(record);
+    renderDailyTransitNarrative(record);
+    runSadeSatiCalculator();
+    runDailyMuhurat();
+  }catch(error){
+    console.error("Public astrology page load failed", error);
+  }
+}
+
+bootPublicAstrologyPage();
+</script>
+</body>
+</html>

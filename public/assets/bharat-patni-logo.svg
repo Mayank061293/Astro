@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220" role="img" aria-label="Bharat Patni Astrologer logo">
+  <rect width="640" height="220" fill="#fbf7ef"/>
+  <g transform="translate(26 20)" fill="none" stroke="#e1251b" stroke-width="4">
+    <circle cx="60" cy="60" r="32"/>
+    <circle cx="60" cy="60" r="18"/>
+    <path d="M60 4v24M60 92v24M4 60h24M92 60h24M18 18l17 17M85 85l17 17M18 102l17-17M85 35l17-17"/>
+    <path d="M60 0l6 18h-12zM60 120l6-18h-12zM0 60l18 6v-12zM120 60l-18 6v-12z"/>
+    <path d="M36 42h48l-24 42z"/>
+    <path d="M60 28l20 34H40z"/>
+    <path d="M60 92L40 58h40z"/>
+  </g>
+  <g fill="#e1251b" font-family="Georgia, 'Times New Roman', serif">
+    <text x="166" y="78" font-size="50" font-weight="700" letter-spacing="1">BHARAT PATNI</text>
+    <text x="166" y="126" font-size="24" letter-spacing="14">ASTROLOGER</text>
+  </g>
+</svg>

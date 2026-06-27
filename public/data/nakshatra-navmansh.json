@@ -1,0 +1,1086 @@
+{
+  "source": "Nakshatra and Navmansh working.XLSX",
+  "unit": "absolute zodiac degree boundary",
+  "rows": [
+    {
+      "serial": 1,
+      "endDegree": 3.33333333,
+      "ayanansh": "3:20",
+      "rashi": "Mesh",
+      "nakshatra": "Ashwini",
+      "charan": 1,
+      "lord": "Ketu",
+      "navmansh": "Mesh"
+    },
+    {
+      "serial": 2,
+      "endDegree": 6.66666667,
+      "ayanansh": "6:40",
+      "rashi": "Mesh",
+      "nakshatra": "Ashwini",
+      "charan": 2,
+      "lord": "Ketu",
+      "navmansh": "Vrishabh"
+    },
+    {
+      "serial": 3,
+      "endDegree": 10.0,
+      "ayanansh": "10:0",
+      "rashi": "Mesh",
+      "nakshatra": "Ashwini",
+      "charan": 3,
+      "lord": "Ketu",
+      "navmansh": "Mithun"
+    },
+    {
+      "serial": 4,
+      "endDegree": 13.33333333,
+      "ayanansh": "13:20",
+      "rashi": "Mesh",
+      "nakshatra": "Ashwini",
+      "charan": 4,
+      "lord": "Ketu",
+      "navmansh": "Kark"
+    },
+    {
+      "serial": 5,
+      "endDegree": 16.66666667,
+      "ayanansh": "16:40",
+      "rashi": "Mesh",
+      "nakshatra": "Bharni",
+      "charan": 1,
+      "lord": "Shukra",
+      "navmansh": "Singh"
+    },
+    {
+      "serial": 6,
+      "endDegree": 20.0,
+      "ayanansh": "20:0",
+      "rashi": "Mesh",
+      "nakshatra": "Bharni",
+      "charan": 2,
+      "lord": "Shukra",
+      "navmansh": "Kanya"
+    },
+    {
+      "serial": 7,
+      "endDegree": 23.33333333,
+      "ayanansh": "23:20",
+      "rashi": "Mesh",
+      "nakshatra": "Bharni",
+      "charan": 3,
+      "lord": "Shukra",
+      "navmansh": "Tula"
+    },
+    {
+      "serial": 8,
+      "endDegree": 26.66666667,
+      "ayanansh": "26:40",
+      "rashi": "Mesh",
+      "nakshatra": "Bharni",
+      "charan": 4,
+      "lord": "Shukra",
+      "navmansh": "Vrishchik"
+    },
+    {
+      "serial": 9,
+      "endDegree": 30.0,
+      "ayanansh": "30:0",
+      "rashi": "Mesh",
+      "nakshatra": "Kritika",
+      "charan": 1,
+      "lord": "Surya",
+      "navmansh": "Dhanu"
+    },
+    {
+      "serial": 10,
+      "endDegree": 33.33333333,
+      "ayanansh": "33:20",
+      "rashi": "Vrishabh",
+      "nakshatra": "Kritika",
+      "charan": 2,
+      "lord": "Surya",
+      "navmansh": "Makar"
+    },
+    {
+      "serial": 11,
+      "endDegree": 36.66666667,
+      "ayanansh": "36:40",
+      "rashi": "Vrishabh",
+      "nakshatra": "Kritika",
+      "charan": 3,
+      "lord": "Surya",
+      "navmansh": "Kumbh"
+    },
+    {
+      "serial": 12,
+      "endDegree": 40.0,
+      "ayanansh": "40:0",
+      "rashi": "Vrishabh",
+      "nakshatra": "Kritika",
+      "charan": 4,
+      "lord": "Surya",
+      "navmansh": "Meen"
+    },
+    {
+      "serial": 13,
+      "endDegree": 43.33333333,
+      "ayanansh": "43:20",
+      "rashi": "Vrishabh",
+      "nakshatra": "Rohini",
+      "charan": 1,
+      "lord": "Chandra",
+      "navmansh": "Mesh"
+    },
+    {
+      "serial": 14,
+      "endDegree": 46.66666667,
+      "ayanansh": "46:40",
+      "rashi": "Vrishabh",
+      "nakshatra": "Rohini",
+      "charan": 2,
+      "lord": "Chandra",
+      "navmansh": "Vrishabh"
+    },
+    {
+      "serial": 15,
+      "endDegree": 50.0,
+      "ayanansh": "50:0",
+      "rashi": "Vrishabh",
+      "nakshatra": "Rohini",
+      "charan": 3,
+      "lord": "Chandra",
+      "navmansh": "Mithun"
+    },
+    {
+      "serial": 16,
+      "endDegree": 53.33333333,
+      "ayanansh": "53:20",
+      "rashi": "Vrishabh",
+      "nakshatra": "Rohini",
+      "charan": 4,
+      "lord": "Chandra",
+      "navmansh": "Kark"
+    },
+    {
+      "serial": 17,
+      "endDegree": 56.66666667,
+      "ayanansh": "56:40",
+      "rashi": "Vrishabh",
+      "nakshatra": "Mrigshir",
+      "charan": 1,
+      "lord": "Mangal",
+      "navmansh": "Singh"
+    },
+    {
+      "serial": 18,
+      "endDegree": 60.0,
+      "ayanansh": "60:0",
+      "rashi": "Vrishabh",
+      "nakshatra": "Mrigshir",
+      "charan": 2,
+      "lord": "Mangal",
+      "navmansh": "Kanya"
+    },
+    {
+      "serial": 19,
+      "endDegree": 63.33333333,
+      "ayanansh": "63:20",
+      "rashi": "Mithun",
+      "nakshatra": "Mrigshir",
+      "charan": 3,
+      "lord": "Mangal",
+      "navmansh": "Tula"
+    },
+    {
+      "serial": 20,
+      "endDegree": 66.66666667,
+      "ayanansh": "66:40",
+      "rashi": "Mithun",
+      "nakshatra": "Mrigshir",
+      "charan": 4,
+      "lord": "Mangal",
+      "navmansh": "Vrishchik"
+    },
+    {
+      "serial": 21,
+      "endDegree": 70.0,
+      "ayanansh": "70:0",
+      "rashi": "Mithun",
+      "nakshatra": "Ardra",
+      "charan": 1,
+      "lord": "Rahu",
+      "navmansh": "Dhanu"
+    },
+    {
+      "serial": 22,
+      "endDegree": 73.33333333,
+      "ayanansh": "73:20",
+      "rashi": "Mithun",
+      "nakshatra": "Ardra",
+      "charan": 2,
+      "lord": "Rahu",
+      "navmansh": "Makar"
+    },
+    {
+      "serial": 23,
+      "endDegree": 76.66666667,
+      "ayanansh": "76:40",
+      "rashi": "Mithun",
+      "nakshatra": "Ardra",
+      "charan": 3,
+      "lord": "Rahu",
+      "navmansh": "Kumbh"
+    },
+    {
+      "serial": 24,
+      "endDegree": 80.0,
+      "ayanansh": "80:0",
+      "rashi": "Mithun",
+      "nakshatra": "Ardra",
+      "charan": 4,
+      "lord": "Rahu",
+      "navmansh": "Meen"
+    },
+    {
+      "serial": 25,
+      "endDegree": 83.33333333,
+      "ayanansh": "83:20",
+      "rashi": "Mithun",
+      "nakshatra": "Punarvasu",
+      "charan": 1,
+      "lord": "Guru",
+      "navmansh": "Mesh"
+    },
+    {
+      "serial": 26,
+      "endDegree": 86.66666667,
+      "ayanansh": "86:40",
+      "rashi": "Mithun",
+      "nakshatra": "Punarvasu",
+      "charan": 2,
+      "lord": "Guru",
+      "navmansh": "Vrishabh"
+    },
+    {
+      "serial": 27,
+      "endDegree": 90.0,
+      "ayanansh": "90:0",
+      "rashi": "Mithun",
+      "nakshatra": "Punarvasu",
+      "charan": 3,
+      "lord": "Guru",
+      "navmansh": "Mithun"
+    },
+    {
+      "serial": 28,
+      "endDegree": 93.33333333,
+      "ayanansh": "93:20",
+      "rashi": "Kark",
+      "nakshatra": "Punarvasu",
+      "charan": 4,
+      "lord": "Guru",
+      "navmansh": "Kark"
+    },
+    {
+      "serial": 29,
+      "endDegree": 96.66666667,
+      "ayanansh": "96:40",
+      "rashi": "Kark",
+      "nakshatra": "Pushya",
+      "charan": 1,
+      "lord": "Shani",
+      "navmansh": "Singh"
+    },
+    {
+      "serial": 30,
+      "endDegree": 100.0,
+      "ayanansh": "100:0",
+      "rashi": "Kark",
+      "nakshatra": "Pushya",
+      "charan": 2,
+      "lord": "Shani",
+      "navmansh": "Kanya"
+    },
+    {
+      "serial": 31,
+      "endDegree": 103.33333333,
+      "ayanansh": "103:20",
+      "rashi": "Kark",
+      "nakshatra": "Pushya",
+      "charan": 3,
+      "lord": "Shani",
+      "navmansh": "Tula"
+    },
+    {
+      "serial": 32,
+      "endDegree": 106.66666667,
+      "ayanansh": "106:40",
+      "rashi": "Kark",
+      "nakshatra": "Pushya",
+      "charan": 4,
+      "lord": "Shani",
+      "navmansh": "Vrishchik"
+    },
+    {
+      "serial": 33,
+      "endDegree": 110.0,
+      "ayanansh": "110:0",
+      "rashi": "Kark",
+      "nakshatra": "Ashlesha",
+      "charan": 1,
+      "lord": "Budh",
+      "navmansh": "Dhanu"
+    },
+    {
+      "serial": 34,
+      "endDegree": 113.33333333,
+      "ayanansh": "113:20",
+      "rashi": "Kark",
+      "nakshatra": "Ashlesha",
+      "charan": 2,
+      "lord": "Budh",
+      "navmansh": "Makar"
+    },
+    {
+      "serial": 35,
+      "endDegree": 116.66666667,
+      "ayanansh": "116:40",
+      "rashi": "Kark",
+      "nakshatra": "Ashlesha",
+      "charan": 3,
+      "lord": "Budh",
+      "navmansh": "Kumbh"
+    },
+    {
+      "serial": 36,
+      "endDegree": 120.0,
+      "ayanansh": "120:0",
+      "rashi": "Kark",
+      "nakshatra": "Ashlesha",
+      "charan": 4,
+      "lord": "Budh",
+      "navmansh": "Meen"
+    },
+    {
+      "serial": 37,
+      "endDegree": 123.33333333,
+      "ayanansh": "123:20",
+      "rashi": "Singh",
+      "nakshatra": "Magha",
+      "charan": 1,
+      "lord": "Ketu",
+      "navmansh": "Mesh"
+    },
+    {
+      "serial": 38,
+      "endDegree": 126.66666667,
+      "ayanansh": "126:40",
+      "rashi": "Singh",
+      "nakshatra": "Magha",
+      "charan": 2,
+      "lord": "Ketu",
+      "navmansh": "Vrishabh"
+    },
+    {
+      "serial": 39,
+      "endDegree": 130.0,
+      "ayanansh": "130:0",
+      "rashi": "Singh",
+      "nakshatra": "Magha",
+      "charan": 3,
+      "lord": "Ketu",
+      "navmansh": "Mithun"
+    },
+    {
+      "serial": 40,
+      "endDegree": 133.33333333,
+      "ayanansh": "133:20",
+      "rashi": "Singh",
+      "nakshatra": "Magha",
+      "charan": 4,
+      "lord": "Ketu",
+      "navmansh": "Kark"
+    },
+    {
+      "serial": 41,
+      "endDegree": 136.66666667,
+      "ayanansh": "136:40",
+      "rashi": "Singh",
+      "nakshatra": "P. Falguni",
+      "charan": 1,
+      "lord": "Shukra",
+      "navmansh": "Singh"
+    },
+    {
+      "serial": 42,
+      "endDegree": 140.0,
+      "ayanansh": "140:0",
+      "rashi": "Singh",
+      "nakshatra": "P. Falguni",
+      "charan": 2,
+      "lord": "Shukra",
+      "navmansh": "Kanya"
+    },
+    {
+      "serial": 43,
+      "endDegree": 143.33333333,
+      "ayanansh": "143:20",
+      "rashi": "Singh",
+      "nakshatra": "P. Falguni",
+      "charan": 3,
+      "lord": "Shukra",
+      "navmansh": "Tula"
+    },
+    {
+      "serial": 44,
+      "endDegree": 146.66666667,
+      "ayanansh": "146:40",
+      "rashi": "Singh",
+      "nakshatra": "P. Falguni",
+      "charan": 4,
+      "lord": "Shukra",
+      "navmansh": "Vrishchik"
+    },
+    {
+      "serial": 45,
+      "endDegree": 150.0,
+      "ayanansh": "150:0",
+      "rashi": "Singh",
+      "nakshatra": "U. Falguni",
+      "charan": 1,
+      "lord": "Surya",
+      "navmansh": "Dhanu"
+    },
+    {
+      "serial": 46,
+      "endDegree": 153.33333333,
+      "ayanansh": "153:20",
+      "rashi": "Kanya",
+      "nakshatra": "U. Falguni",
+      "charan": 2,
+      "lord": "Surya",
+      "navmansh": "Makar"
+    },
+    {
+      "serial": 47,
+      "endDegree": 156.66666667,
+      "ayanansh": "156:40",
+      "rashi": "Kanya",
+      "nakshatra": "U. Falguni",
+      "charan": 3,
+      "lord": "Surya",
+      "navmansh": "Kumbh"
+    },
+    {
+      "serial": 48,
+      "endDegree": 160.0,
+      "ayanansh": "160:0",
+      "rashi": "Kanya",
+      "nakshatra": "U. Falguni",
+      "charan": 4,
+      "lord": "Surya",
+      "navmansh": "Meen"
+    },
+    {
+      "serial": 49,
+      "endDegree": 163.33333333,
+      "ayanansh": "163:20",
+      "rashi": "Kanya",
+      "nakshatra": "Hasta",
+      "charan": 1,
+      "lord": "Chandra",
+      "navmansh": "Mesh"
+    },
+    {
+      "serial": 50,
+      "endDegree": 166.66666667,
+      "ayanansh": "166:40",
+      "rashi": "Kanya",
+      "nakshatra": "Hasta",
+      "charan": 2,
+      "lord": "Chandra",
+      "navmansh": "Vrishabh"
+    },
+    {
+      "serial": 51,
+      "endDegree": 170.0,
+      "ayanansh": "170:0",
+      "rashi": "Kanya",
+      "nakshatra": "Hasta",
+      "charan": 3,
+      "lord": "Chandra",
+      "navmansh": "Mithun"
+    },
+    {
+      "serial": 52,
+      "endDegree": 173.33333333,
+      "ayanansh": "173:20",
+      "rashi": "Kanya",
+      "nakshatra": "Hasta",
+      "charan": 4,
+      "lord": "Chandra",
+      "navmansh": "Kark"
+    },
+    {
+      "serial": 53,
+      "endDegree": 176.66666667,
+      "ayanansh": "176:40",
+      "rashi": "Kanya",
+      "nakshatra": "Chitra",
+      "charan": 1,
+      "lord": "Mangal",
+      "navmansh": "Singh"
+    },
+    {
+      "serial": 54,
+      "endDegree": 180.0,
+      "ayanansh": "180:0",
+      "rashi": "Kanya",
+      "nakshatra": "Chitra",
+      "charan": 2,
+      "lord": "Mangal",
+      "navmansh": "Kanya"
+    },
+    {
+      "serial": 55,
+      "endDegree": 183.33333333,
+      "ayanansh": "183:20",
+      "rashi": "Tula",
+      "nakshatra": "Chitra",
+      "charan": 3,
+      "lord": "Mangal",
+      "navmansh": "Tula"
+    },
+    {
+      "serial": 56,
+      "endDegree": 186.66666667,
+      "ayanansh": "186:40",
+      "rashi": "Tula",
+      "nakshatra": "Chitra",
+      "charan": 4,
+      "lord": "Mangal",
+      "navmansh": "Vrishchik"
+    },
+    {
+      "serial": 57,
+      "endDegree": 190.0,
+      "ayanansh": "190:0",
+      "rashi": "Tula",
+      "nakshatra": "Swati",
+      "charan": 1,
+      "lord": "Rahu",
+      "navmansh": "Dhanu"
+    },
+    {
+      "serial": 58,
+      "endDegree": 193.33333333,
+      "ayanansh": "193:20",
+      "rashi": "Tula",
+      "nakshatra": "Swati",
+      "charan": 2,
+      "lord": "Rahu",
+      "navmansh": "Makar"
+    },
+    {
+      "serial": 59,
+      "endDegree": 196.66666667,
+      "ayanansh": "196:40",
+      "rashi": "Tula",
+      "nakshatra": "Swati",
+      "charan": 3,
+      "lord": "Rahu",
+      "navmansh": "Kumbh"
+    },
+    {
+      "serial": 60,
+      "endDegree": 200.0,
+      "ayanansh": "200:0",
+      "rashi": "Tula",
+      "nakshatra": "Swati",
+      "charan": 4,
+      "lord": "Rahu",
+      "navmansh": "Meen"
+    },
+    {
+      "serial": 61,
+      "endDegree": 203.33333333,
+      "ayanansh": "203:20",
+      "rashi": "Tula",
+      "nakshatra": "Vishakha",
+      "charan": 1,
+      "lord": "Guru",
+      "navmansh": "Mesh"
+    },
+    {
+      "serial": 62,
+      "endDegree": 206.66666667,
+      "ayanansh": "206:40",
+      "rashi": "Tula",
+      "nakshatra": "Vishakha",
+      "charan": 2,
+      "lord": "Guru",
+      "navmansh": "Vrishabh"
+    },
+    {
+      "serial": 63,
+      "endDegree": 210.0,
+      "ayanansh": "210:0",
+      "rashi": "Tula",
+      "nakshatra": "Vishakha",
+      "charan": 3,
+      "lord": "Guru",
+      "navmansh": "Mithun"
+    },
+    {
+      "serial": 64,
+      "endDegree": 213.33333333,
+      "ayanansh": "213:20",
+      "rashi": "Vrischik",
+      "nakshatra": "Vishakha",
+      "charan": 4,
+      "lord": "Guru",
+      "navmansh": "Kark"
+    },
+    {
+      "serial": 65,
+      "endDegree": 216.66666667,
+      "ayanansh": "216:40",
+      "rashi": "Vrischik",
+      "nakshatra": "Anuradha",
+      "charan": 1,
+      "lord": "Shani",
+      "navmansh": "Singh"
+    },
+    {
+      "serial": 66,
+      "endDegree": 220.0,
+      "ayanansh": "220:0",
+      "rashi": "Vrischik",
+      "nakshatra": "Anuradha",
+      "charan": 2,
+      "lord": "Shani",
+      "navmansh": "Kanya"
+    },
+    {
+      "serial": 67,
+      "endDegree": 223.33333333,
+      "ayanansh": "223:20",
+      "rashi": "Vrischik",
+      "nakshatra": "Anuradha",
+      "charan": 3,
+      "lord": "Shani",
+      "navmansh": "Tula"
+    },
+    {
+      "serial": 68,
+      "endDegree": 226.66666667,
+      "ayanansh": "226:40",
+      "rashi": "Vrischik",
+      "nakshatra": "Anuradha",
+      "charan": 4,
+      "lord": "Shani",
+      "navmansh": "Vrishchik"
+    },
+    {
+      "serial": 69,
+      "endDegree": 230.0,
+      "ayanansh": "230:0",
+      "rashi": "Vrischik",
+      "nakshatra": "Jyestha",
+      "charan": 1,
+      "lord": "Budh",
+      "navmansh": "Dhanu"
+    },
+    {
+      "serial": 70,
+      "endDegree": 233.33333333,
+      "ayanansh": "233:20",
+      "rashi": "Vrischik",
+      "nakshatra": "Jyestha",
+      "charan": 2,
+      "lord": "Budh",
+      "navmansh": "Makar"
+    },
+    {
+      "serial": 71,
+      "endDegree": 236.66666667,
+      "ayanansh": "236:40",
+      "rashi": "Vrischik",
+      "nakshatra": "Jyestha",
+      "charan": 3,
+      "lord": "Budh",
+      "navmansh": "Kumbh"
+    },
+    {
+      "serial": 72,
+      "endDegree": 240.0,
+      "ayanansh": "240:0",
+      "rashi": "Vrischik",
+      "nakshatra": "Jyestha",
+      "charan": 4,
+      "lord": "Budh",
+      "navmansh": "Meen"
+    },
+    {
+      "serial": 73,
+      "endDegree": 243.33333333,
+      "ayanansh": "243:20",
+      "rashi": "Dhanu",
+      "nakshatra": "Mool",
+      "charan": 1,
+      "lord": "Ketu",
+      "navmansh": "Mesh"
+    },
+    {
+      "serial": 74,
+      "endDegree": 246.66666667,
+      "ayanansh": "246:40",
+      "rashi": "Dhanu",
+      "nakshatra": "Mool",
+      "charan": 2,
+      "lord": "Ketu",
+      "navmansh": "Vrishabh"
+    },
+    {
+      "serial": 75,
+      "endDegree": 250.0,
+      "ayanansh": "250:0",
+      "rashi": "Dhanu",
+      "nakshatra": "Mool",
+      "charan": 3,
+      "lord": "Ketu",
+      "navmansh": "Mithun"
+    },
+    {
+      "serial": 76,
+      "endDegree": 253.33333333,
+      "ayanansh": "253:20",
+      "rashi": "Dhanu",
+      "nakshatra": "Mool",
+      "charan": 4,
+      "lord": "Ketu",
+      "navmansh": "Kark"
+    },
+    {
+      "serial": 77,
+      "endDegree": 256.66666667,
+      "ayanansh": "256:40",
+      "rashi": "Dhanu",
+      "nakshatra": "P. Shadha",
+      "charan": 1,
+      "lord": "Shukra",
+      "navmansh": "Singh"
+    },
+    {
+      "serial": 78,
+      "endDegree": 260.0,
+      "ayanansh": "260:0",
+      "rashi": "Dhanu",
+      "nakshatra": "P. Shadha",
+      "charan": 2,
+      "lord": "Shukra",
+      "navmansh": "Kanya"
+    },
+    {
+      "serial": 79,
+      "endDegree": 263.33333333,
+      "ayanansh": "263:20",
+      "rashi": "Dhanu",
+      "nakshatra": "P. Shadha",
+      "charan": 3,
+      "lord": "Shukra",
+      "navmansh": "Tula"
+    },
+    {
+      "serial": 80,
+      "endDegree": 266.66666667,
+      "ayanansh": "266:40",
+      "rashi": "Dhanu",
+      "nakshatra": "P. Shadha",
+      "charan": 4,
+      "lord": "Shukra",
+      "navmansh": "Vrishchik"
+    },
+    {
+      "serial": 81,
+      "endDegree": 270.0,
+      "ayanansh": "270:0",
+      "rashi": "Dhanu",
+      "nakshatra": "U. Shadha",
+      "charan": 1,
+      "lord": "Surya",
+      "navmansh": "Dhanu"
+    },
+    {
+      "serial": 82,
+      "endDegree": 273.33333333,
+      "ayanansh": "273:20",
+      "rashi": "Makar",
+      "nakshatra": "U. Shadha",
+      "charan": 2,
+      "lord": "Surya",
+      "navmansh": "Makar"
+    },
+    {
+      "serial": 83,
+      "endDegree": 276.66666667,
+      "ayanansh": "276:40",
+      "rashi": "Makar",
+      "nakshatra": "U. Shadha",
+      "charan": 3,
+      "lord": "Surya",
+      "navmansh": "Kumbh"
+    },
+    {
+      "serial": 84,
+      "endDegree": 280.0,
+      "ayanansh": "280:0",
+      "rashi": "Makar",
+      "nakshatra": "U. Shadha",
+      "charan": 4,
+      "lord": "Surya",
+      "navmansh": "Meen"
+    },
+    {
+      "serial": 85,
+      "endDegree": 283.33333333,
+      "ayanansh": "283:20",
+      "rashi": "Makar",
+      "nakshatra": "Shravan",
+      "charan": 1,
+      "lord": "Chandra",
+      "navmansh": "Mesh"
+    },
+    {
+      "serial": 86,
+      "endDegree": 286.66666667,
+      "ayanansh": "286:40",
+      "rashi": "Makar",
+      "nakshatra": "Shravan",
+      "charan": 2,
+      "lord": "Chandra",
+      "navmansh": "Vrishabh"
+    },
+    {
+      "serial": 87,
+      "endDegree": 290.0,
+      "ayanansh": "290:0",
+      "rashi": "Makar",
+      "nakshatra": "Shravan",
+      "charan": 3,
+      "lord": "Chandra",
+      "navmansh": "Mithun"
+    },
+    {
+      "serial": 88,
+      "endDegree": 293.33333333,
+      "ayanansh": "293:20",
+      "rashi": "Makar",
+      "nakshatra": "Shravan",
+      "charan": 4,
+      "lord": "Chandra",
+      "navmansh": "Kark"
+    },
+    {
+      "serial": 89,
+      "endDegree": 296.66666667,
+      "ayanansh": "296:40",
+      "rashi": "Makar",
+      "nakshatra": "Dhanishtha",
+      "charan": 1,
+      "lord": "Mangal",
+      "navmansh": "Singh"
+    },
+    {
+      "serial": 90,
+      "endDegree": 300.0,
+      "ayanansh": "300:0",
+      "rashi": "Makar",
+      "nakshatra": "Dhanishtha",
+      "charan": 2,
+      "lord": "Mangal",
+      "navmansh": "Kanya"
+    },
+    {
+      "serial": 91,
+      "endDegree": 303.33333333,
+      "ayanansh": "303:20",
+      "rashi": "Kumbh",
+      "nakshatra": "Dhanishtha",
+      "charan": 3,
+      "lord": "Mangal",
+      "navmansh": "Tula"
+    },
+    {
+      "serial": 92,
+      "endDegree": 306.66666667,
+      "ayanansh": "306:40",
+      "rashi": "Kumbh",
+      "nakshatra": "Dhanishtha",
+      "charan": 4,
+      "lord": "Mangal",
+      "navmansh": "Vrishchik"
+    },
+    {
+      "serial": 93,
+      "endDegree": 310.0,
+      "ayanansh": "310:0",
+      "rashi": "Kumbh",
+      "nakshatra": "Shatbhisha",
+      "charan": 1,
+      "lord": "Rahu",
+      "navmansh": "Dhanu"
+    },
+    {
+      "serial": 94,
+      "endDegree": 313.33333333,
+      "ayanansh": "313:20",
+      "rashi": "Kumbh",
+      "nakshatra": "Shatbhisha",
+      "charan": 2,
+      "lord": "Rahu",
+      "navmansh": "Makar"
+    },
+    {
+      "serial": 95,
+      "endDegree": 316.66666667,
+      "ayanansh": "316:40",
+      "rashi": "Kumbh",
+      "nakshatra": "Shatbhisha",
+      "charan": 3,
+      "lord": "Rahu",
+      "navmansh": "Kumbh"
+    },
+    {
+      "serial": 96,
+      "endDegree": 320.0,
+      "ayanansh": "320:0",
+      "rashi": "Kumbh",
+      "nakshatra": "Shatbhisha",
+      "charan": 4,
+      "lord": "Rahu",
+      "navmansh": "Meen"
+    },
+    {
+      "serial": 97,
+      "endDegree": 323.33333333,
+      "ayanansh": "323:20",
+      "rashi": "Kumbh",
+      "nakshatra": "P. Bhadrapad",
+      "charan": 1,
+      "lord": "Guru",
+      "navmansh": "Mesh"
+    },
+    {
+      "serial": 98,
+      "endDegree": 326.66666667,
+      "ayanansh": "326:40",
+      "rashi": "Kumbh",
+      "nakshatra": "P. Bhadrapad",
+      "charan": 2,
+      "lord": "Guru",
+      "navmansh": "Vrishabh"
+    },
+    {
+      "serial": 99,
+      "endDegree": 330.0,
+      "ayanansh": "330:0",
+      "rashi": "Kumbh",
+      "nakshatra": "P. Bhadrapad",
+      "charan": 3,
+      "lord": "Guru",
+      "navmansh": "Mithun"
+    },
+    {
+      "serial": 100,
+      "endDegree": 333.33333333,
+      "ayanansh": "333:20",
+      "rashi": "Meen",
+      "nakshatra": "P. Bhadrapad",
+      "charan": 4,
+      "lord": "Guru",
+      "navmansh": "Kark"
+    },
+    {
+      "serial": 101,
+      "endDegree": 336.66666667,
+      "ayanansh": "336:40",
+      "rashi": "Meen",
+      "nakshatra": "U. Bhadrapad",
+      "charan": 1,
+      "lord": "Shani",
+      "navmansh": "Singh"
+    },
+    {
+      "serial": 102,
+      "endDegree": 340.0,
+      "ayanansh": "340:0",
+      "rashi": "Meen",
+      "nakshatra": "U. Bhadrapad",
+      "charan": 2,
+      "lord": "Shani",
+      "navmansh": "Kanya"
+    },
+    {
+      "serial": 103,
+      "endDegree": 343.33333333,
+      "ayanansh": "343:20",
+      "rashi": "Meen",
+      "nakshatra": "U. Bhadrapad",
+      "charan": 3,
+      "lord": "Shani",
+      "navmansh": "Tula"
+    },
+    {
+      "serial": 104,
+      "endDegree": 346.66666667,
+      "ayanansh": "346:40",
+      "rashi": "Meen",
+      "nakshatra": "U. Bhadrapad",
+      "charan": 4,
+      "lord": "Shani",
+      "navmansh": "Vrishchik"
+    },
+    {
+      "serial": 105,
+      "endDegree": 350.0,
+      "ayanansh": "350:0",
+      "rashi": "Meen",
+      "nakshatra": "Revati",
+      "charan": 1,
+      "lord": "Budh",
+      "navmansh": "Dhanu"
+    },
+    {
+      "serial": 106,
+      "endDegree": 353.33333333,
+      "ayanansh": "353:20",
+      "rashi": "Meen",
+      "nakshatra": "Revati",
+      "charan": 2,
+      "lord": "Budh",
+      "navmansh": "Makar"
+    },
+    {
+      "serial": 107,
+      "endDegree": 356.66666667,
+      "ayanansh": "356:40",
+      "rashi": "Meen",
+      "nakshatra": "Revati",
+      "charan": 3,
+      "lord": "Budh",
+      "navmansh": "Kumbh"
+    },
+    {
+      "serial": 108,
+      "endDegree": 360.0,
+      "ayanansh": "360:0",
+      "rashi": "Meen",
+      "nakshatra": "Revati",
+      "charan": 4,
+      "lord": "Budh",
+      "navmansh": "Meen"
+    }
+  ]
+}

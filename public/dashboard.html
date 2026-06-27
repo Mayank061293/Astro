@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bharat Patni Admin Portal</title>
+
+<link rel="stylesheet" href="css/style.css?v=20260627c">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+<script>
+window.astroAuthReady = false;
+</script>
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+</head>
+
+<body id="mainBody" class="dark-mode">
+<div id="authLoading" class="auth-loading">Checking secure admin session...</div>
+
+<div class="sidebar">
+<div class="sidebar-head">
+<h3>Modules</h3>
+<p>Consultation and client operations</p>
+</div>
+
+<div class="sidebar-stopwatch-card">
+<div class="sidebar-stopwatch-head">
+<span>Stopwatch</span>
+<strong id="stopwatchDisplay">00:00:00</strong>
+</div>
+<div class="stopwatch-actions sidebar-stopwatch-actions">
+<button type="button" id="stopwatchToggleBtn" onclick="toggleStopwatch()">Start</button>
+<button type="button" onclick="resetStopwatch()">Reset</button>
+</div>
+</div>
+
+<button class="sidebar-group-toggle open" type="button" data-sidebar-group="sidebarGroupPrimary" onclick="toggleSidebarGroup('sidebarGroupPrimary')">Client & Operations</button>
+<div id="sidebarGroupPrimary" class="sidebar-group-content">
+<button class="nav-btn" onclick="showSection('quick-access')">Quick Access</button>
+<button class="nav-btn active" onclick="showSection('home')">Home</button>
+<button class="nav-btn" onclick="showSection('client')">Client</button>
+<button class="nav-btn" onclick="showSection('tasks')">Tasks</button>
+<button class="nav-btn" onclick="showSection('reports')">Reports</button>
+<button class="nav-btn" onclick="showSection('reports'); setTimeout(()=>document.getElementById('invoiceClientSelect')?.focus(), 150)">Accounts</button>
+<button class="nav-btn" onclick="showSection('audit-logs')">Audit Logs</button>
+<button class="nav-btn" onclick="showSection('birthday')">Birthday</button>
+<button class="nav-btn" onclick="showSection('bulk')">Bulk</button>
+<button class="nav-btn" onclick="showSection('registration')">Registration Data</button>
+<button class="nav-btn" onclick="showSection('service-data')">Service Data</button>
+</div>
+<button class="sidebar-group-toggle open" type="button" data-sidebar-group="sidebarGroupJyotish" onclick="toggleSidebarGroup('sidebarGroupJyotish')">Jyotish Modules</button>
+<div id="sidebarGroupJyotish" class="sidebar-group-content">
+<button class="nav-btn" onclick="showSection('kundli-report')">Kundli Report</button>
+<button class="nav-btn" onclick="showSection('match-making')">Match Making</button>
+<button class="nav-btn" onclick="showSection('jyotish-hub')">Jyotish Hub</button>
+<button class="nav-btn" onclick="showSection('ephemeris')">Ephemeris</button>
+<button class="nav-btn" onclick="showSection('calendar')">Calendar</button>
+</div>
+</div>
+
+<div class="content">
+
+<div class="topbar">
+<div class="topbar-brand library-brand-trigger" role="button" tabindex="0" onclick="openLibraryModule()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openLibraryModule();}">
+<strong>Bharat Patni Astrologer</strong>
+</div>
+
+<button type="button" class="topbar-panchang-btn" onclick="openDailyPanchangFromNav(event)">Daily Panchang</button>
+
+<div class="topbar-actions">
+<button type="button" class="topbar-todo-btn" onclick="openTodoNotes()">Todo List</button>
+<div class="profile-menu-wrap">
+<button class="profile-trigger" type="button" onclick="toggleProfileMenu(event)">
+<div class="profile-avatar">BP</div>
+<div class="profile-meta">
+<strong id="adminDisplayName">Bharat Patni</strong>
+<span id="adminRoleLabel">Owner account</span>
+</div>
+</button>
+
+<div id="profileMenu" class="profile-menu hidden">
+<div class="profile-card">
+<div class="profile-avatar large">BP</div>
+<div>
+<strong id="profileDisplayName">Bharat Patni</strong>
+<p><span id="profileRoleLabel">Owner</span> | astrology-automation</p>
+</div>
+</div>
+
+<button type="button" onclick="toggleThemeFromMenu()">
+<span>Appearance</span>
+<small id="appearanceLabel">Dark</small>
+</button>
+
+<button type="button" onclick="openSettingsPanel()">
+<span>Settings</span>
+<small>Preferences and workspace</small>
+</button>
+
+<button type="button" onclick="showSection('home'); closeProfileMenu();">
+<span>Dashboard Home</span>
+<small>Return to overview</small>
+</button>
+
+<button type="button" class="danger" onclick="logout()">
+<span>Sign out</span>
+<small>Exit this admin session</small>
+</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="topbar-watch-strip topbar-watch-nav topbar-watch-inline" aria-label="World clocks">
+<div class="world-clock-card compact">
+<button type="button" class="world-clock-trigger" onclick="toggleWorldClockPopup(1)">
+<div class="world-clock-head">
+<span id="worldClockLabel1">--</span>
+<strong id="worldClockTime1">--:--</strong>
+</div>
+<small id="worldClockDate1">--</small>
+</button>
+<div id="worldClockPopup1" class="world-clock-popup hidden">
+<div class="world-clock-popup-head">
+<strong>Clock Settings</strong>
+<button type="button" class="icon-btn world-clock-close" onclick="closeWorldClockPopups()">�</button>
+</div>
+<div class="world-clock-controls">
+<select class="world-clock-country" data-clock="1" onchange="updateWorldClockCities(1)">
+<option value="India">India</option>
+<option value="United Arab Emirates">United Arab Emirates</option>
+<option value="United Kingdom">United Kingdom</option>
+<option value="United States">United States</option>
+<option value="Australia">Australia</option>
+</select>
+<select class="world-clock-city" data-clock="1" onchange="handleWorldClockCityChange()"></select>
+</div>
+</div>
+</div>
+<div class="world-clock-card compact">
+<button type="button" class="world-clock-trigger" onclick="toggleWorldClockPopup(2)">
+<div class="world-clock-head">
+<span id="worldClockLabel2">--</span>
+<strong id="worldClockTime2">--:--</strong>
+</div>
+<small id="worldClockDate2">--</small>
+</button>
+<div id="worldClockPopup2" class="world-clock-popup hidden">
+<div class="world-clock-popup-head">
+<strong>Clock Settings</strong>
+<button type="button" class="icon-btn world-clock-close" onclick="closeWorldClockPopups()">�</button>
+</div>
+<div class="world-clock-controls">
+<select class="world-clock-country" data-clock="2" onchange="updateWorldClockCities(2)">
+<option value="India">India</option>
+<option value="United Arab Emirates" selected>United Arab Emirates</option>
+<option value="United Kingdom">United Kingdom</option>
+<option value="United States">United States</option>
+<option value="Australia">Australia</option>
+</select>
+<select class="world-clock-city" data-clock="2" onchange="handleWorldClockCityChange()"></select>
+</div>
+</div>
+</div>
+<div class="world-clock-card compact">
+<button type="button" class="world-clock-trigger" onclick="toggleWorldClockPopup(3)">
+<div class="world-clock-head">
+<span id="worldClockLabel3">--</span>
+<strong id="worldClockTime3">--:--</strong>
+</div>
+<small id="worldClockDate3">--</small>
+</button>
+<div id="worldClockPopup3" class="world-clock-popup hidden">
+<div class="world-clock-popup-head">
+<strong>Clock Settings</strong>
+<button type="button" class="icon-btn world-clock-close" onclick="closeWorldClockPopups()">�</button>
+</div>
+<div class="world-clock-controls">
+<select class="world-clock-country" data-clock="3" onchange="updateWorldClockCities(3)">
+<option value="India">India</option>
+<option value="United Arab Emirates">United Arab Emirates</option>
+<option value="United Kingdom" selected>United Kingdom</option>
+<option value="United States">United States</option>
+<option value="Australia">Australia</option>
+</select>
+<select class="world-clock-city" data-clock="3" onchange="handleWorldClockCityChange()"></select>
+</div>
+</div>
+
+</div>
+</div>
+
+<div id="worldClockBackdrop" class="world-clock-backdrop hidden" onclick="closeWorldClockPopups()"></div>
+
+<div id="dailyPanchangModal" class="popup hidden daily-panchang-modal" onclick="handleDailyPanchangBackdrop(event)">
+<div class="popup-box daily-panchang-box">
+<div class="daily-panchang-head">
+<div>
+<p class="topbar-kicker">Daily Panchang</p>
+<h3 id="dailyPanchangTitle">Daily Panchang</h3>
+</div>
+<button type="button" class="client-workspace-close" onclick="closeDailyPanchangPopup()">Close</button>
+</div>
+<label class="daily-panchang-date">
+<span>Date</span>
+<input id="dailyPanchangDate" type="date" onchange="updateDailyPanchangPopup(this.value)">
+</label>
+<div id="dailyPanchangContent" class="daily-panchang-grid">Loading...</div>
+</div>
+</div>
+
+<div id="settingsPanel" class="settings-overlay hidden">
+<div class="card settings-panel">
+<div class="settings-head">
+<div>
+<p class="topbar-kicker">Workspace Settings</p>
+<h3>Appearance & Session</h3>
+</div>
+<button type="button" class="icon-btn" onclick="closeSettingsPanel()">�</button>
+</div>
+
+<div class="settings-grid">
+<button type="button" class="settings-option" onclick="setThemeMode('dark')">
+<strong>Dark Theme</strong>
+<span>Cosmic dark interface for daily work</span>
+</button>
+
+<button type="button" class="settings-option" onclick="setThemeMode('system')">
+<strong>System Theme</strong>
+<span>Follow device appearance automatically</span>
+</button>
+
+<button type="button" class="settings-option" onclick="setThemeMode('light')">
+<strong>Light Theme</strong>
+<span>Soft parchment interface with readable contrast</span>
+</button>
+
+<button type="button" class="settings-option" onclick="showSection('ephemeris'); closeSettingsPanel();">
+<strong>Open Ephemeris</strong>
+<span>Jump straight into transit lookup</span>
+</button>
+
+<button type="button" class="settings-option" onclick="showSection('home'); closeSettingsPanel();">
+<strong>Dashboard Home</strong>
+<span>Return to overview cards and latest tasks</span>
+</button>
+
+<button type="button" class="settings-option" onclick="logout()">
+<strong>Sign Out</strong>
+<span>Clear session and return to login page</span>
+</button>
+</div>
+</div>
+</div>
+
+<div id="quick-access" class="section">
+<h2 class="section-title">Quick Access</h2>
+
+<div class="section-hero" style="display:none;">
+<div>
+<p class="topbar-kicker">Launch Workspace</p>
+<h3>Yahan se kisi bhi module me direct jao. Ye dedicated quick buttons page hai.</h3>
+</div>
+</div>
+
+<div class="quick-access-grid">
+<button class="quick-launch-card" type="button" onclick="showSection('home')">
+<span class="quick-launch-kicker">Overview</span>
+<strong>Dashboard</strong>
+<small>Metrics, recent tasks, and weekly activity</small>
+</button>
+
+<button class="quick-launch-card" type="button" onclick="showSection('client')">
+<span class="quick-launch-kicker">Records</span>
+<strong>Client</strong>
+<small>Client search, profile details, files, and CRM actions</small>
+</button>
+
+<button class="quick-launch-card" type="button" onclick="showSection('tasks')">
+<span class="quick-launch-kicker">Operations</span>
+<strong>Tasks</strong>
+<small>Create, update, filter, and track reading tasks</small>
+</button>
+
+<button class="quick-launch-card" type="button" onclick="showSection('reports')">
+<span class="quick-launch-kicker">Finance</span>
+<strong>Reports</strong>
+<small>Revenue summaries, exports, and business reports</small>
+</button>
+
+<button class="quick-launch-card" type="button" onclick="showSection('reports'); setTimeout(()=>document.getElementById('invoiceClientSelect')?.focus(), 150)">
+<span class="quick-launch-kicker">Accounts</span>
+<strong>Invoices</strong>
+<small>Create invoices, track dues, and open accounting ledger</small>
+</button>
+
+<button class="quick-launch-card" type="button" onclick="showSection('audit-logs')">
+<span class="quick-launch-kicker">Governance</span>
+<strong>Audit Logs</strong>
+<small>Review client edits, file moves, QR shares, and storage changes</small>
+</button>
+
+<button class="quick-launch-card" type="button" onclick="showSection('client'); setTimeout(()=>document.getElementById('searchClient')?.focus(), 150)">
+<span class="quick-launch-kicker">Payments</span>
+<strong>Payment Request</strong>
+<small>Create QR / UPI payment links from the selected client profile</small>
+</button>
+
+<button class="quick-launch-card" type="button" onclick="showSection('birthday')">
+<span class="quick-launch-kicker">Greetings</span>
+<strong>Birthday</strong>
+<small>Today's birthdays and quick wish actions</small>
+</button>
+
+<button class="quick-launch-card" type="button" onclick="showSection('bulk')">
+<span class="quick-launch-kicker">Outreach</span>
+<strong>Bulk</strong>
+<small>WhatsApp and email messaging by audience filters</small>
+</button>
+
+<button class="quick-launch-card" type="button" onclick="showSection('registration')">
+<span class="quick-launch-kicker">Data</span>
+<strong>Registration Data</strong>
+<small>Client registration records and date-based CSV table</small>
+</button>
+
+<button class="quick-launch-card" type="button" onclick="window.open('register.html', '_blank')">
+<span class="quick-launch-kicker">Onboarding</span>
+<strong>Client Registration Form</strong>
+<small>Open/share the public new client registration form</small>
+</button>
+
+<button class="quick-launch-card" type="button" onclick="window.open('service-request.html', '_blank')">
+<span class="quick-launch-kicker">Service</span>
+<strong>Service Request Form</strong>
+<small>Open/share the public service request form</small>
+</button>
+
+<button class="quick-launch-card" type="button" onclick="showSection('service-data')">
+<span class="quick-launch-kicker">Service</span>
+<strong>Service Data</strong>
+<small>Service request form entries in CSV-style table</small>
+</button>
+
+<button class="quick-launch-card" type="button" onclick="showSection('kundli-report')">
+<span class="quick-launch-kicker">Reports</span>
+<strong>Kundli</strong>
+<small>Full Astro Office style kundli report generation</small>
+</button>
+
+<button class="quick-launch-card" type="button" onclick="showSection('match-making')">
+<span class="quick-launch-kicker">Marriage</span>
+<strong>Match</strong>
+<small>Compatibility, guna milan, and marriage dossier</small>
+</button>
+
+<button class="quick-launch-card" type="button" onclick="showSection('jyotish-hub')">
+<span class="quick-launch-kicker">Astrology Suite</span>
+<strong>Jyotish Hub</strong>
+<small>Live transit, calculators, panchang timing, and internal astrology workspace</small>
+</button>
+
+<button class="quick-launch-card" type="button" onclick="showSection('ephemeris')">
+<span class="quick-launch-kicker">Transit</span>
+<strong>Ephemeris</strong>
+<small>Shani tracking, rashi lookup, and transit tools</small>
+</button>
+
+<button class="quick-launch-card" type="button" onclick="showSection('calendar')">
+<span class="quick-launch-kicker">Schedule</span>
+<strong>Calendar</strong>
+<small>Events, due dates, reminders, and birthdays</small>
+</button>
+</div>
+</div>
+
+<div id="jyotish-hub" class="section">
+<h2 class="section-title">Jyotish Hub</h2>
+
+<div class="section-hero" hidden>
+<div>
+<p class="topbar-kicker">Internal Astrology Workspace</p>
+<h3>Current planets, panchang timing, calculators, and direct module launch ek hi admin view me.</h3>
+</div>
+</div>
+
+<div class="jyotish-hub-grid">
+<div class="card jyotish-hero-card">
+<div class="jyotish-hero-copy">
+<p class="topbar-kicker">Live Admin Layer</p>
+<h3>Consultation-ready Jyotish control room</h3>
+<p>Yahan se aap Kundli, Match, Ephemeris, Muhurat aur timing tools ek hi design language me access kar sakte ho. Yeh public page nahi, aapke internal workflow ke liye bana hai.</p>
+</div>
+<div class="jyotish-orbit-stage">
+<div class="jyotish-orbit one"></div>
+<div class="jyotish-orbit two"></div>
+<div class="jyotish-orbit three"></div>
+<div class="jyotish-sun-core">Surya</div>
+</div>
+</div>
+
+<div class="jyotish-launch-grid">
+<button class="quick-launch-card" type="button" onclick="showSection('kundli-report')">
+<span class="quick-launch-kicker">Kundli</span>
+<strong>Kundli Workspace</strong>
+<small>Generate detailed chart reports and reading sheets</small>
+</button>
+<button class="quick-launch-card" type="button" onclick="showSection('match-making')">
+<span class="quick-launch-kicker">Marriage</span>
+<strong>Match Making</strong>
+<small>Compatibility, guna milan and marriage dossier tools</small>
+</button>
+<button class="quick-launch-card" type="button" onclick="showSection('ephemeris')">
+<span class="quick-launch-kicker">Transit</span>
+<strong>Live Transit</strong>
+<small>Open full ephemeris workspace with daily lookup and transit finder</small>
+</button>
+<button class="quick-launch-card" type="button" onclick="showSection('calendar')">
+<span class="quick-launch-kicker">Timing</span>
+<strong>Calendar</strong>
+<small>Events, reminders, date planning and astro scheduling</small>
+</button>
+</div>
+</div>
+
+<div class="jyotish-workbench">
+<div class="card">
+<div class="jyotish-card-head">
+<div>
+<p class="topbar-kicker">Current Planet Section</p>
+<h3>Current Planetary Positions</h3>
+</div>
+<div class="jyotish-meta-row">
+<span id="hubTransitDate">Date</span>
+<span id="hubTransitTime">Sidereal Time</span>
+</div>
+</div>
+<div id="hubPlanetGrid" class="jyotish-planet-grid"></div>
+</div>
+
+<div class="card">
+<div class="jyotish-card-head">
+<div>
+<p class="topbar-kicker">Shani Check</p>
+<h3>Sade Sati Calculator</h3>
+</div>
+</div>
+<div class="jyotish-tool-form">
+<label>
+<span>Janma Rashi</span>
+<select id="hubSadeSatiRashi">
+<option>Mesh</option>
+<option>Vrishabh</option>
+<option>Mithun</option>
+<option>Kark</option>
+<option>Simha</option>
+<option>Kanya</option>
+<option>Tula</option>
+<option>Vrischik</option>
+<option>Dhanu</option>
+<option>Makar</option>
+<option>Kumbh</option>
+<option selected>Meen</option>
+</select>
+</label>
+<label>
+<span>Transit Date</span>
+<input id="hubSadeSatiDate" type="date">
+</label>
+</div>
+<div class="hero-actions">
+<button class="primary-btn" type="button" onclick="runHubSadeSatiCalculator()">Check Sade Sati</button>
+</div>
+<div id="hubSadeSatiResult" class="jyotish-result-grid"></div>
+</div>
+
+<div class="card">
+<div class="jyotish-card-head">
+<div>
+<p class="topbar-kicker">Daily Muhurat</p>
+<h3>Rahu Kaal & Abhijit</h3>
+</div>
+</div>
+<div class="jyotish-tool-form three">
+<label>
+<span>Date</span>
+<input id="hubMuhuratDate" type="date">
+</label>
+<label>
+<span>Sunrise</span>
+<input id="hubSunriseTime" type="time" value="06:00">
+</label>
+<label>
+<span>Sunset</span>
+<input id="hubSunsetTime" type="time" value="18:00">
+</label>
+</div>
+<div class="hero-actions">
+<button class="primary-btn" type="button" onclick="runHubMuhuratCalculator()">Calculate Muhurat</button>
+</div>
+<div id="hubMuhuratResult" class="jyotish-result-grid"></div>
+</div>
+
+<div class="card">
+<div class="jyotish-card-head">
+<div>
+<p class="topbar-kicker">Day Planner</p>
+<h3>Choghadiya</h3>
+</div>
+</div>
+<div class="jyotish-tool-form three">
+<label>
+<span>Date</span>
+<input id="hubChoghadiyaDate" type="date">
+</label>
+<label>
+<span>Sunrise</span>
+<input id="hubChoghadiyaSunrise" type="time" value="06:00">
+</label>
+<label>
+<span>Sunset</span>
+<input id="hubChoghadiyaSunset" type="time" value="18:00">
+</label>
+</div>
+<div class="hero-actions">
+<button class="primary-btn" type="button" onclick="runHubChoghadiyaCalculator()">Calculate Choghadiya</button>
+</div>
+<div id="hubChoghadiyaResult" class="jyotish-observance-grid"></div>
+</div>
+
+<div class="card">
+<div class="jyotish-card-head">
+<div>
+<p class="topbar-kicker">Transit Summary</p>
+<h3>Today&apos;s Jyotish Note</h3>
+</div>
+</div>
+<div id="hubTransitNarrative" class="jyotish-narrative-box"></div>
+</div>
+
+<div class="card">
+<div class="jyotish-card-head">
+<div>
+<p class="topbar-kicker">Panchang Snapshot</p>
+<h3>Daily Panchang</h3>
+</div>
+</div>
+<div class="jyotish-tool-form">
+<label>
+<span>Panchang Date</span>
+<input id="hubPanchangDate" type="date" onchange="updateHubPanchangDate('hubPanchangDate')">
+</label>
+</div>
+<div id="hubPanchangGrid" class="jyotish-result-grid"></div>
+</div>
+
+<div class="card">
+<div class="jyotish-card-head">
+<div>
+<p class="topbar-kicker">Free Calculator</p>
+<h3>Rashi & Nakshatra</h3>
+</div>
+</div>
+<div class="jyotish-tool-form">
+<label>
+<span>Date</span>
+<input id="hubCalcDate" type="date">
+</label>
+<label>
+<span>Focus</span>
+<select id="hubCalcMode">
+<option value="rashi">Moon Sign</option>
+<option value="nakshatra">Nakshatra</option>
+</select>
+</label>
+</div>
+<div class="hero-actions">
+<button class="primary-btn" type="button" onclick="runHubMoonCalculator()">Calculate</button>
+</div>
+<div id="hubMoonCalcResult" class="jyotish-result-grid"></div>
+</div>
+
+<div class="card">
+<div class="jyotish-card-head">
+<div>
+<p class="topbar-kicker">Free Calculator</p>
+<h3>Navamsa Calculator</h3>
+</div>
+</div>
+<div class="jyotish-tool-form three">
+<label>
+<span>Rashi</span>
+<select id="hubNavamsaRashi">
+<option>Mesh</option>
+<option>Vrishabh</option>
+<option>Mithun</option>
+<option>Kark</option>
+<option>Simha</option>
+<option>Kanya</option>
+<option>Tula</option>
+<option>Vrischik</option>
+<option>Dhanu</option>
+<option>Makar</option>
+<option>Kumbh</option>
+<option selected>Meen</option>
+</select>
+</label>
+<label>
+<span>Degree</span>
+<input id="hubNavamsaDegree" type="number" min="0" max="29" step="1" value="10">
+</label>
+<label>
+<span>Minute</span>
+<input id="hubNavamsaMinute" type="number" min="0" max="59" step="1" value="0">
+</label>
+</div>
+<div class="hero-actions">
+<button class="primary-btn" type="button" onclick="runHubNavamsaCalculator()">Calculate Navamsa</button>
+</div>
+<div id="hubNavamsaResult" class="jyotish-result-grid"></div>
+</div>
+
+<div class="card">
+<div class="jyotish-card-head">
+<div>
+<p class="topbar-kicker">Muhurat Filter</p>
+<h3>Purpose Based Muhurat</h3>
+</div>
+</div>
+<div class="jyotish-tool-form">
+<label>
+<span>Purpose</span>
+<select id="hubMuhuratPurpose">
+<option value="general">General Subha Muhurat</option>
+<option value="marriage">Marriage Muhurat</option>
+<option value="business">Business Muhurat</option>
+<option value="travel">Travel Muhurat</option>
+</select>
+</label>
+<label>
+<span>Reference Date</span>
+<input id="hubPurposeDate" type="date">
+</label>
+</div>
+<div class="hero-actions">
+<button class="primary-btn" type="button" onclick="runHubPurposeMuhurat()">Suggest Muhurat</button>
+</div>
+<div id="hubPurposeMuhuratResult" class="jyotish-result-grid"></div>
+</div>
+
+<div class="card">
+<div class="jyotish-card-head">
+<div>
+<p class="topbar-kicker">Upcoming Dates</p>
+<h3>Purnima, Amavasya, Ekadashi, Sankranti</h3>
+</div>
+</div>
+<div id="hubObservanceGrid" class="jyotish-observance-grid"></div>
+</div>
+
+<div class="card" style="grid-column:1/-1">
+<div class="jyotish-card-head">
+<div>
+<p class="topbar-kicker">Internal Knowledge</p>
+<h3>Learn Astrology</h3>
+</div>
+</div>
+<div class="jyotish-learn-grid">
+<div class="jyotish-learn-card">
+<small>Transit Reading</small>
+<strong>Shani + Guru + Chandra Method</strong>
+<span>Daily consultation me pehle Shani ko base tone, Guru ko expansion lens aur Chandra ko emotional trigger ke roop me compare karo.</span>
+</div>
+<div class="jyotish-learn-card">
+<small>Panchang</small>
+<strong>Tithi + Nakshatra Quick Use</strong>
+<span>Tithi event mood batati hai, Nakshatra execution quality. Muhurat select karte waqt dono ko ek saath read karo.</span>
+</div>
+<div class="jyotish-learn-card">
+<small>Marriage Reading</small>
+<strong>Navamsa Support Logic</strong>
+<span>Rashi chart se base promise lo, D9 se sustenance aur maturity check karo, phir 7th house notes ke saath combine karo.</span>
+</div>
+<div class="jyotish-learn-card">
+<small>Remedy Angle</small>
+<strong>Transit to Remedy Mapping</strong>
+<span>Heavy Shani = discipline remedy, weak Chandra = emotional stability remedy, afflicted Guru = guidance and sattva-building remedy.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ================= HOME ================= -->
+<div id="home" class="section active">
+<h2 class="section-title">Dashboard</h2>
+
+<div class="section-hero">
+<div>
+<p class="topbar-kicker">Workspace Overview</p>
+<h3>Daily operations, client flow, and reading pipeline in one place.</h3>
+</div>
+</div>
+
+<div class="card-grid metrics-grid">
+
+<div class="card">
+<h4>Today's Tasks</h4>
+<h2 id="todayTasks">0</h2>
+</div>
+
+<div class="card">
+<h4>Overdue Tasks</h4>
+<h2 id="overdueTasks">0</h2>
+</div>
+
+<div class="card">
+<h4>Pending Payments</h4>
+<h2 id="pendingPayments">0</h2>
+</div>
+
+<div class="card">
+<h4>Today's Birthdays</h4>
+<h2 id="todayBirthdays">0</h2>
+</div>
+
+</div>
+
+<div class="card-grid metrics-grid">
+<div class="card">
+<h4>Total Clients</h4>
+<h2 id="totalClients">0</h2>
+</div>
+
+<div class="card">
+<h4>Total Sales</h4>
+<h2 id="totalSales">0</h2>
+</div>
+
+<div class="card">
+<h4>Monthly Clients</h4>
+<h2 id="monthlyClients">0</h2>
+</div>
+
+<div class="card">
+<h4>Monthly Sales</h4>
+<h2 id="monthlySales">0</h2>
+</div>
+</div>
+
+<div class="home-panels">
+
+<!-- THIS WEEK CLIENTS -->
+
+<div class="card home-panel-side">
+
+<h3>This Week Clients</h3>
+
+<div id="weekClients">
+Loading...
+</div>
+
+</div>
+
+
+<!-- LATEST TASK -->
+
+<div class="card home-panel-main">
+
+<h3>Latest Task</h3>
+
+<table class="task-table">
+
+<thead>
+<tr>
+<th>Client</th>
+<th>Person</th>
+<th>Amount</th>
+<th>Payment</th>
+<th>Status</th>
+<th>Priority</th>
+</tr>
+</thead>
+
+<tbody id="latestTasksBody">
+<tr>
+<td colspan="6">Loading...</td>
+</tr>
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<footer class="home-direct-links">
+<div class="home-direct-brand">
+<strong>Bharat Patni Astrologer</strong>
+<span>Useful daily workspace links</span>
+</div>
+<div class="home-direct-columns">
+<div class="home-direct-column">
+<h4>Time & Tools</h4>
+<a href="https://www.timeanddate.com/" target="_blank" rel="noopener">Time and Date</a>
+<a href="https://www.zoho.com/notebook/" target="_blank" rel="noopener">Zoho Notebook</a>
+<button type="button" class="home-direct-button" onclick="openTodoNotes()">To Do List</button>
+<a href="https://keep.google.com/u/0/" target="_blank" rel="noopener">Google Keep</a>
+<a href="https://www.latlong.net/" target="_blank" rel="noopener">Latitude and Longitude</a>
+</div>
+<div class="home-direct-column">
+<h4>Astrology</h4>
+<a href="https://www.drikpanchang.com/" target="_blank" rel="noopener">Drik Panchang</a>
+<a href="https://meet.google.com/afm-vdpg-hct?pli=1" target="_blank" rel="noopener">Google Meet</a>
+<a href="https://web.whatsapp.com/" target="_blank" rel="noopener">WhatsApp Web</a>
+</div>
+<div class="home-direct-column">
+<h4>Social</h4>
+<a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+<a href="https://www.twitter.com/" target="_blank" rel="noopener">Twitter</a>
+<a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+</div>
+</div>
+</footer>
+
+</div> <!-- HOME SECTION CLOSED -->
+
+<!-- ================= CLIENT ================= -->
+<div id="client" class="section">
+
+<div class="card client-search-card">
+<h2 class="section-title">Client Records</h2>
+<div class="client-search-shell">
+<div class="client-search-bar">
+<input id="searchClient" placeholder="Search Client" oninput="searchClient()">
+<button onclick="searchClient()">Search</button>
+<button onclick="resetClient()">Reset</button>
+</div>
+<div id="searchResults" class="search-results-dropdown"></div>
+</div>
+</div>
+
+<div id="selectedClientBanner" class="selected-client-banner hidden">
+<span class="client-workspace-kicker">Selected Client</span>
+<strong id="selectedClientBannerName">No client selected</strong>
+<small id="selectedClientBannerMeta">Search karke client open kijiye, phir niche ke cards usi client ke liye kaam karenge.</small>
+</div>
+
+<div id="clientWorkspaceCards" class="client-workspace-grid hidden">
+<button type="button" class="client-workspace-card" onclick="openClientWorkspaceModal('details')">
+<span class="client-workspace-kicker">Client Profile</span>
+<strong>Client Details</strong>
+<small id="clientDetailsCardSummary">Client select karte hi full profile popup me khulega.</small>
+</button>
+
+<button type="button" class="client-workspace-card" onclick="openClientWorkspaceModal('folder')">
+<span class="client-workspace-kicker">Storage</span>
+<strong>Client Folder</strong>
+<small id="clientFolderCardSummary">Folders, upload, share portal, aur file actions popup me khulenge.</small>
+</button>
+
+<button type="button" class="client-workspace-card" onclick="openClientWorkspaceModal('payments')">
+<span class="client-workspace-kicker">Accounts</span>
+<strong>Client Payments & QR Share</strong>
+<small id="clientPaymentsCardSummary">Payment entry aur QR share tools popup me fast access ke liye milenge.</small>
+</button>
+
+<button type="button" class="client-workspace-card" onclick="openClientWorkspaceModal('audio')">
+<span class="client-workspace-kicker">Audio</span>
+<strong>Audio Recorder</strong>
+<small id="clientAudioCardSummary">Recording, PDF preview, aur linked audio ek focused popup me milega.</small>
+</button>
+</div>
+
+<div id="clientFolderModal" class="popup hidden client-workspace-modal" onclick="handleClientWorkspaceBackdrop(event, 'clientFolderModal')">
+<div class="popup-box client-workspace-box client-workspace-box-wide">
+<div class="client-workspace-modal-head">
+<div>
+<span class="client-workspace-kicker">Storage Workspace</span>
+<h3>Client Folder</h3>
+</div>
+<button type="button" class="client-workspace-close" onclick="closeClientWorkspaceModal('clientFolderModal')">Close</button>
+</div>
+
+<div id="folderSection" class="card hidden">
+
+<h3>Client Folder</h3>
+
+<div id="mainFolderButtons" class="folder-buttons folder-buttons-hidden">
+<button onclick="loadFolder('Accounts')">Accounts</button>
+<button onclick="loadFolder('Audio')">Audio</button>
+<button onclick="loadFolder('Horoscope')">Horoscope</button>
+<button onclick="loadFolder('MatchMaking')">MatchMaking</button>
+<button onclick="loadFolder('Media')">Media</button>
+</div>
+
+<div id="clientFolderExplorer" class="client-folder-explorer">
+<div class="client-folder-tree-pane">
+<div id="clientFolderTree" class="client-folder-tree">Select a client to load folders...</div>
+</div>
+<div class="client-folder-content-pane">
+<div class="folder-action-bar">
+<button type="button" onclick="createClientFolder()">New Folder</button>
+<button type="button" onclick="triggerClientFolderUpload()">Upload</button>
+<button type="button" onclick="openSelectedFilesSharePopup()">Share Selected</button>
+</div>
+<div id="folderPathBar" class="folder-path-bar hidden"></div>
+<div id="filesList"></div>
+</div>
+</div>
+
+<div class="folder-hidden-controls">
+<select id="folderSelect" onchange="handleUploadFolderChange()">
+<option value="Accounts">Accounts</option>
+<option value="Audio">Audio</option>
+<option value="Horoscope">Horoscope</option>
+<option value="MatchMaking">MatchMaking</option>
+<option value="Media">Media</option>
+</select>
+
+<div id="matchMakingFolderCreator" style="display:none;margin-top:10px;">
+
+<select id="matchMakingSubFolderSelect" style="width:220px;margin-right:8px;">
+<option value="">MatchMaking Root Folder</option>
+</select>
+
+<input 
+type="text" 
+id="newSubFolderName" 
+placeholder="Enter Match Making Folder Name"
+style="width:200px;"
+>
+
+<button onclick="createMatchMakingFolder()">
+Create Folder
+</button>
+
+</div>
+
+<input type="file" id="fileUpload" multiple onchange="uploadFile()">
+<select id="shareFolderSelect" onchange="updateShareFileOptions()">
+<option value="">Entire Client Portal</option>
+</select>
+<select id="shareFileSelect" onchange="updateShareSelectionSummary()">
+<option value="">Whole selected folder</option>
+</select>
+<div id="shareSelectionSummary" class="share-selection-summary">Whole client portal share hoga.</div>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<div id="clientDetailsModal" class="popup hidden client-workspace-modal" onclick="handleClientWorkspaceBackdrop(event, 'clientDetailsModal')">
+<div class="popup-box client-workspace-box">
+<div class="client-workspace-modal-head">
+<div>
+<span class="client-workspace-kicker">Profile Workspace</span>
+<h3>Client Details</h3>
+</div>
+<button type="button" class="client-workspace-close" onclick="closeClientWorkspaceModal('clientDetailsModal')">Close</button>
+</div>
+<div id="clientDetails"></div>
+</div>
+</div>
+
+<div id="clientPaymentsModal" class="popup hidden client-workspace-modal" onclick="handleClientWorkspaceBackdrop(event, 'clientPaymentsModal')">
+<div class="popup-box client-workspace-box">
+<div class="client-workspace-modal-head">
+<div>
+<span class="client-workspace-kicker">Accounts Workspace</span>
+<h3>Client Payments & QR Share</h3>
+</div>
+<button type="button" class="client-workspace-close" onclick="closeClientWorkspaceModal('clientPaymentsModal')">Close</button>
+</div>
+<div id="clientPaymentsPanel" class="card client-payments-panel"></div>
+</div>
+</div>
+
+<!-- Audio Section -->
+<div id="audioSectionModal" class="popup hidden client-workspace-modal" onclick="handleClientWorkspaceBackdrop(event, 'audioSectionModal')">
+<div class="popup-box client-workspace-box client-workspace-box-audio">
+<div class="client-workspace-modal-head">
+<div>
+<span class="client-workspace-kicker">Audio Workspace</span>
+<h3>Audio Recorder</h3>
+</div>
+<button type="button" class="client-workspace-close" onclick="closeClientWorkspaceModal('audioSectionModal')">Close</button>
+</div>
+<div id="audioSection" class="card">
+<div class="audio-section-head">
+<h3>Audio Recorder</h3>
+<div class="audio-section-actions">
+<button type="button" class="audio-fullscreen-btn" onclick="toggleAudioRecorderFullscreen()">Full Screen</button>
+</div>
+</div>
+<div class="audio-recorder-shell">
+<div class="audio-preview-column">
+<div class="audio-preview-selectors">
+<label class="audio-preview-field">
+<span>Select Folder</span>
+<select id="audioLinkedFolderSelect" onchange="handleAudioRecorderFolderChange()">
+<option value="">Select folder</option>
+<option value="Horoscope">Horoscope</option>
+<option value="MatchMaking">MatchMaking</option>
+</select>
+</label>
+<label class="audio-preview-field">
+<span>Select File</span>
+<select id="audioLinkedFileSelect" onchange="previewSelectedAudioTarget()">
+<option value="">Select PDF to preview</option>
+</select>
+</label>
+</div>
+<div class="audio-preview-stage audio-preview-stage-empty">
+<div class="audio-preview-title">Preview File</div>
+<div id="audioLinkedFilePreviewEmpty" class="audio-preview-empty">Select file kijiye, preview yahin dikhega.</div>
+<iframe id="audioLinkedFilePreview" title="Selected PDF preview" class="hidden"></iframe>
+</div>
+<canvas id="waveCanvas" width="600" height="100"
+style="background:#0f172a; margin-top:10px; border-radius:8px;"></canvas>
+<div class="audio-recorder-meta">
+<div id="timer">00:00</div>
+</div>
+</div>
+<div class="audio-control-rail">
+<button type="button" id="audioStartBtn" class="audio-control-btn audio-control-record" onclick="startRecording()" title="Start Recording"></button>
+<button type="button" id="audioPauseBtn" class="audio-control-btn" onclick="pauseRecording()" title="Pause Recording"></button>
+<button type="button" id="audioResumeBtn" class="audio-control-btn" onclick="resumeRecording()" title="Resume Recording"></button>
+<button type="button" id="audioStopBtn" class="audio-control-btn" onclick="stopRecording()" title="Stop Recording"></button>
+</div>
+</div>
+
+<div id="audioEditorPanel" class="audio-editor-panel hidden"></div>
+
+<div id="audioList" class="hidden"></div>
+
+</div>
+
+</div>
+</div>
+</div>  <!-- 🔴 CLIENT SECTION CLOSED PROPERLY -->
+
+<!-- ================= TASKS ================= -->
+<div id="tasks" class="section">
+
+<div class="card">
+<h2 class="section-title">Tasks</h2>
+<h3>Tasks Management</h3>
+
+<button onclick="openTaskForm()">+ New Task</button>
+
+<br><br>
+
+<table border="1" width="100%" id="tasksTable">
+
+<thead>
+<tr>
+<th>
+Task
+<br>
+<input type="text" onkeyup="filterTasks(0)">
+</th>
+
+<th>
+Client
+<br>
+<input type="text" onkeyup="filterTasks(1)">
+</th>
+
+<th>
+Person
+<br>
+<input type="text" onkeyup="filterTasks(2)">
+</th>
+
+<th>
+Priority
+<br>
+<input type="text" onkeyup="filterTasks(3)">
+</th>
+
+<th>
+Due Date
+<br>
+<input type="text" onkeyup="filterTasks(4)">
+</th>
+
+<th>
+Amount
+<br>
+<input type="text" onkeyup="filterTasks(5)">
+</th>
+
+<th>
+Payment
+<br>
+<input type="text" onkeyup="filterTasks(6)">
+</th>
+
+<th>
+Status
+<br>
+<input type="text" onkeyup="filterTasks(7)">
+</th>
+
+<th>
+Notes
+<br>
+<input type="text" onkeyup="filterTasks(8)">
+</th>
+</tr>
+</thead>
+
+<tbody id="tasksBody">
+
+<tr>
+<td>Kundli Reading</td>
+<td>Raj Sharma</td>
+<td>Neha Sharma</td>
+<td>High</td>
+<td>10 March</td>
+<td>₹2000</td>
+<td>Pending</td>
+<td>Pending</td>
+
+<td>
+<button>Receive</button>
+<button>Complete</button>
+<button>Delete</button>
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+</div>
+
+<!-- Task Form Popup -->
+
+<div id="taskPopup">
+
+<div class="card task-form">
+
+<h3>Create New Task</h3>
+
+<div class="form-group">
+<label>Client Name</label>
+
+<input 
+type="text" 
+id="taskClient" 
+placeholder="Type client name..."
+onkeyup="searchClients(this.value)"
+>
+
+<div id="clientSuggestions"></div>
+
+</div>
+
+<div class="form-group">
+<label>Task Type</label>
+
+<select id="taskType">
+<option>Kundli Reading</option>
+<option>Matchmaking</option>
+<option>Consultation</option>
+<option>Report Preparation</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Person Name</label>
+
+<input 
+type="text" 
+id="taskPerson" 
+placeholder="Person name"
+>
+
+</div>
+
+<div class="form-group">
+<label>Priority</label>
+
+<select id="taskPriority">
+<option>Low</option>
+<option selected>Normal</option>
+<option>High</option>
+<option>Urgent</option>
+</select>
+
+</div>
+
+<div class="form-group">
+<label>Due Date</label>
+
+<input type="date" id="taskDueDate">
+
+</div>
+
+<div class="form-group">
+<label>Expected Amount</label>
+
+<input 
+type="number" 
+id="taskAmount" 
+placeholder="Enter amount"
+>
+
+</div>
+
+<div class="form-group">
+<label>Date of Birth</label>
+<input type="date" id="taskDOB">
+</div>
+
+<div class="form-group">
+<label>Time of Birth</label>
+<input type="time" id="taskBirthTime">
+</div>
+
+<div class="form-group">
+<label>Birth City</label>
+<input type="text" id="taskBirthCity" placeholder="Enter birth city">
+</div>
+
+<div class="form-group">
+<label>Birth State</label>
+<input type="text" id="taskBirthState" placeholder="Enter birth state">
+</div>
+
+<div class="form-group">
+<label>Birth Country</label>
+<input type="text" id="taskBirthCountry" placeholder="Enter birth country">
+</div>
+
+
+<div class="form-group">
+<label>Payment Status</label>
+
+<select id="taskPayment">
+<option>Pending</option>
+<option>Received</option>
+</select>
+
+</div>
+
+<div class="form-group">
+<label>Status</label>
+
+<select id="taskStatus">
+<option>Pending</option>
+<option>In Progress</option>
+<option>Completed</option>
+</select>
+
+</div>
+
+<br>
+
+<div class="task-buttons">
+
+<button onclick="saveTask()">Save Task</button>
+
+<button onclick="closeTaskForm()">Cancel</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= REPORTS ================= -->
+<div id="reports" class="section">
+  <h2 class="section-title">Accounts / Billing</h2>
+
+  <div class="card accounting-card">
+    <div class="accounting-head">
+      <div>
+        <p class="topbar-kicker">Accounts Dashboard / लेखा डैशबोर्ड</p>
+        <h3>Create bill, receive partial payments, generate bilingual receipts, and track outstanding.</h3>
+      </div>
+      <button type="button" onclick="loadAccountsModule(true)">Refresh Accounts</button>
+    </div>
+
+    <div class="account-tabs">
+      <button type="button" onclick="showAccountTab('dashboard')" class="active">Dashboard</button>
+      <button type="button" onclick="showAccountTab('invoice')">Create Bill / बिल बनाएं</button>
+      <button type="button" onclick="showAccountTab('payment')">Receive Payment / भुगतान प्राप्त करें</button>
+      <button type="button" onclick="showAccountTab('outstanding')">Outstanding / बाकी राशि</button>
+      <button type="button" onclick="showAccountTab('ledger')">Client Ledger</button>
+      <button type="button" onclick="showAccountTab('reports')">Reports</button>
+      <button type="button" onclick="showAccountTab('tally')">Tally Ready</button>
+    </div>
+
+    <div id="accountDashboardPanel" class="account-panel">
+      <div id="accountingSummary" class="accounting-summary-grid"></div>
+      <div id="dailyCollectionReport" class="account-report-grid"></div>
+    </div>
+
+    <div id="accountInvoicePanel" class="account-panel">
+    <div class="accounting-form-grid">
+      <div class="form-group">
+        <label>Client</label>
+        <select id="invoiceClientSelect"></select>
+      </div>
+      <div class="form-group">
+        <label>Service Type</label>
+        <select id="invoiceServiceType">
+          <option value="Kundli">Kundli</option>
+          <option value="Match Making">Match Making</option>
+          <option value="Consultation">Consultation</option>
+          <option value="Call Consultation">Call Consultation</option>
+          <option value="Chat Consultation">Chat Consultation</option>
+          <option value="Personal Report">Personal Report</option>
+          <option value="Puja / Remedy">Puja / Remedy</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Service Description</label>
+        <input id="invoiceService" type="text" placeholder="Astrology Consultation">
+      </div>
+      <div class="form-group">
+        <label>Amount</label>
+        <input id="invoiceAmount" type="number" placeholder="Enter amount">
+      </div>
+      <div class="form-group">
+        <label>Discount</label>
+        <input id="invoiceDiscount" type="number" placeholder="0">
+      </div>
+      <div class="form-group">
+        <label>Astrologer Name optional</label>
+        <input id="invoiceAstrologer" type="text" placeholder="Bharat Patni">
+      </div>
+      <div class="form-group">
+        <label>Due Date</label>
+        <input id="invoiceDueDate" type="date">
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <input id="invoiceNotes" type="text" placeholder="Payment terms / consultation note">
+      </div>
+    </div>
+
+    <div class="accounting-actions">
+      <button type="button" onclick="createInvoice()">Create Bill / बिल बनाएं</button>
+      <button type="button" onclick="downloadInvoiceCsv()">Download Invoice CSV</button>
+      <button type="button" onclick="downloadAccountingLedgerCsv()">Download Ledger CSV</button>
+    </div>
+    </div>
+
+    <div id="accountPaymentPanel" class="account-panel hidden">
+      <div class="accounting-form-grid">
+        <div class="form-group"><label>Invoice</label><select id="paymentInvoiceSelect" onchange="updatePaymentInvoiceSummary()"></select></div>
+        <div class="form-group"><label>Receiving Amount</label><input id="paymentReceiveAmount" type="number" min="0" step="0.01"></div>
+        <div class="form-group"><label>Payment Mode</label><select id="paymentModeSelect"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Card</option><option>Other</option></select></div>
+        <div class="form-group"><label>Transaction ID optional</label><input id="paymentTransactionId" type="text"></div>
+        <div class="form-group"><label>Payment Date</label><input id="paymentDate" type="date"></div>
+        <div class="form-group"><label>Received By</label><input id="paymentReceivedBy" type="text" placeholder="Bharat Patni"></div>
+        <div class="form-group"><label>Note</label><input id="paymentNote" type="text"></div>
+      </div>
+      <div id="paymentInvoiceSummary" class="library-share-summary">Select invoice.</div>
+      <div class="accounting-actions"><button type="button" onclick="receiveInvoicePayment()">Receive Payment / भुगतान प्राप्त करें</button></div>
+    </div>
+
+    <div id="accountOutstandingPanel" class="account-panel hidden"><div id="outstandingReport"></div></div>
+    <div id="accountLedgerPanel" class="account-panel hidden"><div class="form-group"><label>Client Ledger Filter</label><select id="ledgerClientSelect" onchange="renderClientLedger()"></select></div><div id="clientLedger"></div></div>
+    <div id="accountReportsPanel" class="account-panel hidden"><div id="monthlyCollectionReport"></div><div id="astrologerPayoutReport"></div><div id="paymentHistoryReport"></div></div>
+    <div id="accountTallyPanel" class="account-panel hidden">
+      <div class="tally-settings-grid">
+        <div><span>Tally Integration Status</span><strong>Not Connected</strong></div>
+        <div><span>Tally Company Name</span><strong>Bharat Patni Astrologer</strong></div>
+        <div><span>Tally Server IP</span><strong>Disabled</strong></div>
+        <div><span>Tally Port</span><strong>9000</strong></div>
+        <div><span>Enable Tally Sync</span><strong>Disabled for now</strong></div>
+        <div><span>Last Sync Date</span><strong>-</strong></div>
+      </div>
+      <p class="ephemeris-note">Future collection: tally_sync_queue with invoice/payment/receipt/client operations.</p>
+    </div>
+
+    <div id="invoiceList" class="invoice-list">Loading invoices...</div>
+  </div>
+
+  <!-- Filter Card -->
+  <div class="card">
+    <h3>Generate Report</h3>
+
+    <select id="reportPeriod" onchange="toggleCustomDate()">
+      <option value="7">Last 7 Days</option>
+      <option value="30">Last 30 Days</option>
+      <option value="365">Last 1 Year</option>
+      <option value="custom">Custom Date Range</option>
+    </select>
+
+    <div id="customDateBox" style="display:none; margin-top:10px;">
+      <label>From:</label>
+      <input type="date" id="reportFrom">
+
+      <label style="margin-left:10px;">To:</label>
+      <input type="date" id="reportTo">
+    </div>
+
+    <br><br>
+    <button onclick="generateReport()">Generate</button>
+
+    <br><br>
+    <button onclick="downloadMonthlyReport()">Download Payment Report</button>
+  </div>
+
+  <!-- Summary Result -->
+  <div id="reportResult"></div>
+
+  <!-- Revenue Chart Card -->
+  <div class="card">
+    <h3 style="text-align:center;">Revenue by Client</h3>
+    <div style="max-width:700px; margin:auto;">
+      <canvas id="revenueChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Location Chart Card -->
+  <div class="card">
+    <h3 style="text-align:center;">City Distribution</h3>
+    <div style="max-width:500px; margin:auto;">
+      <canvas id="locationChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Monthly Trend Card -->
+  <div class="card">
+    <h3 style="text-align:center;">Monthly Revenue Trend</h3>
+    <div style="max-width:800px; margin:auto;">
+      <canvas id="trendChart"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= AUDIT LOGS ================= -->
+<div id="audit-logs" class="section">
+  <h2 class="section-title">Audit Logs</h2>
+
+  <div class="section-hero compact">
+    <div>
+      <p class="topbar-kicker">Governance Trail</p>
+      <h3>Important actions ka searchable record: clients, files, folders, payment QR, and portal sharing.</h3>
+    </div>
+    <button type="button" onclick="loadAuditLogs()">Refresh Logs</button>
+  </div>
+
+  <div class="card audit-log-card">
+    <div class="audit-filter-grid">
+      <div class="form-group">
+        <label>Search</label>
+        <input id="auditSearch" type="text" placeholder="Client, action, file, email..." oninput="renderAuditLogs()">
+      </div>
+      <div class="form-group">
+        <label>Action</label>
+        <select id="auditActionFilter" onchange="renderAuditLogs()">
+          <option value="">All actions</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Limit</label>
+        <select id="auditLimit" onchange="loadAuditLogs()">
+          <option value="50">Latest 50</option>
+          <option value="100" selected>Latest 100</option>
+          <option value="200">Latest 200</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="auditSummary" class="audit-summary">Loading audit logs...</div>
+    <div class="audit-table-wrap">
+      <table class="audit-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Action</th>
+            <th>Client</th>
+            <th>Target</th>
+            <th>Actor</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="auditLogBody">
+          <tr><td colspan="6">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card access-control-card">
+    <div class="access-control-head">
+      <div>
+        <p class="topbar-kicker">Access Control</p>
+        <h3>Current admin role and permission model.</h3>
+      </div>
+      <button type="button" onclick="initializeCurrentAdminProfile()">Initialize My Profile</button>
+    </div>
+    <div id="accessControlSummary" class="access-control-grid">Loading role profile...</div>
+
+    <div id="adminUserManagement" class="admin-user-management">
+      <div class="access-control-head compact">
+        <div>
+          <p class="topbar-kicker">Role Management</p>
+          <h3>Owner users can prepare staff role profiles.</h3>
+        </div>
+        <button type="button" onclick="loadAdminUsers()">Refresh Users</button>
+      </div>
+
+      <div class="admin-user-form">
+        <input id="adminUserUid" type="text" placeholder="Firebase Auth UID">
+        <input id="adminUserEmail" type="email" placeholder="Email">
+        <input id="adminUserName" type="text" placeholder="Display name">
+        <select id="adminUserRole">
+          <option value="assistant">Assistant</option>
+          <option value="accountant">Accountant</option>
+          <option value="admin">Admin</option>
+          <option value="owner">Owner</option>
+        </select>
+        <button type="button" onclick="saveAdminUserProfile()">Save User Role</button>
+      </div>
+
+      <div id="adminUsersList" class="admin-users-list">Initialize your profile first, then refresh users.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= BIRTHDAY ================= -->
+<div id="birthday" class="section">
+  <h2 class="section-title">Birthdays</h2>
+  <div class="card">
+    <h3>Today's Birthdays 🎂</h3>
+    <div id="todayBirthdayList">Loading...</div>
+  </div>
+</div>
+
+<!-- ================= BULK ================= -->
+<div id="bulk" class="section">
+  <h2 class="section-title">Bulk Messaging</h2>
+
+  <div class="card">
+    <h3>Bulk Messaging</h3>
+
+    <label>Filter By:</label>
+    <select id="bulkFilter" onchange="loadBulkClients()">
+      <option value="all">All Clients</option>
+      <option value="city">City</option>
+      <option value="state">State</option>
+      <option value="country">Country</option>
+    </select>
+
+    <input type="text"
+           id="bulkFilterValue"
+           placeholder="Enter City / State / Country"
+           style="margin-top:10px;"
+           onkeyup="loadBulkClients()">
+
+    <p style="margin-top:10px;">
+      Selected Clients: <b id="bulkCount">0</b>
+    </p>
+  </div>
+
+  <div class="card">
+    <h4>Select Clients</h4>
+    <div id="bulkClientList" style="max-height:250px; overflow:auto;"></div>
+  </div>
+
+  <div class="card">
+    <h4></h4>
+    <textarea id="bulkMessage"
+              rows="5"
+              style="width:100%;"
+              placeholder="Write message here. Use {name} for personalization"></textarea>
+
+    <br><br>
+
+    <button onclick="sendBulkWhatsApp()">Send WhatsApp</button>
+    <button onclick="sendBulkEmail()">Send Email</button>
+  </div>
+
+</div>
+
+<!-- ================= REGISTRATION ================= -->
+<div id="registration" class="section">
+  <h2 class="section-title">Registration Data</h2>
+
+  <div class="card">
+    <h3>Client Registration Data</h3>
+
+    <div style="margin-bottom:15px;">
+      <button onclick="loadRegistration('7days')">Last 7 Days</button>
+      <button onclick="loadRegistration('month')">Monthly</button>
+      <button onclick="loadRegistration('year')">Yearly</button>
+
+      <input type="date" id="regStartDate">
+      <input type="date" id="regEndDate">
+      <button onclick="loadRegistration('custom')">Custom</button>
+    </div>
+
+    <div style="overflow-x:auto;">
+
+      <table id="registrationTable" border="1" style="min-width:1600px; border-collapse:collapse;">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Phone 1</th>
+            <th>Phone 2</th>
+            <th>Email</th>
+            <th>City</th>
+            <th>State</th>
+            <th>Country</th>
+            <th>Birth City</th>
+            <th>Birth State</th>
+            <th>Birth Country</th>
+            <th>Date of Birth</th>
+            <th>Time of Birth</th>
+            <th>Rectification</th>
+            <th>Service</th>
+            <th>Relative Name</th>
+            <th>Relation</th>
+            <th>Relative Phone</th>
+            <th>Notes</th>
+            <th>Created Date</th>
+          </tr>
+        </thead>
+
+        <tbody>
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ================= SERVICE DATA ================= -->
+<div id="service-data" class="section">
+  <h2 class="section-title">Service Data</h2>
+
+  <div class="card">
+    <h3>Service Request Form Entries</h3>
+
+    <div style="margin-bottom:15px;">
+      <button onclick="loadServiceData('7days')">Last 7 Days</button>
+      <button onclick="loadServiceData('month')">Monthly</button>
+      <button onclick="loadServiceData('year')">Yearly</button>
+
+      <input type="date" id="serviceStartDate">
+      <input type="date" id="serviceEndDate">
+      <button onclick="loadServiceData('custom')">Custom</button>
+      <button onclick="loadServiceData('all')">All</button>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table id="serviceDataTable" border="1" style="min-width:1700px; border-collapse:collapse;">
+        <thead>
+          <tr>
+            <th>Created Date</th>
+            <th>Client Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Service Type</th>
+            <th>Status</th>
+            <th>Payment Status</th>
+            <th>Matched Client ID</th>
+            <th>Consultation Persons</th>
+            <th>Match Making Details</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CALENDAR ================= -->
+
+<div id="calendar" class="section">
+
+<h2 class="section-title">Calendar</h2>
+
+<div class="card">
+
+<h3>Calendar View</h3>
+
+<div id="calendarView"></div>
+
+</div>
+
+</div>
+
+<!-- ================= KUNDLI REPORT ================= -->
+
+<div id="kundli-report" class="section">
+  <h2 class="section-title">Kundli Report</h2>
+
+  <div class="section-hero">
+    <div>
+      <p class="topbar-kicker">Report Generator</p>
+      <h3>Birth details dijiye aur PDF-style consultation report preview/export kijiye.</h3>
+    </div>
+  </div>
+
+  <div class="kundli-layout">
+    <div class="card kundli-form-card">
+      <h3>Birth Inputs</h3>
+
+      <div class="kundli-form-grid">
+        <div class="form-group">
+          <label>Name</label>
+          <input id="kundliName" type="text" placeholder="Enter full name">
+        </div>
+
+        <div class="form-group">
+          <label>M/F</label>
+          <select id="kundliGender">
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Father</label>
+          <input id="kundliFather" type="text" placeholder="Father name">
+        </div>
+
+        <div class="form-group">
+          <label>Mother</label>
+          <input id="kundliMother" type="text" placeholder="Mother name">
+        </div>
+
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input id="kundliDob" type="date">
+        </div>
+
+        <div class="form-group">
+          <label>Time of Birth</label>
+          <input id="kundliTob" type="time">
+        </div>
+
+        <div class="form-group">
+          <label>Place of Birth</label>
+          <input id="kundliPlace" type="text" placeholder="City / Place of birth">
+        </div>
+
+        <div class="form-group">
+          <label>Birth Country</label>
+          <input id="kundliCountry" type="text" placeholder="Country" value="India">
+        </div>
+
+        <div class="form-group">
+          <label>Latitude</label>
+          <input id="kundliLatitude" type="text" placeholder="022:43:N">
+          <small class="field-help">Example: 22 43 N, 22°43'0"N, or 22.7167</small>
+        </div>
+
+        <div class="form-group">
+          <label>Longitude</label>
+          <input id="kundliLongitude" type="text" placeholder="075:53:E">
+          <small class="field-help">Example: 75 53 E, 75°53'0"E, or 75.8833</small>
+        </div>
+
+        <div class="form-group">
+          <label>Time Zone Offset</label>
+          <input id="kundliTimezone" type="text" placeholder="+05:30" value="+05:30">
+        </div>
+
+        <div class="form-group">
+          <label>DST</label>
+          <input id="kundliDst" type="text" placeholder="00" value="00">
+        </div>
+
+        <div class="form-group">
+          <label>Wartime</label>
+          <input id="kundliWartime" type="text" placeholder="00" value="00">
+        </div>
+
+        <div class="form-group">
+          <label>Page Size</label>
+          <select id="kundliPageSize">
+            <option value="A4">A4</option>
+            <option value="Letter">Letter</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Ayanamsa</label>
+          <select id="kundliAyanamsa">
+            <option value="CP">CP</option>
+            <option value="KP">KP</option>
+            <option value="Lahiri">Lahiri</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>House System</label>
+          <select id="kundliHouseSystem">
+            <option value="astro-office">Astro Office</option>
+            <option value="whole-sign">Whole Sign</option>
+            <option value="equal">Equal House</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Report Language</label>
+          <select id="kundliLanguage">
+            <option value="Hindi-English">Hindi-English</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Module</label>
+          <input id="kundliModuleName" type="text" placeholder="Gold">
+        </div>
+
+        <div class="form-group">
+          <label>Chart Style</label>
+          <select id="kundliChartStyle">
+            <option value="North">North</option>
+            <option value="South">South</option>
+            <option value="East">East</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Report Focus</label>
+          <select id="kundliFocus">
+            <option value="General">General Reading</option>
+            <option value="Marriage">Marriage</option>
+            <option value="Career">Career</option>
+            <option value="Health">Health</option>
+            <option value="Child">Child / Education</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Report Type</label>
+          <select id="kundliReportType">
+            <option value="Detailed Consultation">Detailed Consultation</option>
+            <option value="Quick Reading">Quick Reading</option>
+            <option value="Remedy Focused">Remedy Focused</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Consultation Notes</label>
+        <textarea id="kundliNotes" rows="4" placeholder="Custom observations, focus area, remedies, etc."></textarea>
+      </div>
+
+      <div class="kundli-actions">
+        <button onclick="generateKundliReport()">Generate Preview</button>
+        <button type="button" onclick="generateVedicApiKundliInReport()">Generate API Kundli</button>
+        <button onclick="loadBharatPatniReference()">Load Bharat Patni Reference</button>
+        <button onclick="fetchKundliCoordinates()">Fetch Coordinates</button>
+        <button onclick="saveKundliDraft()">Save Draft</button>
+        <button onclick="loadSavedKundliDraft()">Load Last</button>
+        <button onclick="printKundliReport()">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div class="card kundli-preview-card">
+      <div id="kundliReportPreview"></div>
+    </div>
+</div>
+</div>
+
+<!-- ================= ASTRO OFFICE ================= -->
+<div id="astro-office" class="section hidden" data-disabled-module="true">
+  <h2 class="section-title">Astro Office</h2>
+
+  <div class="section-hero">
+    <div>
+      <p class="topbar-kicker">Exact Output Integration</p>
+      <h3>Astro Office 2025 ko source-of-truth rakhiye, aur uska final PDF seedha client ke portal folder me attach kijiye.</h3>
+    </div>
+  </div>
+
+  <div class="astro-office-layout">
+    <div class="card astro-office-card">
+      <h3>Generate Request</h3>
+      <div class="astro-office-form-grid">
+        <div class="form-group">
+          <label>Name</label>
+          <input id="astroGenerateName" type="text" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>M/F</label>
+          <select id="astroGenerateGender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input id="astroGenerateDob" type="date">
+        </div>
+        <div class="form-group">
+          <label>Time of Birth</label>
+          <input id="astroGenerateTob" type="time">
+        </div>
+        <div class="form-group">
+          <label>Birth Country</label>
+          <input id="astroGenerateCountry" type="text" value="India">
+        </div>
+        <div class="form-group">
+          <label>Birth Place</label>
+          <input id="astroGeneratePlace" type="text" placeholder="City">
+        </div>
+        <div class="form-group">
+          <label>Latitude</label>
+          <input id="astroGenerateLat" type="text" placeholder="22 43 N">
+        </div>
+        <div class="form-group">
+          <label>Longitude</label>
+          <input id="astroGenerateLng" type="text" placeholder="75 53 E">
+        </div>
+        <div class="form-group">
+          <label>Time Zone</label>
+          <input id="astroGenerateTimezone" type="text" value="+05:30">
+        </div>
+        <div class="form-group">
+          <label>Language</label>
+          <select id="astroGenerateLanguage">
+            <option value="Hindi">Hindi</option>
+            <option value="English">English</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Ayanamsa</label>
+          <select id="astroGenerateAyanamsa">
+            <option value="CP">CP</option>
+            <option value="LAHIRI">Lahiri</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Chart Style</label>
+          <select id="astroGenerateChartStyle">
+            <option value="North">North</option>
+            <option value="South">South</option>
+          </select>
+        </div>
+      </div>
+      <div class="astro-office-actions astro-office-primary-actions">
+        <button type="button" onclick="prefillAstroOfficeBharatPatni()">Load Bharat Patni Reference</button>
+        <button type="button" onclick="saveAstroOfficeGenerateRequest()">Save Request</button>
+        <button id="astroOfficeGenerateBtn" type="button" onclick="generateAstroOfficeExactPdf()">Generate Exact PDF Now</button>
+        <button type="button" onclick="autoResolveAstroOfficePdf()">Find Exact Existing PDF</button>
+      </div>
+      <details class="astro-office-debug-panel">
+        <summary>Advanced Astro Office Controls</summary>
+        <div class="astro-office-actions astro-office-debug-actions">
+          <button type="button" onclick="startAstroOfficeGenerationSession()">Start Tracking</button>
+          <button type="button" onclick="checkAstroOfficeLatestGeneratedPdf()">Check Latest Generated PDF</button>
+          <button type="button" onclick="loadAstroOfficeSuggestedPdfs()">Find Suggested PDFs</button>
+          <button type="button" onclick="scanAstroOfficeNativeWindows()">Scan Native Windows</button>
+          <button type="button" onclick="mapAstroOfficeToolbar()">Map Toolbar</button>
+          <button type="button" onclick="openAstroOfficeHoroscopeForm()">Open Horoscope Form</button>
+          <button type="button" onclick="autofillAstroOfficeHoroscope()">Autofill Current Request</button>
+          <button type="button" onclick="setAstroOfficeLowerOptions()">Set Lower Options</button>
+          <button type="button" onclick="verifyAstroOfficeCurrentState()">Verify Current State</button>
+          <button type="button" onclick="clickAstroOfficeAction('analysis')">Click Analysis</button>
+          <button type="button" onclick="traceAstroOfficeAnalysis()">Trace Analysis</button>
+          <button type="button" onclick="clickAstroOfficeAction('view')">Click View</button>
+          <button type="button" onclick="traceAstroOfficeNamedAction('Instant Display')">Trace Instant Display</button>
+          <button type="button" onclick="traceAstroOfficeNamedAction('Print')">Trace Print</button>
+          <button type="button" onclick="traceAstroOfficeTabstrip()">Trace Tabs</button>
+          <button type="button" onclick="openAstroOfficeAdditionalForm()">Open Additional Form</button>
+          <button type="button" onclick="mapAstroOfficeAdditionalForm()">Map Additional Form</button>
+          <button type="button" onclick="autofillAstroOfficeAdditionalForm()">Autofill Additional Form</button>
+          <button type="button" onclick="traceAstroOfficeAdditionalOk()">Trace Additional OK</button>
+          <button type="button" onclick="probeAstroOfficeNativeForm()">Probe Native Form</button>
+          <button type="button" onclick="attemptAstroOfficeNativeAutofill()">Legacy Trigger Probe</button>
+        </div>
+      </details>
+      <div id="astroOfficeGenerateStatus" class="astro-office-status">Portal generation form ready.</div>
+    </div>
+
+    <div class="card astro-office-card">
+      <h3>Install Reference</h3>
+      <div class="astro-office-actions astro-office-bridge-actions">
+        <button type="button" onclick="checkAstroOfficeBridge()">Check Bridge</button>
+        <button type="button" onclick="launchAstroOfficeApp()">Launch Astro Office</button>
+        <button type="button" onclick="openAstroOfficePdfFolder()">Open PDF Folder</button>
+      </div>
+      <div id="astroOfficeBridgeStatus" class="astro-office-status">Bridge not checked yet.</div>
+      <div class="astro-office-paths">
+        <div class="astro-office-path-item">
+          <span>Astro Office Install</span>
+          <code id="astroOfficeInstallPath">D:\OneDrive - Bharat Patni Astrologer\Computers\HP Laptop\Astrocomp\ASOF2025</code>
+        </div>
+        <div class="astro-office-path-item">
+          <span>Generated PDF Folder</span>
+          <code id="astroOfficePdfPath">D:\OneDrive - Bharat Patni Astrologer\Computers\HP Laptop\Astrocomp\ASOF2025\pdf</code>
+        </div>
+      </div>
+      <div class="astro-office-checklist">
+        <div class="astro-office-step">
+          <strong>1. Portal se request bhejiye</strong>
+          <small>Client details bhariye aur `Generate Exact PDF Now` dabaiye. Bridge background me Astro Office handle karegi.</small>
+        </div>
+        <div class="astro-office-step">
+          <strong>2. Preview wahi portal me milegi</strong>
+          <small>Fresh PDF aaye to woh, warna best exact existing Astro Office PDF preview me khul jayegi.</small>
+        </div>
+        <div class="astro-office-step">
+          <strong>3. Correct client folder me save kijiye</strong>
+          <small>Preview confirm karke same PDF ko selected client ke folder me attach kar dijiye.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="card astro-office-card">
+      <h3>Import Exact Astro Office PDF</h3>
+      <div class="astro-office-form-grid">
+        <div class="form-group">
+          <label>Client Name</label>
+          <input id="astroOfficeClientName" type="text" list="astroOfficeClientsList" placeholder="Select or type client name">
+          <datalist id="astroOfficeClientsList"></datalist>
+        </div>
+
+        <div class="form-group">
+          <label>Report Type</label>
+          <select id="astroOfficeReportType" onchange="syncAstroOfficeFolderFromType()">
+            <option value="horoscope">Horoscope</option>
+            <option value="matching">Matching</option>
+            <option value="transit">Transit / Yearly</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Target Folder</label>
+          <select id="astroOfficeTargetFolder" onchange="handleAstroOfficeTargetFolderChange()">
+            <option value="Horoscope">Horoscope</option>
+            <option value="MatchMaking">MatchMaking</option>
+            <option value="Accounts">Accounts</option>
+            <option value="Media">Media</option>
+            <option value="Audio">Audio</option>
+          </select>
+          <input id="astroOfficeMatchSubFolder" type="text" placeholder="MatchMaking subfolder" style="display:none;margin-top:8px;">
+        </div>
+
+        <div class="form-group">
+          <label>Language Tag</label>
+          <select id="astroOfficeLanguage">
+            <option value="Hindi">Hindi</option>
+            <option value="English">English</option>
+            <option value="Mixed">Mixed</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width astro-office-file-group">
+          <label>Select Astro Office PDF</label>
+          <input id="astroOfficeFiles" type="file" accept=".pdf,application/pdf" multiple onchange="previewAstroOfficeFiles()">
+          <small>Example: `Hin-Horoscope - Bharat Patni.pdf` ya `Hin-Matching - Name A + Name B.pdf`</small>
+        </div>
+      </div>
+
+      <div id="astroOfficeSelectedFiles" class="astro-office-selected-files">No file selected</div>
+
+      <div class="astro-office-actions">
+        <button type="button" onclick="uploadAstroOfficeFiles()">Upload To Client Folder</button>
+        <button type="button" onclick="resetAstroOfficeForm()">Reset</button>
+      </div>
+
+      <div id="astroOfficeStatus" class="astro-office-status"></div>
+    </div>
+
+    <div class="card astro-office-card">
+      <h3>Suggested PDFs For Current Request</h3>
+      <div id="astroOfficeSuggestedPdfs" class="astro-office-recent-list">
+        <div class="astro-office-empty">Request save karne ke baad suggested PDFs yahan dikhenge.</div>
+      </div>
+    </div>
+
+    <div class="card astro-office-card">
+      <h3>Recent Astro Office PDFs</h3>
+      <div class="astro-office-actions">
+        <button type="button" onclick="loadAstroOfficeRecentPdfs()">Refresh Recent PDFs</button>
+      </div>
+      <div id="astroOfficeRecentPdfs" class="astro-office-recent-list">
+        <div class="astro-office-empty">Bridge se recent PDFs load karne ke liye refresh button use kijiye.</div>
+      </div>
+    </div>
+
+    <div class="card astro-office-card">
+      <h3>PDF Preview</h3>
+      <div class="astro-office-preview-shell">
+        <iframe id="astroOfficePreviewFrame" title="Astro Office PDF Preview"></iframe>
+      </div>
+    </div>
+
+    <div class="card astro-office-card">
+      <h3>Exact Workflow Notes</h3>
+      <div class="astro-office-notes">
+        <p>Ye module custom clone report ko replace nahi kar raha. Ye exact Astro Office PDF ko client folder me attach karne ke liye hai.</p>
+        <p>Agar aapko `100% same` output chahiye, to final horoscope ya matching report Astro Office me generate karke yahan import kijiye. Recent PDF portal me hi pick ki ja sakti hai.</p>
+        <p>Isse single portal workflow bhi rahega aur report ki authenticity bhi same rahegi.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MATCH MAKING ================= -->
+<div id="match-making" class="section">
+<h2 class="section-title">Match Making</h2>
+
+<div class="section-hero">
+<div>
+<p class="topbar-kicker">Marriage Compatibility Workspace</p>
+<h3>Do logon ki kundli matching, Janma Rashi comparison, Manglik check, aur consultation-ready marriage report ek hi jagah.</h3>
+</div>
+</div>
+
+<div class="matchmaking-layout">
+  <div class="card">
+    <h3>Partner Details</h3>
+    <div class="matchmaking-form-grid">
+      <div class="matchmaking-person-card">
+        <h4>Partner A</h4>
+        <div class="matchmaking-form-grid inner">
+          <div class="form-group">
+            <label>Name</label>
+            <input id="matchAName" type="text" placeholder="First person name">
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <select id="matchAGender">
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input id="matchADob" type="date">
+          </div>
+          <div class="form-group">
+            <label>Time of Birth</label>
+            <input id="matchATob" type="time">
+          </div>
+          <div class="form-group">
+            <label>Place of Birth</label>
+            <input id="matchAPlace" type="text" placeholder="City / Place of birth">
+          </div>
+          <div class="form-group">
+            <label>Country</label>
+            <input id="matchACountry" type="text" placeholder="Country" value="India">
+          </div>
+          <div class="form-group">
+            <label>Latitude</label>
+            <input id="matchALatitude" type="text" placeholder="022:43:N">
+            <small class="field-help">Example: 22 43 N, 22°43'0"N, or 22.7167</small>
+          </div>
+          <div class="form-group">
+            <label>Longitude</label>
+            <input id="matchALongitude" type="text" placeholder="075:53:E">
+            <small class="field-help">Example: 75 53 E, 75°53'0"E, or 75.8833</small>
+          </div>
+          <div class="form-group">
+            <label>Time Zone Offset</label>
+            <input id="matchATimezone" type="text" placeholder="+05:30" value="+05:30">
+          </div>
+          <div class="form-group">
+            <label>DST</label>
+            <input id="matchADst" type="text" placeholder="00" value="00">
+          </div>
+          <div class="form-group">
+            <label>Wartime</label>
+            <input id="matchAWartime" type="text" placeholder="00" value="00">
+          </div>
+        </div>
+      </div>
+
+      <div class="matchmaking-person-card">
+        <h4>Partner B</h4>
+        <div class="matchmaking-form-grid inner">
+          <div class="form-group">
+            <label>Name</label>
+            <input id="matchBName" type="text" placeholder="Second person name">
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <select id="matchBGender">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input id="matchBDob" type="date">
+          </div>
+          <div class="form-group">
+            <label>Time of Birth</label>
+            <input id="matchBTob" type="time">
+          </div>
+          <div class="form-group">
+            <label>Place of Birth</label>
+            <input id="matchBPlace" type="text" placeholder="City / Place of birth">
+          </div>
+          <div class="form-group">
+            <label>Country</label>
+            <input id="matchBCountry" type="text" placeholder="Country" value="India">
+          </div>
+          <div class="form-group">
+            <label>Latitude</label>
+            <input id="matchBLatitude" type="text" placeholder="022:43:N">
+            <small class="field-help">Example: 22 43 N, 22°43'0"N, or 22.7167</small>
+          </div>
+          <div class="form-group">
+            <label>Longitude</label>
+            <input id="matchBLongitude" type="text" placeholder="075:53:E">
+            <small class="field-help">Example: 75 53 E, 75°53'0"E, or 75.8833</small>
+          </div>
+          <div class="form-group">
+            <label>Time Zone Offset</label>
+            <input id="matchBTimezone" type="text" placeholder="+05:30" value="+05:30">
+          </div>
+          <div class="form-group">
+            <label>DST</label>
+            <input id="matchBDst" type="text" placeholder="00" value="00">
+          </div>
+          <div class="form-group">
+            <label>Wartime</label>
+            <input id="matchBWartime" type="text" placeholder="00" value="00">
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <div class="matchmaking-form-grid">
+        <div class="form-group">
+          <label>Ayanamsa</label>
+          <select id="matchAyanamsa">
+            <option value="CP">CP</option>
+          <option value="KP">KP</option>
+          <option value="Lahiri">Lahiri</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>House System</label>
+        <select id="matchHouseSystem">
+          <option value="astro-office">Astro Office</option>
+          <option value="whole-sign">Whole Sign</option>
+          <option value="equal">Equal House</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Matching Focus</label>
+        <select id="matchFocus">
+          <option value="Marriage">Marriage Compatibility</option>
+          <option value="Family">Family Adjustment</option>
+          <option value="Emotional">Emotional Bonding</option>
+          <option value="Practical">Practical Stability</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Report Language</label>
+        <select id="matchLanguage">
+          <option value="Hindi-English">Hindi-English</option>
+          <option value="English">English</option>
+          <option value="Hindi">Hindi</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Marriage Notes</label>
+      <textarea id="matchNotes" rows="4" placeholder="Family expectations, marriage concerns, timing questions, remedies, etc."></textarea>
+    </div>
+
+      <div class="form-group">
+        <label>Page Size</label>
+        <select id="matchPageSize">
+          <option value="A4">A4</option>
+          <option value="Letter">Letter</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Module</label>
+        <input id="matchModuleName" type="text" placeholder="M1">
+      </div>
+      <div class="form-group">
+        <label>Chart Style</label>
+        <select id="matchChartStyle">
+          <option value="North">North</option>
+          <option value="South">South</option>
+          <option value="East">East</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Linked Client Name</label>
+        <input id="matchLinkedClient" type="text" list="matchClientOptions" placeholder="Optional CRM client name">
+        <datalist id="matchClientOptions"></datalist>
+      </div>
+
+    <div class="kundli-actions">
+      <button onclick="generateMatchMakingReport()">Generate Matching Preview</button>
+      <button type="button" onclick="generateVedicApiMatchInMatchMaking()">Generate API Match</button>
+      <button onclick="fetchMatchCoordinates('A')">Fetch A Coordinates</button>
+      <button onclick="fetchMatchCoordinates('B')">Fetch B Coordinates</button>
+      <button onclick="saveMatchMakingDraft()">Save Draft</button>
+      <button onclick="loadSavedMatchMakingDraft()">Load Last</button>
+      <button onclick="saveMatchMakingReportToFirestore()">Save to Records</button>
+      <button onclick="updateCurrentMatchMakingRecord()">Update Record</button>
+      <button onclick="duplicateCurrentMatchMakingRecord()">Duplicate Version</button>
+      <button onclick="shareMatchMakingWhatsApp()">WhatsApp Summary</button>
+      <button onclick="printMatchMakingReport()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <div class="card kundli-preview-card">
+    <div id="matchMakingPreview"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="section-hero compact">
+    <div>
+      <p class="topbar-kicker">Saved Reports</p>
+      <h3>Recent marriage matching reports, reopen and continue from where you left off.</h3>
+    </div>
+    <button type="button" onclick="loadMatchMakingHistory()">Refresh History</button>
+  </div>
+  <div class="matchmaking-history-toolbar">
+    <input id="matchHistorySearch" type="text" placeholder="Search by partner or client" oninput="filterMatchMakingHistory()">
+    <select id="matchHistoryVerdict" onchange="filterMatchMakingHistory()">
+      <option value="">All Verdicts</option>
+      <option value="Strong Match">Strong Match</option>
+      <option value="Workable Match">Workable Match</option>
+      <option value="Careful Matching">Careful Matching</option>
+    </select>
+  </div>
+  <div id="matchMakingHistory" class="matchmaking-history-list">Loading saved reports...</div>
+</div>
+</div>
+
+<!-- TASK DETAILS POPUP -->
+
+<div id="taskDetailsPopup" class="popup hidden">
+
+<div class="popup-box">
+
+<h3>Task Details</h3>
+
+<div id="taskDetailsContent"></div>
+
+<br>
+
+<button onclick="closeTaskDetails()">Close</button>
+
+</div>
+
+</div>
+
+<!-- ================= VEDIC ASTRO API ================= -->
+
+<div id="vedic-astro" class="section">
+<h2 class="section-title">Vedic Astrology API</h2>
+
+<div class="section-hero compact">
+<div>
+<p class="topbar-kicker">FreeAstroAPI Integration</p>
+<h3>Kundli, Dasha, Gochar, Yogas, Panchang, Match Making, AI Report aur PDF secure backend proxy se.</h3>
+</div>
+<button type="button" onclick="resetAstroApiForm()">New Kundli / नई कुंडली</button>
+</div>
+
+<div class="astro-api-layout">
+<div class="card astro-api-card">
+<h3>Birth Details / जन्म विवरण</h3>
+<div class="accounting-form-grid">
+<div class="form-group"><label>Customer Name / ग्राहक नाम</label><input id="astroCustomerName" type="text"></div>
+<div class="form-group"><label>Gender / लिंग</label><select id="astroGender"><option value="">Select</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select></div>
+<div class="form-group"><label>Date of Birth / जन्म तारीख</label><input id="astroDob" type="date"></div>
+<div class="form-group"><label>Time of Birth / जन्म समय</label><input id="astroTob" type="time" step="1"></div>
+<div class="form-group"><label>Birth Place / जन्म स्थान</label><input id="astroBirthPlace" type="text" placeholder="Hospital / locality optional"></div>
+<div class="form-group"><label>City / शहर</label><input id="astroCity" type="text" placeholder="Indore"></div>
+<div class="form-group"><label>State / राज्य</label><input id="astroState" type="text" placeholder="Madhya Pradesh"></div>
+<div class="form-group"><label>Country / देश</label><input id="astroCountry" type="text" value="India"></div>
+<div class="form-group"><label>Latitude / अक्षांश</label><input id="astroLat" type="number" step="0.000001"></div>
+<div class="form-group"><label>Longitude / देशांतर</label><input id="astroLng" type="number" step="0.000001"></div>
+<div class="form-group"><label>Timezone / समय क्षेत्र</label><input id="astroTimezone" type="text" value="Asia/Kolkata"></div>
+<div class="form-group"><label>Mobile Number / मोबाइल</label><input id="astroMobile" type="tel"></div>
+<div class="form-group"><label>Email optional</label><input id="astroEmail" type="email"></div>
+<div class="form-group"><label>Language / भाषा</label><select id="astroLanguage"><option value="both">Hindi + English</option><option value="hi">Hindi</option><option value="en">English</option></select></div>
+<div class="form-group"><label>Ayanamsha</label><input id="astroAyanamsha" type="text" value="lahiri"></div>
+<div class="form-group"><label>House System</label><input id="astroHouseSystem" type="text" value="whole_sign"></div>
+<div class="form-group"><label>Node Type</label><input id="astroNodeType" type="text" value="mean"></div>
+</div>
+<div class="accounting-actions">
+<button type="button" onclick="runAstroApiKundliFlow()">Generate Complete Kundli / पूर्ण कुंडली बनाएं</button>
+<button type="button" onclick="runAstroApiMatchFlow()">Match Making / मिलान</button>
+<button type="button" onclick="generateAstroAiReport()">AI Report</button>
+<button type="button" onclick="printAstroPdfReport()">PDF Report</button>
+</div>
+<div id="astroApiStatus" class="library-share-summary">Enter birth details and generate kundli.</div>
+</div>
+
+<div class="card astro-api-card">
+<h3>Match Details / मिलान विवरण</h3>
+<div class="accounting-form-grid">
+<div class="form-group"><label>Partner Name</label><input id="astroPartnerName" type="text"></div>
+<div class="form-group"><label>Partner DOB</label><input id="astroPartnerDob" type="date"></div>
+<div class="form-group"><label>Partner Time</label><input id="astroPartnerTob" type="time" step="1"></div>
+<div class="form-group"><label>Partner City</label><input id="astroPartnerCity" type="text"></div>
+<div class="form-group"><label>Partner Latitude</label><input id="astroPartnerLat" type="number" step="0.000001"></div>
+<div class="form-group"><label>Partner Longitude</label><input id="astroPartnerLng" type="number" step="0.000001"></div>
+<div class="form-group"><label>Partner Timezone</label><input id="astroPartnerTimezone" type="text" value="Asia/Kolkata"></div>
+</div>
+</div>
+</div>
+
+<div class="card astro-api-result-card">
+<div class="astro-tabs" id="astroResultTabs"></div>
+<div id="astroResultPanel" class="astro-result-panel">No kundli generated yet.</div>
+</div>
+</div>
+
+<!-- ================= EPHEMERIS ================= -->
+
+<div id="ephemeris" class="section">
+
+<h2 class="section-title">Ephemeris</h2>
+
+<div class="section-hero">
+<div>
+<p class="topbar-kicker">Astrologer Workspace</p>
+<h3>Transit lookup, Shani tracking, Janma Rashi checks, and consultation speed tools.</h3>
+</div>
+</div>
+
+<div class="card">
+<h3>Daily Reading Lookup</h3>
+<div class="ephemeris-toolbar">
+<span class="date-input-wrap ephemeris-date-wrap">
+<input type="date" id="ephemerisDate" onchange="updateEphemerisLookup()">
+</span>
+<select id="moonRashi" onchange="updateEphemerisLookup()" style="display:none;">
+<option value="Mesh">Mesh</option>
+<option value="Vrishabh">Vrishabh</option>
+<option value="Mithun">Mithun</option>
+<option value="Kark">Kark</option>
+<option value="Simha">Simha</option>
+<option value="Kanya">Kanya</option>
+<option value="Tula">Tula</option>
+<option value="Vrischik">Vrischik</option>
+<option value="Dhanu">Dhanu</option>
+<option value="Makar">Makar</option>
+<option value="Kumbh">Kumbh</option>
+<option value="Meen">Meen</option>
+</select>
+<button onclick="updateEphemerisLookup()" style="display:none;">Check</button>
+</div>
+
+<div id="ephemerisSummary"></div>
+<div id="ephemerisReadingNotes" class="ephemeris-reading-notes" style="display:none;"></div>
+<div id="ephemerisPlanetGrid" class="ephemeris-planet-grid" style="display:none;"></div>
+</div>
+
+<div class="card">
+<div class="ephemeris-report-head">
+<span class="ephemeris-report-kicker">TRANSIT REFERENCE SHEET</span>
+<h3>Fixed Transit Sequence</h3>
+<p class="ephemeris-note">Selected date ke fixed transit reference aur uploaded ephemeris PDF yahan se dekhiye.</p>
+</div>
+<div class="ephemeris-toolbar">
+<a class="button-link ephemeris-pdf-link" href="assets/ephemeris-2026-2050.pdf" target="_blank" rel="noopener">View Uploaded PDF</a>
+</div>
+<div id="transitSequenceTable" class="ephemeris-sequence-table"></div>
+</div>
+
+<div class="card" hidden>
+<h3>Sade-Sati Finder</h3>
+<p class="ephemeris-note">Selected Janma Rashi ke hisaab se Shani ke 12th, 1st aur 2nd transit signs ka fast summary.</p>
+<div id="sadeSatiResult"></div>
+</div>
+
+<div class="card">
+<h3>Planet Timeline</h3>
+<p class="ephemeris-note">Selected/current date se har graha ka next transit timeline: Ravi 12 months, Chandra 3 months, Mangal 3 years, Rahu 18 years, Guru 12 years, Shani 30 years, Budh 12 months, Ketu 18 years, Shukra 1 year.</p>
+<div id="planetTimeline" class="planet-timeline-button-grid"></div>
+</div>
+
+<div class="card">
+<h3>Transit Finder</h3>
+<p class="ephemeris-note">Ek saath multiple transit combinations add karke alag-alag range compare kar sakte ho.</p>
+<div id="transitFinderRows" class="transit-finder-rows"></div>
+<div class="ephemeris-toolbar transit-finder-actions">
+<button type="button" onclick="addTransitFinderRow()">Add Option</button>
+<button type="button" onclick="clearTransitFinder()">Clear Filters</button>
+<select id="transitYearRange" onchange="renderTransitFinder()">
+<option value="1">Next 1 Year</option>
+<option value="2">Next 2 Years</option>
+<option value="3">Next 3 Years</option>
+<option value="4">Next 4 Years</option>
+<option value="5" selected>Next 5 Years</option>
+<option value="max">Max</option>
+</select>
+<button type="button" onclick="renderTransitFinder()">Find Transit Range</button>
+</div>
+<div id="transitFinderResult"></div>
+</div>
+
+</div>
+
+<div id="planetTimelineModal" class="popup hidden planet-timeline-modal" onclick="handlePlanetTimelineBackdrop(event)">
+<div class="popup-box planet-timeline-popup">
+<div class="planet-timeline-popup-head">
+<div>
+<p class="topbar-kicker">Transit Timeline</p>
+<h3 id="planetTimelineModalTitle">Planet Timeline</h3>
+</div>
+<button type="button" class="client-workspace-close" onclick="closePlanetTimelinePopup()">Close</button>
+</div>
+<div id="planetTimelineModalContent" class="ephemeris-range-list"></div>
+</div>
+</div>
+
+
+</div> <!-- content closed -->
+
+<div id="libraryModal" class="popup client-workspace-modal hidden">
+<div class="popup-box client-workspace-box library-workspace-box">
+<button type="button" class="library-floating-close" onclick="closeLibraryModule()" aria-label="Close Library">Close</button>
+<div class="client-workspace-modal-head">
+<div>
+<p class="topbar-kicker">Personal Folder</p>
+<h3>Library</h3>
+</div>
+<button type="button" class="client-workspace-close" onclick="closeLibraryModule()">Close</button>
+</div>
+
+<div class="library-workspace">
+<div class="library-panel library-upload-panel">
+<h3>Upload Files</h3>
+<p>Service brochures, payment QR, festival wishes, birthday images aur common media yahan rakhiye.</p>
+<div class="library-upload-row">
+<select id="libraryCategory">
+<option value="Service Brochures">Service Brochures</option>
+<option value="Payment QR">Payment QR</option>
+<option value="Birthday Wishes">Birthday Wishes</option>
+<option value="Festival Wishes">Festival Wishes</option>
+<option value="Special Dates">Special Dates</option>
+<option value="Images">Images</option>
+<option value="Other">Other</option>
+</select>
+<input type="file" id="libraryFileInput" multiple>
+<button type="button" onclick="uploadLibraryFiles()">Upload</button>
+</div>
+<div class="library-folder-create">
+<input type="text" id="libraryNewFolderName" placeholder="New library folder name">
+<button type="button" onclick="createLibraryFolder()">Create Folder</button>
+</div>
+</div>
+
+<div class="library-main-grid">
+<div class="library-panel">
+<div class="library-panel-head">
+<div>
+<span>Files</span>
+<h3>Library Files</h3>
+</div>
+<button type="button" onclick="loadLibraryFiles(true)">Refresh</button>
+</div>
+<div id="libraryFilesList" class="library-files-list">Loading...</div>
+</div>
+
+<div class="library-panel library-share-panel">
+<div class="library-panel-head">
+<div>
+<span>Share</span>
+<h3>Share to Client</h3>
+</div>
+</div>
+<label class="library-field-label">Search Client</label>
+<input id="libraryClientSearch" type="search" placeholder="Client name, city, phone..." oninput="filterLibraryClients()">
+<select id="libraryClientSelect" size="8" onchange="updateLibraryShareSummary()"></select>
+<div id="libraryShareSummary" class="library-share-summary">Select client and files.</div>
+<select id="libraryFolderShareSelect" onchange="updateLibraryShareSummary()">
+<option value="">Share whole folder...</option>
+</select>
+<div class="library-share-actions">
+<button type="button" onclick="shareLibraryToClientWhatsApp()">Share on WhatsApp</button>
+<button type="button" onclick="shareLibraryToClientEmail()">Share on Email</button>
+<button type="button" onclick="copyLibraryShareLink()">Copy Link</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="todoNotesModal" class="popup client-workspace-modal hidden" onclick="handleTodoNotesBackdrop(event)">
+<div class="popup-box client-workspace-box todo-notes-box">
+<div class="client-workspace-modal-head">
+<div>
+<p class="topbar-kicker">Notes Workspace</p>
+<h3>To Do List</h3>
+</div>
+<button type="button" class="client-workspace-close" onclick="closeTodoNotes()">Close</button>
+</div>
+<div class="todo-notes-workspace">
+<div class="todo-date-toolbar">
+<button type="button" onclick="changeTodoDate(-1)">Prev</button>
+<input id="todoDateFilter" type="date" onchange="renderTodoNotes()">
+<button type="button" onclick="changeTodoDate(1)">Next</button>
+<button type="button" onclick="setTodoDateToday()">Today</button>
+</div>
+<form class="todo-notes-form" onsubmit="addTodoNoteFromForm(event)">
+<input id="todoNoteInput" type="text" placeholder="New task / note likhiye...">
+<input id="todoNoteDate" type="date">
+<input id="todoNoteTime" type="time">
+<button type="submit">Add</button>
+</form>
+<div id="todoNotesList" class="todo-notes-list"></div>
+</div>
+</div>
+</div>
+
+<script src="js/modules/firebase-init.js?v=20260607a"></script>
+<script src="js/modules/ui.js?v=20260623a"></script>
+<script src="js/modules/dashboard-home.js?v=20260607a"></script>
+<script src="js/modules/clients.js?v=20260626a"></script>
+<script src="js/modules/storage.js?v=20260617a"></script>
+<script src="js/modules/library.js?v=20260621a"></script>
+<script src="js/modules/todo-notes.js?v=20260626b"></script>
+<script src="js/modules/audio.js?v=20260615a"></script>
+<script src="js/modules/reports.js?v=20260607a"></script>
+<script src="js/modules/accounts.js?v=20260626a"></script>
+<script src="js/modules/astro-api-service.js?v=20260623a"></script>
+<script src="js/modules/vedic-astro.js?v=20260623a"></script>
+<script src="js/modules/vedic-api-bridge.js?v=20260623a"></script>
+<script src="js/modules/birthdays-bulk.js?v=20260419b"></script>
+<script src="js/modules/client-assets.js?v=20260616f"></script>
+<script src="js/modules/service-data.js?v=20260615a"></script>
+<script src="js/modules/tasks.js?v=20260607b"></script>
+<script src="js/modules/audit-logs.js?v=20260509a"></script>
+<script src="js/modules/access-control.js?v=20260509b"></script>
+<script src="js/calendar.js?v=20260419b"></script>
+
+</body>
+</html>
+

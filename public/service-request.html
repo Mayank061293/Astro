@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bharat Patni Astrologer | Service Request Form</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+--text:#f7edd4;
+--muted:#c8c1e0;
+--gold:#d8b06a;
+--gold-strong:#f2d59a;
+--sky:#7ed6ff;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Georgia, "Times New Roman", serif;
+color:var(--text);
+background:linear-gradient(180deg, #060b16 0%, #0a1224 48%, #08101d 100%);
+}
+
+.hero{
+width:100%;
+padding:0 0 10px;
+}
+
+.hero-shell{
+display:grid;
+grid-template-columns:1.15fr 0.85fr;
+align-items:stretch;
+gap:0;
+min-height:360px;
+background:
+radial-gradient(circle at 8% 16%, rgba(242,213,154,0.18), transparent 5%),
+radial-gradient(circle at 24% 12%, rgba(242,213,154,0.12), transparent 2.4%),
+radial-gradient(circle at 92% 14%, rgba(242,213,154,0.18), transparent 5%),
+linear-gradient(180deg, #f8f0df 0%, #f4ecdb 63%, #e0bd82 63%, #e0bd82 100%);
+overflow:hidden;
+position:relative;
+}
+
+.hero-shell::before{
+content:"";
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle at 50% 20%, rgba(255,255,255,0.55), transparent 18%),
+linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0));
+pointer-events:none;
+}
+
+.hero-copy{
+display:grid;
+gap:10px;
+align-content:center;
+padding:34px 48px 44px;
+position:relative;
+z-index:1;
+}
+
+.hero-logo{
+width:min(320px, 100%);
+height:auto;
+margin-bottom:6px;
+}
+
+.hero-kicker{
+margin:0;
+font-size:12px;
+letter-spacing:.18em;
+text-transform:uppercase;
+color:var(--sky);
+}
+
+.hero-copy h1{
+margin:0;
+font-size:clamp(38px, 5.2vw, 66px);
+line-height:0.92;
+color:#8a7869;
+font-style:italic;
+font-weight:400;
+max-width:540px;
+}
+
+.hero-portrait{
+position:relative;
+overflow:hidden;
+display:flex;
+align-items:flex-end;
+justify-content:center;
+}
+
+.hero-portrait::before{
+content:"";
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle at 50% 20%, rgba(255,255,255,0.35), transparent 18%),
+linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0)),
+linear-gradient(180deg, transparent 0%, transparent 66%, #5aa198 66%, #5aa198 100%);
+pointer-events:none;
+z-index:0;
+}
+
+.hero-photo{
+position:relative;
+z-index:1;
+height:100%;
+max-height:360px;
+width:auto;
+object-fit:contain;
+object-position:center bottom;
+}
+
+.container{
+max-width:980px;
+margin:0 auto;
+padding:18px 20px 36px;
+}
+
+.page-title{
+margin:0 0 10px;
+text-align:center;
+color:var(--gold-strong);
+font-size:36px;
+}
+
+.intro{
+text-align:center;
+padding:18px;
+border-radius:20px;
+margin-bottom:22px;
+background:linear-gradient(180deg, rgba(126,214,255,0.08), rgba(216,176,106,0.08));
+color:var(--muted);
+}
+
+.section-card{
+padding:18px;
+margin-bottom:16px;
+border-radius:20px;
+background:rgba(18,27,52,0.74);
+border:1px solid rgba(216,176,106,0.12);
+box-shadow:0 18px 40px rgba(0,0,0,0.14);
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(2, minmax(0, 1fr));
+gap:14px;
+margin-top:14px;
+}
+
+.full-width{
+grid-column:1 / -1;
+}
+
+h3{
+margin:0;
+font-size:16px;
+text-transform:uppercase;
+letter-spacing:0.06em;
+color:var(--gold-strong);
+}
+
+label{
+display:grid;
+gap:6px;
+font-weight:600;
+color:var(--muted);
+}
+
+input,textarea{
+width:100%;
+padding:12px 14px;
+border-radius:14px;
+border:1px solid rgba(216,176,106,0.14);
+background:rgba(10,17,34,0.82);
+color:var(--text);
+font-family:inherit;
+}
+
+textarea{
+min-height:110px;
+resize:vertical;
+}
+
+.mode-buttons{
+display:flex;
+gap:14px;
+flex-wrap:wrap;
+margin-top:16px;
+}
+
+.mode-btn,
+.person-remove-btn,
+.add-more-btn,
+.submit-btn{
+border:none;
+border-radius:999px;
+font-family:inherit;
+font-weight:700;
+cursor:pointer;
+}
+
+.mode-btn{
+padding:14px 20px;
+background:rgba(126,214,255,0.12);
+border:1px solid rgba(126,214,255,0.18);
+color:var(--text);
+}
+
+.mode-btn.active{
+background:linear-gradient(180deg, var(--gold-strong), var(--gold));
+color:#201406;
+}
+
+.helper{
+margin:0 0 12px;
+font-size:13px;
+color:var(--muted);
+}
+
+.person-card{
+padding:16px;
+margin-top:14px;
+border-radius:18px;
+background:rgba(10,17,34,0.48);
+border:1px solid rgba(126,214,255,0.12);
+}
+
+.person-card + .person-card{
+margin-top:12px;
+}
+
+.person-card-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+margin-bottom:12px;
+}
+
+.person-card-head strong{
+font-size:18px;
+color:var(--gold-strong);
+}
+
+.person-remove-btn{
+padding:8px 14px;
+background:rgba(239,68,68,0.92);
+color:#fff;
+}
+
+.add-more-btn{
+padding:12px 18px;
+background:rgba(126,214,255,0.14);
+border:1px solid rgba(126,214,255,0.18);
+color:var(--text);
+}
+
+.hidden{
+display:none;
+}
+
+.submit-row{
+display:flex;
+justify-content:center;
+margin-top:22px;
+}
+
+.submit-btn{
+min-width:260px;
+padding:13px 20px;
+background:linear-gradient(180deg, var(--gold-strong), var(--gold));
+color:#201406;
+font-size:16px;
+}
+
+@media (max-width: 860px){
+.hero-shell{
+grid-template-columns:1fr;
+}
+.hero-portrait{
+min-height:240px;
+}
+.hero-logo{
+width:min(300px, 100%);
+}
+.hero-photo{
+max-height:240px;
+}
+}
+
+@media (max-width: 720px){
+.form-grid{
+grid-template-columns:1fr;
+}
+.person-card-head{
+flex-direction:column;
+align-items:flex-start;
+}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-shell">
+    <div class="hero-copy">
+      <img class="hero-logo" src="assets/bharat-patni-logo.svg" alt="Bharat Patni Astrologer logo">
+      <p class="hero-kicker">Welcome to the official page of</p>
+      <h1>Bharat Patni Astrologer</h1>
+    </div>
+    <div class="hero-portrait">
+      <img class="hero-photo" src="assets/bharat-patni-photo.jpg" alt="Bharat Patni">
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <h2 class="page-title">Service Request Form</h2>
+  <div class="intro">
+    Pehle client ki basic contact details bhariye. Uske baad neeche `Astrological Consultation` ya `Match Making` me se ek button choose kijiye.
+  </div>
+
+  <form id="serviceRequestForm">
+    <div class="section-card">
+      <h3>Client Contact Details</h3>
+      <div class="form-grid">
+        <label>
+          Client Name
+          <input id="clientName" type="text" placeholder="Client name" required>
+        </label>
+
+        <label>
+          Phone Number
+          <input id="clientPhone" type="tel" placeholder="Phone number" required>
+        </label>
+
+        <label class="full-width">
+          Email Address
+          <input id="clientEmail" type="email" placeholder="Email address">
+        </label>
+      </div>
+
+      <div class="mode-buttons">
+        <button type="button" id="consultationModeBtn" class="mode-btn" onclick="selectServiceMode('consultation')">Astrological Consultation</button>
+        <button type="button" id="matchmakingModeBtn" class="mode-btn" onclick="selectServiceMode('matchmaking')">Match Making</button>
+      </div>
+    </div>
+
+    <div id="consultationSection" class="section-card hidden">
+      <h3>Astrological Consultation Details</h3>
+      <p class="helper">Jis person ki reading karwani hai uska naam aur birth details compulsory hain. Multiple persons ke liye `Add More Person` use kijiye.</p>
+      <div id="consultationPersons"></div>
+      <div style="margin-top:14px">
+        <button type="button" class="add-more-btn" onclick="addConsultationPersonCard()">Add More Person</button>
+      </div>
+    </div>
+
+    <div id="matchmakingSection" class="section-card hidden">
+      <h3>Match Making Details</h3>
+      <p class="helper">Pehle ladke ki details bhariye, phir ladki ki details bhariye. Dono blocks compulsory hain.</p>
+
+      <div class="person-card">
+        <div class="person-card-head">
+          <strong>Boy Details</strong>
+        </div>
+        <div class="form-grid">
+          <label>
+            Boy Name
+            <input id="boyName" type="text" placeholder="Boy name">
+          </label>
+          <label>
+            Date of Birth
+            <input id="boyDob" type="date">
+          </label>
+          <label>
+            Time of Birth
+            <input id="boyTime" type="time">
+          </label>
+          <label>
+            City of Birth
+            <input id="boyCity" type="text" placeholder="City of birth">
+          </label>
+          <label>
+            State of Birth
+            <input id="boyState" type="text" placeholder="State of birth">
+          </label>
+          <label>
+            Country of Birth
+            <input id="boyCountry" type="text" placeholder="Country of birth" value="India">
+          </label>
+        </div>
+      </div>
+
+      <div class="person-card">
+        <div class="person-card-head">
+          <strong>Girl Details</strong>
+        </div>
+        <div class="form-grid">
+          <label>
+            Girl Name
+            <input id="girlName" type="text" placeholder="Girl name">
+          </label>
+          <label>
+            Date of Birth
+            <input id="girlDob" type="date">
+          </label>
+          <label>
+            Time of Birth
+            <input id="girlTime" type="time">
+          </label>
+          <label>
+            City of Birth
+            <input id="girlCity" type="text" placeholder="City of birth">
+          </label>
+          <label>
+            State of Birth
+            <input id="girlState" type="text" placeholder="State of birth">
+          </label>
+          <label>
+            Country of Birth
+            <input id="girlCountry" type="text" placeholder="Country of birth" value="India">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h3>Notes</h3>
+      <label>
+        Extra Notes
+        <textarea id="notes" placeholder="Question, issue, timing, or anything else"></textarea>
+      </label>
+    </div>
+
+    <div class="submit-row">
+      <button type="submit" class="submit-btn">Submit Service Request</button>
+    </div>
+  </form>
+</div>
+
+<template id="consultationPersonTemplate">
+  <div class="person-card" data-person-card="true">
+    <div class="person-card-head">
+      <strong class="person-card-title">Person 1</strong>
+      <button type="button" class="person-remove-btn hidden" onclick="removeConsultationPersonCard(this)">Remove</button>
+    </div>
+    <div class="form-grid">
+      <label>
+        Person Name
+        <input data-field="name" type="text" placeholder="Person name">
+      </label>
+      <label>
+        Date of Birth
+        <input data-field="dob" type="date">
+      </label>
+      <label>
+        Time of Birth
+        <input data-field="time" type="time">
+      </label>
+      <label>
+        City of Birth
+        <input data-field="city" type="text" placeholder="City of birth">
+      </label>
+      <label>
+        State of Birth
+        <input data-field="state" type="text" placeholder="State of birth">
+      </label>
+      <label>
+        Country of Birth
+        <input data-field="country" type="text" placeholder="Country of birth" value="India">
+      </label>
+    </div>
+  </div>
+</template>
+
+<script>
+let selectedServiceMode = "";
+
+function setModeButtonState(){
+  document.getElementById("consultationModeBtn")?.classList.toggle("active", selectedServiceMode === "consultation");
+  document.getElementById("matchmakingModeBtn")?.classList.toggle("active", selectedServiceMode === "matchmaking");
+}
+
+function selectServiceMode(mode){
+  selectedServiceMode = mode;
+  document.getElementById("consultationSection")?.classList.toggle("hidden", mode !== "consultation");
+  document.getElementById("matchmakingSection")?.classList.toggle("hidden", mode !== "matchmaking");
+  setModeButtonState();
+
+  if(mode === "consultation" && !document.querySelector("[data-person-card='true']")){
+    addConsultationPersonCard();
+  }
+}
+
+function addConsultationPersonCard(){
+  const container = document.getElementById("consultationPersons");
+  const template = document.getElementById("consultationPersonTemplate");
+  const clone = template.content.cloneNode(true);
+  container.appendChild(clone);
+  refreshConsultationPersonCards();
+}
+
+function removeConsultationPersonCard(button){
+  const card = button.closest("[data-person-card='true']");
+  if(card){
+    card.remove();
+  }
+  refreshConsultationPersonCards();
+}
+
+function refreshConsultationPersonCards(){
+  const cards = Array.from(document.querySelectorAll("[data-person-card='true']"));
+  cards.forEach((card, index) => {
+    const title = card.querySelector(".person-card-title");
+    const removeBtn = card.querySelector(".person-remove-btn");
+    if(title){
+      title.textContent = `Person ${index + 1}`;
+    }
+    if(removeBtn){
+      removeBtn.classList.toggle("hidden", cards.length === 1);
+    }
+  });
+}
+
+window.selectServiceMode = selectServiceMode;
+window.addConsultationPersonCard = addConsultationPersonCard;
+window.removeConsultationPersonCard = removeConsultationPersonCard;
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp, getDocs, query, where, limit } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey:"AIzaSyD106wvdrJI0PKO93UOWCLRg94pck9O7EU",
+  authDomain:"astrology-automation.firebaseapp.com",
+  projectId:"astrology-automation",
+  storageBucket:"astrology-automation.firebasestorage.app",
+  messagingSenderId:"121376511405",
+  appId:"1:121376511405:web:f78dbff52d26b22640fd24"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+function requiredValue(id, label){
+  const element = document.getElementById(id);
+  const value = element?.value?.trim?.() ?? element?.value ?? "";
+  if(!value){
+    throw new Error(`${label} required hai.`);
+  }
+  return value;
+}
+
+function collectConsultationPersons(){
+  const cards = Array.from(document.querySelectorAll("[data-person-card='true']"));
+  if(!cards.length){
+    throw new Error("Kam se kam ek person add kijiye.");
+  }
+
+  return cards.map((card, index) => {
+    const getField = (name, label) => {
+      const value = card.querySelector(`[data-field='${name}']`)?.value?.trim?.() ?? "";
+      if(!value){
+        throw new Error(`Person ${index + 1} ke liye ${label} compulsory hai.`);
+      }
+      return value;
+    };
+
+    return {
+      name: getField("name", "name"),
+      dob: getField("dob", "date of birth"),
+      time: getField("time", "time of birth"),
+      city: getField("city", "city of birth"),
+      state: getField("state", "state of birth"),
+      country: getField("country", "country of birth")
+    };
+  });
+}
+
+function collectMatchmakingDetails(){
+  const read = (id, label) => {
+    const value = document.getElementById(id)?.value?.trim?.() ?? "";
+    if(!value){
+      throw new Error(`${label} compulsory hai.`);
+    }
+    return value;
+  };
+
+  return {
+    boy: {
+      name: read("boyName", "Boy name"),
+      dob: read("boyDob", "Boy date of birth"),
+      time: read("boyTime", "Boy time of birth"),
+      city: read("boyCity", "Boy city of birth"),
+      state: read("boyState", "Boy state of birth"),
+      country: read("boyCountry", "Boy country of birth")
+    },
+    girl: {
+      name: read("girlName", "Girl name"),
+      dob: read("girlDob", "Girl date of birth"),
+      time: read("girlTime", "Girl time of birth"),
+      city: read("girlCity", "Girl city of birth"),
+      state: read("girlState", "Girl state of birth"),
+      country: read("girlCountry", "Girl country of birth")
+    }
+  };
+}
+
+async function findMatchingClientId(phone, email){
+  try{
+  if(email){
+    const emailSnapshot = await getDocs(query(collection(db, "clients"), where("email", "==", email), limit(1)));
+    if(!emailSnapshot.empty){
+      return emailSnapshot.docs[0].id;
+    }
+  }
+
+  if(phone){
+    const phoneSnapshot = await getDocs(query(collection(db, "clients"), where("phones", "array-contains", phone), limit(1)));
+    if(!phoneSnapshot.empty){
+      return phoneSnapshot.docs[0].id;
+    }
+  }
+
+  return null;
+  }catch(error){
+    console.warn("Client match lookup skipped", error);
+    return null;
+  }
+}
+
+async function createTasksForRequest({ matchedClientId, clientName, clientPhone, clientEmail, mode, notes, consultationPersons, matchmakingDetails }){
+  let createdCount = 0;
+
+  if(mode === "consultation"){
+    for(const person of consultationPersons){
+      await addDoc(collection(db, "tasks"), {
+        clientId: matchedClientId || "",
+        clientName,
+        taskType: "Astrological Consultation",
+        personName: person.name,
+        priority: "Normal",
+        dueDate: "",
+        amount: 0,
+        paymentStatus: "Pending",
+        status: "Pending",
+        dob: person.dob,
+        birthTime: person.time,
+        birthCity: person.city,
+        birthState: person.state,
+        birthCountry: person.country,
+        notes,
+        clientPhone,
+        clientEmail,
+        requestSource: "public-service-form",
+        createdAt: new Date()
+      });
+      createdCount += 1;
+    }
+  }
+
+  if(mode === "matchmaking"){
+    await addDoc(collection(db, "tasks"), {
+      clientId: matchedClientId || "",
+      clientName,
+      taskType: "Matchmaking",
+      personName: `${matchmakingDetails.boy.name} & ${matchmakingDetails.girl.name}`,
+      priority: "Normal",
+      dueDate: "",
+      amount: 0,
+      paymentStatus: "Pending",
+      status: "Pending",
+      notes,
+      clientPhone,
+      clientEmail,
+      boyDetails: matchmakingDetails.boy,
+      girlDetails: matchmakingDetails.girl,
+      requestSource: "public-service-form",
+      createdAt: new Date()
+    });
+    createdCount += 1;
+  }
+
+  return createdCount;
+}
+
+document.getElementById("serviceRequestForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  try{
+    const clientName = requiredValue("clientName", "Client name");
+    const clientPhone = requiredValue("clientPhone", "Phone number");
+    const clientEmail = document.getElementById("clientEmail").value.trim();
+    const notes = document.getElementById("notes").value.trim();
+
+    if(!selectedServiceMode){
+      throw new Error("Pehle Astrological Consultation ya Match Making me se ek button choose kijiye.");
+    }
+
+    const consultationPersons = selectedServiceMode === "consultation" ? collectConsultationPersons() : [];
+    const matchmakingDetails = selectedServiceMode === "matchmaking" ? collectMatchmakingDetails() : null;
+    const matchedClientId = await findMatchingClientId(clientPhone, clientEmail);
+
+    const serviceRequestRef = await addDoc(collection(db, "serviceRequests"), {
+      clientName,
+      clientPhone,
+      clientEmail,
+      matchedClientId: matchedClientId || "",
+      serviceMode: selectedServiceMode,
+      serviceType: selectedServiceMode === "consultation" ? "Astrological Consultation" : "Match Making",
+      notes,
+      consultationPersons,
+      matchmakingDetails,
+      paymentStatus:"Pending",
+      status:"Pending",
+      requestSource:"public-service-form",
+      createdAt:serverTimestamp()
+    });
+
+    const createdTaskCount = await createTasksForRequest({
+      matchedClientId,
+      clientName,
+      clientPhone,
+      clientEmail,
+      mode: selectedServiceMode,
+      notes,
+      consultationPersons,
+      matchmakingDetails
+    });
+
+    await addDoc(collection(db, "notifications"), {
+      type:"serviceRequest",
+      title:"New service request pending",
+      message:`${clientName} ne ${selectedServiceMode === "consultation" ? "Astrological Consultation" : "Match Making"} ke liye request submit ki hai.`,
+      requestId:serviceRequestRef.id,
+      clientName,
+      matchedClientId: matchedClientId || "",
+      createdTaskCount,
+      status:"Unread",
+      createdAt:serverTimestamp()
+    });
+
+    alert(`Service request submit ho gayi hai aur ${createdTaskCount} task raise ho gaya hai.`);
+
+    document.getElementById("serviceRequestForm").reset();
+    document.getElementById("consultationPersons").innerHTML = "";
+    document.getElementById("consultationSection").classList.add("hidden");
+    document.getElementById("matchmakingSection").classList.add("hidden");
+    selectedServiceMode = "";
+    setModeButtonState();
+  }catch(error){
+    console.error(error);
+    alert(error.message || "Error saving service request.");
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function underLimit(maxMb) {
+      return request.resource != null
+        && request.resource.size < maxMb * 1024 * 1024;
+    }
+
+    function isAllowedClientFile() {
+      return request.resource.contentType.matches('image/.*')
+        || request.resource.contentType == 'application/pdf'
+        || request.resource.contentType.matches('audio/.*')
+        || request.resource.contentType.matches('video/.*')
+        || request.resource.contentType == 'text/csv'
+        || request.resource.contentType == 'application/vnd.ms-excel'
+        || request.resource.contentType == 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+    }
+
+    match /registration-requests/{allPaths=**} {
+      allow read: if signedIn();
+      allow create: if underLimit(10) && request.resource.contentType.matches('image/.*');
+      allow update, delete: if signedIn();
+    }
+
+    match /reports/{allPaths=**} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && underLimit(50)
+        && (request.resource.contentType == 'application/pdf'
+          || request.resource.contentType.matches('image/.*'));
+      allow delete: if signedIn();
+    }
+
+    match /clients/{clientFolder}/{standardFolder}/.keep {
+      allow read: if signedIn();
+      allow create, update: if request.resource != null
+        && request.resource.size < 1024
+        && request.resource.contentType == 'text/plain'
+        && standardFolder in ['Accounts', 'Audio', 'Horoscope', 'MatchMaking', 'Media'];
+      allow delete: if signedIn();
+    }
+
+    match /clients/{clientFolder}/MatchMaking/{subFolder}/.keep {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && request.resource != null
+        && request.resource.size < 1024
+        && request.resource.contentType == 'text/plain';
+      allow delete: if signedIn();
+    }
+
+    match /clients/{allPaths=**} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && (
+          (underLimit(100) && isAllowedClientFile())
+          || (
+            request.resource != null
+            && request.resource.size < 1024
+            && request.resource.contentType == 'text/plain'
+          )
+        );
+      allow delete: if signedIn();
+    }
+
+    match /library/{allPaths=**} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && (
+          (underLimit(100) && isAllowedClientFile())
+          || (
+            request.resource != null
+            && request.resource.size < 1024
+            && request.resource.contentType == 'text/plain'
+          )
+        );
+      allow delete: if signedIn();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

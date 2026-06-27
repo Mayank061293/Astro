@@ -1,0 +1,17 @@
+﻿AVGroupMaster
+AVItemMaster
+AVRemedyMaster
+AVRoomItemDirections
+AVRoomMaster
+AVTipMaster
+AVTR
+FavourablePoints
+lagna_predictions
+LKGeneralRemedies
+LKHousePredictions
+LKHouseQuotes
+LKPlanetPredictions
+mangaldosh
+planets_in_house
+varshaphal
+yogas

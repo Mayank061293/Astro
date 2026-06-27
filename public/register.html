@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bharat Patni Astrologer | Client Details Form</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+--bg:#f6efe1;
+--text:#2b213f;
+--muted:#6d6287;
+--gold:#d6ab5f;
+--gold-dark:#a77737;
+--violet:#4e3f8c;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Georgia, "Times New Roman", serif;
+background:linear-gradient(180deg, #faf4ea 0%, #efe4cf 100%);
+color:var(--text);
+}
+
+.hero{
+width:100%;
+padding:0 0 10px;
+}
+
+.hero-shell{
+display:grid;
+grid-template-columns:1.15fr 0.85fr;
+align-items:stretch;
+gap:0;
+min-height:360px;
+background:
+radial-gradient(circle at 8% 16%, rgba(214,171,95,0.18), transparent 5%),
+radial-gradient(circle at 24% 12%, rgba(214,171,95,0.12), transparent 2.4%),
+radial-gradient(circle at 92% 14%, rgba(214,171,95,0.18), transparent 5%),
+linear-gradient(180deg, #fbf6eb 0%, #f7f1e6 63%, #e2c084 63%, #e2c084 100%);
+overflow:hidden;
+position:relative;
+}
+
+.hero-shell::before{
+content:"";
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle at 50% 20%, rgba(255,255,255,0.55), transparent 18%),
+linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0));
+pointer-events:none;
+}
+
+.hero-copy{
+display:grid;
+gap:10px;
+align-content:center;
+padding:34px 48px 44px;
+position:relative;
+z-index:1;
+}
+
+.hero-logo{
+width:min(320px, 100%);
+height:auto;
+margin-bottom:6px;
+}
+
+.hero-kicker{
+margin:0;
+font-size:12px;
+letter-spacing:.18em;
+text-transform:uppercase;
+color:var(--gold-dark);
+}
+
+.hero-copy h1{
+margin:0;
+font-size:clamp(38px, 5.2vw, 66px);
+line-height:0.92;
+color:#8a7869;
+font-style:italic;
+font-weight:400;
+max-width:540px;
+}
+
+.hero-portrait{
+position:relative;
+overflow:hidden;
+display:flex;
+align-items:flex-end;
+justify-content:center;
+}
+
+.hero-portrait::before{
+content:"";
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle at 50% 20%, rgba(255,255,255,0.35), transparent 18%),
+linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0)),
+linear-gradient(180deg, transparent 0%, transparent 66%, #5aa198 66%, #5aa198 100%);
+pointer-events:none;
+z-index:0;
+}
+
+.hero-photo{
+position:relative;
+z-index:1;
+height:100%;
+max-height:360px;
+width:auto;
+object-fit:contain;
+object-position:center bottom;
+}
+
+.container{
+max-width:900px;
+margin:0 auto;
+padding:18px 20px 32px;
+}
+
+.page-title{
+text-align:center;
+color:var(--violet);
+font-size:36px;
+margin:0 0 10px;
+}
+
+.intro{
+text-align:center;
+margin:0 0 24px;
+padding:18px;
+border-radius:18px;
+background:
+radial-gradient(circle at center, rgba(214,171,95,0.18), transparent 58%),
+linear-gradient(180deg, rgba(78,63,140,0.06), rgba(111,168,197,0.08));
+color:var(--muted);
+}
+
+.section-card{
+padding:18px;
+margin-bottom:16px;
+border-radius:18px;
+border:1px solid rgba(78,63,140,0.10);
+background:#fffdf7;
+box-shadow:0 14px 30px rgba(78,63,140,0.06);
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(2, minmax(0, 1fr));
+gap:14px;
+}
+
+.full-width{
+grid-column:1 / -1;
+}
+
+h3{
+margin:0 0 12px;
+color:var(--gold-dark);
+letter-spacing:0.04em;
+text-transform:uppercase;
+font-size:16px;
+}
+
+label{
+display:grid;
+gap:6px;
+font-weight:600;
+}
+
+input,textarea{
+width:100%;
+padding:12px 13px;
+border-radius:14px;
+border:1px solid rgba(78,63,140,0.14);
+box-sizing:border-box;
+background:#fffdf7;
+color:var(--text);
+font-family:inherit;
+}
+
+textarea{
+min-height:110px;
+resize:vertical;
+}
+
+button{
+background:linear-gradient(180deg, #5b4ca5, #43357e);
+color:white;
+padding:12px 18px;
+border:none;
+border-radius:999px;
+cursor:pointer;
+font-size:16px;
+font-family:inherit;
+}
+
+.toggle-btn{
+width:100%;
+background:linear-gradient(180deg, #f2e0bb, #e1c58d);
+color:#3f2c12;
+margin-bottom:12px;
+}
+
+.optional-section{
+display:none;
+margin-top:12px;
+}
+
+.helper{
+color:var(--muted);
+font-size:13px;
+margin:0 0 12px;
+}
+
+.submit-row{
+display:flex;
+justify-content:center;
+margin-top:20px;
+}
+
+.submit-row button{
+min-width:220px;
+}
+
+@media (max-width: 860px){
+.hero-shell{
+grid-template-columns:1fr;
+}
+.hero-portrait{
+min-height:240px;
+}
+.hero-logo{
+width:min(300px, 100%);
+}
+.hero-photo{
+max-height:240px;
+}
+}
+
+@media (max-width: 720px){
+.form-grid{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-shell">
+    <div class="hero-copy">
+      <img class="hero-logo" src="assets/bharat-patni-logo.svg" alt="Bharat Patni Astrologer logo">
+      <p class="hero-kicker">Welcome to the official page of</p>
+      <h1>Bharat Patni Astrologer</h1>
+    </div>
+    <div class="hero-portrait">
+      <img class="hero-photo" src="assets/bharat-patni-photo.jpg" alt="Bharat Patni">
+    </div>
+  </div>
+</section>
+
+<div class="container">
+<h2 class="page-title">Client Details Form</h2>
+
+<div class="intro">
+Basic client details bhariye. Additional details me sirf date of birth optional hai.
+</div>
+
+<form id="clientForm">
+  <div class="section-card">
+    <h3>Basic Client Details</h3>
+    <div class="form-grid">
+      <label>
+        Full Name
+        <input type="text" id="name" placeholder="Full Name" required>
+      </label>
+
+      <label>
+        WhatsApp Number
+        <input type="tel" id="phone1" placeholder="WhatsApp Number" required>
+      </label>
+
+      <label>
+        Calling Number
+        <input type="tel" id="phone2" placeholder="Calling Number">
+      </label>
+
+      <label>
+        Email Address
+        <input type="email" id="email" placeholder="Email Address">
+      </label>
+
+      <label>
+        Current State
+        <input type="text" id="currentState" placeholder="Current State">
+      </label>
+
+      <label>
+        Current Country
+        <input type="text" id="currentCountry" placeholder="Current Country" value="India">
+      </label>
+
+      <label class="full-width">
+        Current City
+        <input type="text" id="currentCity" placeholder="Current City">
+      </label>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h3>Additional Details</h3>
+    <div class="form-grid">
+      <label class="full-width">
+        Date of Birth
+        <input type="date" id="dob">
+      </label>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h3>Additional Notes</h3>
+    <label>
+      Referred By
+      <input type="text" id="referredBy" placeholder="Referred By">
+    </label>
+    <label>
+      Notes
+      <textarea id="notes" placeholder="Additional Notes"></textarea>
+    </label>
+  </div>
+
+  <div class="submit-row">
+    <button type="submit">Submit Client Details</button>
+  </div>
+</form>
+
+</div>
+
+<script>
+function toggleOptionalSection(id){
+  const section = document.getElementById(id);
+  if(!section) return;
+  section.style.display = section.style.display === "block" ? "none" : "block";
+}
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, addDoc, doc, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getStorage, ref, uploadBytes } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey:"AIzaSyD106wvdrJI0PKO93UOWCLRg94pck9O7EU",
+  authDomain:"astrology-automation.firebaseapp.com",
+  projectId:"astrology-automation",
+  storageBucket:"astrology-automation.firebasestorage.app",
+  messagingSenderId:"121376511405",
+  appId:"1:121376511405:web:f78dbff52d26b22640fd24"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const storage = getStorage(app);
+
+const STANDARD_CLIENT_FOLDERS = ["Horoscope", "MatchMaking", "Audio", "Media", "Accounts"];
+
+function normalizeSegment(value){
+  return String(value || "")
+    .trim()
+    .replace(/[<>:"/\\|?*\u0000-\u001F]/g, " ")
+    .replace(/\s+/g, "_")
+    .replace(/^_+|_+$/g, "");
+}
+
+function resolveClientDisplayName(fullName){
+  const cleanName = String(fullName || "").trim().replace(/\s+/g, " ");
+  return cleanName || "Client";
+}
+
+function buildClientFolderSafeName(fullName, city, clientId){
+  const baseName = normalizeSegment(fullName) || "Client";
+  const citySuffix = normalizeSegment(city);
+  const uniqueSuffix = String(clientId || Date.now()).slice(0, 8);
+  return [baseName, citySuffix, uniqueSuffix].filter(Boolean).join("_");
+}
+
+async function ensureClientFolders(folderSafeName){
+  for(const folderName of STANDARD_CLIENT_FOLDERS){
+    const folderRef = ref(storage, `clients/${folderSafeName}/${folderName}/.keep`);
+    await uploadBytes(folderRef, new Blob(["folder"]), { contentType:"text/plain" });
+  }
+}
+
+document.getElementById("clientForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const submitButton = form.querySelector('button[type="submit"]');
+  if(form.dataset.submitting === "true"){
+    return;
+  }
+  form.dataset.submitting = "true";
+  if(submitButton){
+    submitButton.disabled = true;
+    submitButton.textContent = "Saving...";
+  }
+
+  const enteredName = document.getElementById("name").value.trim();
+  const phone1 = document.getElementById("phone1").value.trim();
+  const phone2 = document.getElementById("phone2").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const city = document.getElementById("currentCity").value.trim();
+  const state = document.getElementById("currentState").value.trim();
+  const country = document.getElementById("currentCountry").value.trim();
+  const birthday = document.getElementById("dob").value;
+  const referredBy = document.getElementById("referredBy").value.trim();
+  const notes = document.getElementById("notes").value.trim();
+
+  const phones = [];
+  if(phone1) phones.push(phone1);
+  if(phone2) phones.push(phone2);
+
+  try{
+    const fullName = resolveClientDisplayName(enteredName);
+    const clientRef = doc(collection(db, "clients"));
+    const folderSafeName = buildClientFolderSafeName(fullName, city, clientRef.id);
+    const docRef = await addDoc(collection(db, "registrationRequests"), {
+      fullName,
+      folderSafeName,
+      phones,
+      email,
+      city,
+      state,
+      country,
+      birthday,
+      referredBy,
+      notes,
+      requestSource:"client-details-form",
+      approvalStatus:"Pending",
+      approved:false,
+      createdAt:serverTimestamp()
+    });
+
+    await setDoc(clientRef, {
+      fullName,
+      folderSafeName,
+      phones,
+      email,
+      city,
+      state,
+      country,
+      birthday,
+      referredBy,
+      notes,
+      readings:0,
+      payments:[],
+      createdAt:new Date(),
+      requestSource:"client-details-form"
+    });
+
+    await ensureClientFolders(folderSafeName);
+
+    await addDoc(collection(db, "notifications"), {
+      type:"registrationApproval",
+      title:"New client details request pending",
+      message:`${fullName} ne client details form submit kiya hai.`,
+      requestId:docRef.id,
+      clientName:fullName,
+      status:"Unread",
+      createdAt:serverTimestamp()
+    });
+
+    alert("Client details submit ho gayi hain aur naya client create ho gaya hai.");
+    document.getElementById("clientForm").reset();
+  }catch(error){
+    console.error(error);
+    alert("Error saving client details.");
+  }finally{
+    form.dataset.submitting = "false";
+    if(submitButton){
+      submitButton.disabled = false;
+      submitButton.textContent = "Submit Client Details";
+    }
+  }
+});
+</script>
+
+</body>
+</html>
