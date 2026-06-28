@@ -1,0 +1,219 @@
+[
+  {
+    "name": "projects/astrology-automation/databases/(default)/documents/clients/nqGG4bs2p0QW9nenhoIj",
+    "fields": {
+      "email2": {
+        "stringValue": ""
+      },
+      "birthCity": {
+        "stringValue": "Indore"
+      },
+      "fullName": {
+        "stringValue": "Mayank_Sharma"
+      },
+      "timeOfBirth": {
+        "stringValue": "05:30"
+      },
+      "photoURL": {
+        "stringValue": "https://firebasestorage.googleapis.com/v0/b/astrology-automation.firebasestorage.app/o/clients%2FMayank_Sharma%2FMedia%2Fphoto_1772652513460?alt=media&token=e9fe4f90-4a90-45e4-b7c6-e2bc56d6a6ce"
+      },
+      "createdAt": {
+        "timestampValue": "2026-03-04T19:28:33.320Z"
+      },
+      "city": {
+        "stringValue": "Indore"
+      },
+      "phones": {
+        "arrayValue": {
+          "values": [
+            {
+              "stringValue": "7354440272"
+            },
+            {
+              "stringValue": "8349991411"
+            },
+            {
+              "stringValue": ""
+            }
+          ]
+        }
+      },
+      "readings": {
+        "integerValue": "9"
+      },
+      "service": {
+        "stringValue": "Astrological Consultation"
+      },
+      "payments": {
+        "arrayValue": {
+          "values": [
+            {
+              "mapValue": {
+                "fields": {
+                  "amount": {
+                    "integerValue": "1000"
+                  },
+                  "mode": {
+                    "stringValue": "UPI"
+                  },
+                  "date": {
+                    "timestampValue": "2026-03-04T19:52:23.304Z"
+                  }
+                }
+              }
+            },
+            {
+              "mapValue": {
+                "fields": {
+                  "amount": {
+                    "integerValue": "1000"
+                  },
+                  "date": {
+                    "timestampValue": "2026-03-04T19:52:23.305Z"
+                  }
+                }
+              }
+            },
+            {
+              "mapValue": {
+                "fields": {
+                  "date": {
+                    "timestampValue": "2026-03-04T19:52:34.518Z"
+                  },
+                  "amount": {
+                    "integerValue": "1000"
+                  },
+                  "mode": {
+                    "stringValue": "Cash"
+                  }
+                }
+              }
+            },
+            {
+              "mapValue": {
+                "fields": {
+                  "amount": {
+                    "integerValue": "1000"
+                  },
+                  "date": {
+                    "timestampValue": "2026-03-04T19:52:34.518Z"
+                  }
+                }
+              }
+            },
+            {
+              "mapValue": {
+                "fields": {
+                  "mode": {
+                    "stringValue": "UPI"
+                  },
+                  "amount": {
+                    "integerValue": "2000"
+                  },
+                  "date": {
+                    "timestampValue": "2026-03-04T19:52:43.717Z"
+                  }
+                }
+              }
+            },
+            {
+              "mapValue": {
+                "fields": {
+                  "amount": {
+                    "integerValue": "2000"
+                  },
+                  "date": {
+                    "timestampValue": "2026-03-04T19:52:43.717Z"
+                  }
+                }
+              }
+            },
+            {
+              "mapValue": {
+                "fields": {
+                  "date": {
+                    "timestampValue": "2026-03-04T19:58:01.975Z"
+                  },
+                  "mode": {
+                    "stringValue": "Card"
+                  },
+                  "amount": {
+                    "integerValue": "1000"
+                  }
+                }
+              }
+            },
+            {
+              "mapValue": {
+                "fields": {
+                  "amount": {
+                    "integerValue": "1000"
+                  },
+                  "date": {
+                    "timestampValue": "2026-03-04T19:58:01.976Z"
+                  }
+                }
+              }
+            },
+            {
+              "mapValue": {
+                "fields": {
+                  "date": {
+                    "timestampValue": "2026-03-04T20:03:59.269Z"
+                  },
+                  "mode": {
+                    "stringValue": "UPI"
+                  },
+                  "amount": {
+                    "integerValue": "1000"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "country": {
+        "stringValue": "India"
+      },
+      "birthCountry": {
+        "stringValue": "India"
+      },
+      "birthday": {
+        "timestampValue": "1993-12-05T18:30:00Z"
+      },
+      "category": {
+        "stringValue": "Discounted"
+      },
+      "relativePhone": {
+        "stringValue": "8839185800"
+      },
+      "rectification": {
+        "booleanValue": false
+      },
+      "birthState": {
+        "stringValue": "MP"
+      },
+      "relation": {
+        "stringValue": "Spouse"
+      },
+      "notes": {
+        "stringValue": "Test code "
+      },
+      "accessToken": {
+        "stringValue": "F7HSgor0UDQJebvlWxr6OgffRQPpVz25zPNks6gN"
+      },
+      "state": {
+        "stringValue": "MP"
+      },
+      "email": {
+        "stringValue": "mayank061293@gmail.com"
+      },
+      "relativeName": {
+        "stringValue": "Rajeshwari Sharma"
+      }
+    },
+    "createTime": "2026-03-04T19:28:33.358746Z",
+    "updateTime": "2026-03-10T10:33:57.929971Z"
+  }
+]

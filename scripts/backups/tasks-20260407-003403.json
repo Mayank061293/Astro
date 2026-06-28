@@ -1,0 +1,128 @@
+[
+  {
+    "name": "projects/astrology-automation/databases/(default)/documents/tasks/0bWCy2ih6ibxy0f4PPf1",
+    "fields": {
+      "createdAt": {
+        "timestampValue": "2026-03-09T17:45:25.316Z"
+      },
+      "personName": {
+        "stringValue": "maya"
+      },
+      "dueDate": {
+        "stringValue": "2026-03-09"
+      },
+      "paymentStatus": {
+        "stringValue": "Pending"
+      },
+      "birthState": {
+        "stringValue": "MP"
+      },
+      "amount": {
+        "integerValue": "400"
+      },
+      "dob": {
+        "stringValue": "1993-12-06"
+      },
+      "clientName": {
+        "stringValue": "Mayank Sharma"
+      },
+      "priority": {
+        "stringValue": "Urgent"
+      },
+      "taskType": {
+        "stringValue": "Kundli Reading"
+      },
+      "status": {
+        "stringValue": "Pending"
+      },
+      "clientId": {
+        "stringValue": "nqGG4bs2p0QW9nenhoIj"
+      },
+      "birthCountry": {
+        "stringValue": "India"
+      },
+      "birthCity": {
+        "stringValue": "Indore"
+      },
+      "birthTime": {
+        "stringValue": "03:19"
+      }
+    },
+    "createTime": "2026-03-09T17:45:26.489937Z",
+    "updateTime": "2026-03-09T17:45:26.489937Z"
+  },
+  {
+    "name": "projects/astrology-automation/databases/(default)/documents/tasks/7k33O4MqN7Vn2JK7AMb0",
+    "fields": {
+      "clientName": {
+        "stringValue": "Mayank Sharma"
+      },
+      "priority": {
+        "stringValue": "Low"
+      },
+      "createdAt": {
+        "timestampValue": "2026-03-07T21:22:57.825Z"
+      },
+      "taskType": {
+        "stringValue": "Consultation"
+      },
+      "personName": {
+        "stringValue": "Rajeshwari Sharma"
+      },
+      "status": {
+        "stringValue": "Completed"
+      },
+      "dueDate": {
+        "stringValue": "2026-03-10"
+      },
+      "paymentStatus": {
+        "stringValue": "Received"
+      },
+      "clientId": {
+        "stringValue": "nqGG4bs2p0QW9nenhoIj"
+      },
+      "amount": {
+        "integerValue": "1200"
+      }
+    },
+    "createTime": "2026-03-07T21:22:57.664892Z",
+    "updateTime": "2026-03-07T21:23:47.378911Z"
+  },
+  {
+    "name": "projects/astrology-automation/databases/(default)/documents/tasks/g0qyhOJVKaFRXrxZbbrA",
+    "fields": {
+      "personName": {
+        "stringValue": "Yuvaan"
+      },
+      "status": {
+        "stringValue": "Pending"
+      },
+      "createdAt": {
+        "timestampValue": "2026-03-09T08:22:58.390Z"
+      },
+      "taskType": {
+        "stringValue": "Kundli Reading"
+      },
+      "priority": {
+        "stringValue": "Normal"
+      },
+      "clientName": {
+        "stringValue": "Mayank Sharma"
+      },
+      "amount": {
+        "integerValue": "400"
+      },
+      "clientId": {
+        "stringValue": "nqGG4bs2p0QW9nenhoIj"
+      },
+      "paymentStatus": {
+        "stringValue": "Pending"
+      },
+      "dueDate": {
+        "stringValue": "2026-03-09"
+      }
+    },
+    "createTime": "2026-03-09T08:22:59.430179Z",
+    "updateTime": "2026-03-09T08:22:59.430179Z"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "startedAt": "2026-04-14T12:01:21.752115",
+  "request": {
+    "name": "Bharat Patni",
+    "gender": "Male",
+    "dateOfBirth": "1959-04-22",
+    "timeOfBirth": "02:20",
+    "birthCountry": "India",
+    "birthPlace": "Indore",
+    "latitude": "22 43 N",
+    "longitude": "75 53 E",
+    "timezone": "+05:30",
+    "language": "Hindi",
+    "ayanamsa": "CP",
+    "chartStyle": "North",
+    "country": "India",
+    "lat": "22 43 N",
+    "lng": "75 53 E"
+  }
+}
