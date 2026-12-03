@@ -15,3 +15,77 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0 0 .7e
 .cosmos{overflow:clip} .glyph,.zodiac-grid .symbol{font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif}
 .service-menu{position:relative;color:var(--muted);font-size:.9rem}.service-menu>summary{cursor:pointer;white-space:nowrap}.service-menu-links{display:grid;gap:.55rem;padding:.75rem 0 .2rem 1rem}.desktop-nav .service-menu-links{position:absolute;top:calc(100% + .85rem);left:-1rem;min-width:13.5rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 14px 30px #0007;padding:.9rem;z-index:5}.booking-options{margin:1.75rem 0 0;padding:0;border:0;min-width:0}.booking-options legend{font-weight:650}.booking-options ul{display:flex;flex-wrap:wrap;gap:.6rem;padding:0;list-style:none}.booking-options a{display:block;padding:.5rem .8rem;border:1px solid var(--line);border-radius:6px;text-decoration:none}.booking-options [data-selected] a{border-color:var(--gold);background:#ebca8818}.booking-options a:hover{border-color:var(--gold)}
 .brand-mark{object-fit:contain;background:#fff;padding:2px}.panchang-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:.75rem}.panchang-tile,.feedback-form{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:1rem}.panchang-tile h3{color:var(--gold);font-size:1.2rem}.panchang-tile strong,.panchang-tile small{display:block}.panchang-tile small{color:var(--muted);margin-bottom:.3rem}.feedback{display:grid;grid-template-columns:1fr 1fr;gap:2rem}.feedback .feedback-consent{display:flex;align-items:flex-start;gap:.5rem}.feedback-consent input{width:auto;margin-top:.42rem}@media(max-width:700px){.feedback{grid-template-columns:1fr;gap:1rem}}
+.astro-icon {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  flex: none;
+  color: var(--gold);
+  border: 1px solid #e8c47b69;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 20%, #4b3554, #231d36 61%, #151b2d);
+  box-shadow: inset 0 0 0 4px #11172680;
+}
+.astro-icon svg { width: 65%; height: 65%; }
+.service-card .service-icon { margin-bottom: .85rem; }
+.service-card:hover .service-icon, .service-card:focus-visible .service-icon {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 4px #11172680, 0 0 18px #e8c47b39;
+}
+.service-emblem { background: none; border: 0; }
+.service-emblem .service-icon { width: 100%; height: 100%; }
+.zodiac-card { position: relative; min-width: 0; }
+.zodiac-card:has([aria-expanded="true"]) { z-index: 3; }
+.zodiac-grid .zodiac-card button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .22rem;
+  min-height: 146px;
+  aspect-ratio: 1.15;
+  border-radius: 13px;
+  background: radial-gradient(ellipse at 50% 10%, #2c233e, #141b2c 71%);
+  transform: none;
+}
+.zodiac-grid .zodiac-card button:hover, .zodiac-grid .zodiac-card [aria-expanded="true"] { border-color: var(--gold); color: var(--gold); }
+.rashi-icon { margin-bottom: .25rem; }
+.rashi-number {
+  position: absolute;
+  left: .62rem;
+  top: .46rem;
+  color: var(--gold);
+  font-size: .66rem;
+  opacity: .8;
+  font-variant-numeric: tabular-nums;
+}
+.rashi-popup {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(251px, calc(100vw - 2rem));
+  padding: .85rem .95rem;
+  border: 1px solid #e8c47baf;
+  border-radius: 12px;
+  background: #192035;
+  box-shadow: 0 14px 38px #050812b0;
+  text-align: left;
+}
+.rashi-popup[data-above] { top: auto; bottom: 100%; }
+.rashi-popup h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem; margin: 0 0 .55rem; color: var(--gold); }
+.rashi-popup h3 small { font-family: var(--sans); font-size: .8rem; }
+.rashi-facts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .3rem; margin: 0; padding-block: .52rem; border-block: 1px solid var(--line); }
+.rashi-facts dt { font-size: .66rem; color: var(--gold); }
+.rashi-facts dd { margin: 0; font-size: .83rem; overflow-wrap: anywhere; }
+.rashi-popup p { margin: .55rem 0 0; font-size: .87rem; }
+@media (min-width: 701px) {
+  .zodiac-card:nth-child(6n+1) .rashi-popup { left: 0; transform: none; }
+  .zodiac-card:nth-child(6n) .rashi-popup { left: auto; right: 0; transform: none; }
+}
+@media (max-width: 700px) {
+  .zodiac-grid .zodiac-card button { aspect-ratio: auto; min-height: 118px; }
+  .rashi-icon { width: 45px; height: 45px; }
+  .zodiac-card:nth-child(3n+1) .rashi-popup { left: 0; transform: none; }
+  .zodiac-card:nth-child(3n) .rashi-popup { left: auto; right: 0; transform: none; }
+}

@@ -51,7 +51,8 @@ async function checks() {
     await page.locator('.menu .service-menu > summary').click();
     assert.ok(await page.locator('.menu .service-menu').getByRole('link', { name: 'Birth Time Rectification' }).isVisible());
     await page.getByRole('button', { name: 'Aries Mesh' }).click();
-    assert.match(await page.locator('.zodiac-reading').textContent(), /Mesh/);
+    await page.getByRole('region',{name:'Mesh Aries'}).waitFor();
+    assert.match(await page.getByRole('region',{name:'Mesh Aries'}).textContent(), /Fire.*Mars/);
     assert.equal(await page.locator('.rim').evaluate(node => getComputedStyle(node).animationName), 'none');
     await page.locator('.language').click();
     assert.equal(await page.locator('html').getAttribute('lang'), 'hi');

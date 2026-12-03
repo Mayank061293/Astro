@@ -18,16 +18,56 @@ if (cosmos && 'IntersectionObserver' in window) {
     cosmos.classList.toggle('paused', !entry.isIntersecting);
   }).observe(cosmos);
 }
-const signs = [...document.querySelectorAll('[data-sign]')];
-for (const sign of signs) {
-  sign.addEventListener('click', () => {
-    for (const button of signs) button.setAttribute('aria-pressed', String(button === sign));
-    const name = sign.querySelector('strong').textContent;
-    const alternate = sign.querySelector('small').textContent;
-    const index = Number(sign.dataset.sign) + 1;
-    document.querySelector('.zodiac-reading').textContent = document.documentElement.lang === 'hi'
-      ? name + ' (' + alternate + ') — राशि चक्र में स्थान ' + index + ' / 12।'
-      : alternate + ' (' + name + ') — position ' + index + ' of 12 in the Vedic zodiac.';
+const signButtons = document.querySelectorAll('[data-sign]');
+if (signButtons.length) {
+  let activeSign;
+  let pinnedSign;
+  const panelFor = button => document.getElementById(button.getAttribute('aria-controls'));
+
+  function showSign(button) {
+    if (activeSign && activeSign !== button) {
+      activeSign.setAttribute('aria-expanded', 'false');
+      panelFor(activeSign).hidden = true;
+    }
+    if (pinnedSign !== button) pinnedSign = undefined;
+    if (activeSign === button) return;
+    activeSign = button;
+    if (!button) return;
+    const panel = panelFor(button);
+    button.setAttribute('aria-expanded', 'true');
+    panel.hidden = false;
+    panel.removeAttribute('data-above');
+    if (panel.getBoundingClientRect().bottom > innerHeight - 75 && button.getBoundingClientRect().top > panel.offsetHeight + 12) {
+      panel.setAttribute('data-above', '');
+    }
+  }
+  for (const button of signButtons) {
+    const card = button.closest('.zodiac-card');
+    card.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') showSign(button);
+    });
+    card.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse' && activeSign === button && pinnedSign !== button && !button.matches(':focus-visible')) showSign();
+    });
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible')) showSign(button);
+    });
+    button.addEventListener('blur', () => {
+      if (activeSign === button) showSign();
+    });
+    button.addEventListener('click', () => {
+      if (pinnedSign === button) showSign();
+      else {
+        showSign(button);
+        pinnedSign = button;
+      }
+    });
+  }
+  document.addEventListener('pointerdown', event => {
+    if (activeSign && !activeSign.closest('.zodiac-card').contains(event.target)) showSign();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && activeSign) showSign();
   });
 }
 const booking = document.querySelector('#booking-portal');
