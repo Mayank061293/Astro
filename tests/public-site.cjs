@@ -60,8 +60,15 @@ async function checks() {
     await page.locator('#booking-portal').click();
     await page.waitForURL('https://astrology-automation.web.app/welcome.html#book/matchmaking/matchmaking');
     await page.locator('#bookingForm').waitFor({ state: 'visible' });
-    await page.locator('#serviceSelect').selectOption('matchmaking');
+    assert.equal(await page.locator('#serviceSelect').inputValue(), 'matchmaking');
     assert.equal(await page.locator('#partnerFields').isVisible(), true);
+    await page.goto(new URL('hi/consultation/?service=muhurt', base).href);
+    await page.waitForFunction(() => document.querySelector('#booking-portal').href.endsWith('?lang=hi#book/muhurt/muhurat'));
+    await page.locator('#booking-portal').click();
+    await page.waitForURL('https://astrology-automation.web.app/welcome.html?lang=hi#book/muhurt/muhurat');
+    await page.locator('#bookingForm').waitFor({state:'visible'});
+    assert.equal(await page.locator('#bookingView').getAttribute('lang'), 'hi');
+    assert.equal(await page.locator('#serviceSelect').inputValue(), 'muhurt');
     await page.goto(new URL('payments/', base).href);
     await page.getByRole('link', { name: /Open customer account/ }).click();
     await page.waitForURL('https://astrology-automation.web.app/welcome.html#account');

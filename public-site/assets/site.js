@@ -41,7 +41,9 @@ if ((booking || enquiry) && service) {
       const option = links[service];
       selectedService = option[document.documentElement.lang];
       if (!booking || !option.url) return;
-      booking.href = option.url;
+      const destination = new URL(option.url);
+      if (document.documentElement.lang === 'hi') destination.searchParams.set('lang', 'hi');
+      booking.href = destination.href;
       document.querySelector('#portal-label').textContent += ' · ' + selectedService;
       const item = [...document.querySelectorAll('[data-booking-service]')]
         .find(element => element.dataset.bookingService === service);
