@@ -95,6 +95,22 @@
         "destination": "/pay/",
         "type": 301
       }
+    ],
+    "rewrites": [
+      {
+        "source": "/api/feedback",
+        "function": {
+          "functionId": "publicFeedback",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/site-guidance",
+        "function": {
+          "functionId": "customerAutomationApi",
+          "region": "us-central1"
+        }
+      }
     ]
   }
 }

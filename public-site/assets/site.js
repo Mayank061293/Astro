@@ -70,18 +70,6 @@ if (mapPanel) {
     target.append(frame);
   });
 }
-const feedback = document.querySelector('#feedback-form');
-if (feedback) {
-  feedback.addEventListener('submit', event => {
-    event.preventDefault();
-    const values = new FormData(feedback);
-    const name = String(values.get('name')).trim();
-    const message = String(values.get('feedback')).trim();
-    const publish = values.has('publish') ? 'May publish after review' : 'Private feedback only';
-    const body = [publish, name, message].filter(Boolean).join('\n\n');
-    location.href = 'mailto:' + feedback.dataset.email + '?subject=Website%20feedback&body=' + encodeURIComponent(body);
-  });
-}
 const calendar = document.querySelector('#panchang-grid');
 if (calendar) {
   const hi = document.documentElement.lang === 'hi';

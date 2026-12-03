@@ -32,10 +32,12 @@ For a content rollback, select the previous release in the public site's Firebas
 
 Bookings and My Account are served at `https://www.bharatpatni.com/account/`. Office-issued payment requests opened from My Account use `/pay/`. Existing Firebase identity, customer API and transaction verification are reused. Browser sign-in state is origin-specific, so customers who used the older portal must sign in on www once.
 
-The public build generates the customer views and web assets using `scripts/build-public-customer.cjs`. The booking and account interface supports English and Hindi. Birth Time Rectification, Critical Illness Support and Child-birth Time Enquiry use the office enquiry path. The feedback form prepares an email draft with an optional publication permission. The office reviews the feedback and permission before publishing testimonials.
+The public build generates the customer views and web assets using `scripts/build-public-customer.cjs`. The booking and account interface supports English and Hindi. Birth Time Rectification, Critical Illness Support and Child-birth Time Enquiry use the office enquiry path. Customer feedback is submitted at `/account/#feedback` by a signed-in customer with a verified email. An active owner or admin with a verified email can review it at `/account/#feedback-review`. Selecting **Approve and publish** publishes the text and display name only when the customer gave permission. Private feedback stays in the office queue. The homepage reads the approved public projection.
 
 The homepages select the current date in Asia/Kolkata from the Mumbai Panchang dataset copied from `https://app.bharatpatni.com/data/panchang-2026.json`. For an updated or new-year office calendar, copy its verified `panchang-YYYY.json` into `public-site/assets/` and redeploy. Dates without a source entry show an unavailable message.
 
 ## Maintenance
 
 Update service and legal text in both languages in the generator, regenerate the pages and rerun the checks. Keep the public pages and the linked customer portal's terminology and behaviour aligned. Check the Firebase custom-domain certificate status, Search Console reports and the sitemap after changes that affect routing.
+
+The feedback service is deployed separately with `.\firebase.cmd deploy --only functions:public-site --project astrology-automation --config firebase.site-functions.json --non-interactive`. The popup chat uses bilingual site answers for common questions. Additional AI responses require a signed-in eligible user, explicit consent and an enabled `customerAutomationApi` provider.

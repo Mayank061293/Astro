@@ -144,8 +144,8 @@
   }
   function route() {
     const [view, service, topic] = (location.hash.slice(1) || 'account').split('/');
-    if (view === 'account' && service === 'inbox') { state.tab = 'inbox'; document.querySelectorAll('[data-tab]').forEach(item => item.setAttribute('aria-selected', String(item.dataset.tab === 'inbox'))); renderAccount(); }
-    const active = view === 'account' ? 'accountView' : view === 'book' ? 'bookingView' : ['privacy','terms'].includes(view) ? 'legalView' : 'homeView';
+    if (view === 'account' && ['bookings','reports','payments','profile','inbox'].includes(service)) { state.tab = service; document.querySelectorAll('[data-tab]').forEach(item => item.setAttribute('aria-selected', String(item.dataset.tab === service))); renderAccount(); }
+    const active = ['account','feedback','feedback-review'].includes(view) ? 'accountView' : view === 'book' ? 'bookingView' : ['privacy','terms'].includes(view) ? 'legalView' : 'homeView';
     ['homeView','accountView','bookingView','legalView'].forEach(id => { $(id).hidden = id !== active; });
     if (active === 'bookingView') {
       if (['horoscope','matchmaking','consultation','muhurt'].includes(service)) $('serviceSelect').value = service;

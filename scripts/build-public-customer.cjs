@@ -13,10 +13,13 @@ module.exports = function buildCustomerAssets(root) {
   const account = '<div id="homeView" hidden></div>' + welcome.slice(accountStart, accountEnd)
     .replace(/<p><a class="text-link" href="guidance.html">[^<]+<\/a><\/p>/, '')
     .replace('src="assets/bharat-patni-mark.svg"', 'src="/assets/brand-symbol.webp"')
+    + '<section id="community-account" class="section" hidden></section>'
     + '<div id="status" role="status" aria-live="polite" hidden></div>';
   for (const name of ['customer-locale','customer-catalog','customer-inbox']) copy('js/'+name+'.js','assets/'+name+'.js');
   copy('css/customer-inbox.css','assets/customer-inbox.css');
   const customer = read('js/customer.js')
+    .replace("const active = view === 'account' ?", "const active = ['account','feedback','feedback-review'].includes(view) ?")
+    .replace("view === 'account' && service === 'inbox') { state.tab = 'inbox'; document.querySelectorAll('[data-tab]').forEach(item => item.setAttribute('aria-selected', String(item.dataset.tab === 'inbox')))", "view === 'account' && ['bookings','reports','payments','profile','inbox'].includes(service)) { state.tab = service; document.querySelectorAll('[data-tab]').forEach(item => item.setAttribute('aria-selected', String(item.dataset.tab === service)))")
     .replace("location.hash.slice(1).split('/')", "(location.hash.slice(1) || 'account').split('/')")
     .replace("    $('status').lang = bookingLanguage;", "    document.documentElement.lang = bookingLanguage;\n    for (const link of document.querySelectorAll('.header a[href^=\"/\"], footer a[href^=\"/\"]')) {\n      if (link.classList.contains('language')) continue;\n      const url = new URL(link.href);\n      const pathname = url.pathname.replace(/^\\/hi(?=\\/)/, '');\n      if (pathname === '/account/') {\n        if (bookingLanguage === 'hi') url.searchParams.set('lang','hi');\n        else url.searchParams.delete('lang');\n      } else url.pathname = bookingText(pathname, '/hi' + pathname);\n      link.href = url.pathname + url.search + url.hash;\n    }\n    $('status').lang = bookingLanguage;")
     .replace("$('accountLanguage')?.addEventListener('click', switchLanguage);", "$('accountLanguage')?.addEventListener('click', switchLanguage);\n  document.querySelector('.nav-actions .language')?.addEventListener('click', event => { event.preventDefault(); switchLanguage(); });")
