@@ -81,6 +81,7 @@ for (const lang of ['en','hi']) {
   if (!hi) page('404/', 'Page not found','This page could not be found.',intro(brand,'Page not found','Check the address or return to the homepage.')+btn('/','Return home'),true);
 }
 const bookLinks = Object.fromEntries(services.map(s=>[s[0],{ en:s[2], hi:s[3], url:s[8]?portal+'#book/'+s[8]:null }]));
-fs.writeFileSync(path.join(root,'assets/booking-links.json'),JSON.stringify(bookLinks));
+fs.writeFileSync(path.join(root,'assets/booking-services.json'),JSON.stringify(bookLinks));
+fs.writeFileSync(path.join(root,'assets/booking-links.json'),JSON.stringify(Object.fromEntries(services.filter(s=>s[8]).map(s=>[s[0],portal+'#book/'+s[8]]))));
 fs.writeFileSync(path.join(root,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 fs.writeFileSync(path.join(root,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+pages.map(({current,english,hindi})=>'<url><loc>'+origin+current+'</loc><xhtml:link rel="alternate" hreflang="en" href="'+origin+english+'"/><xhtml:link rel="alternate" hreflang="hi" href="'+origin+hindi+'"/></url>').join('')+'</urlset>');

@@ -35,7 +35,7 @@ const enquiry = document.querySelector('#contact-form');
 const service = new URLSearchParams(location.search).get('service');
 let selectedService;
 if ((booking || enquiry) && service) {
-  fetch('/assets/booking-links.json').then(response => response.ok ? response.json() : null)
+  fetch('/assets/booking-services.json').then(response => response.ok ? response.json() : null)
     .then(links => {
       if (!links || !Object.hasOwn(links, service)) return;
       const option = links[service];
