@@ -98,3 +98,4 @@ exports.publicFeedback = onRequest({ region: 'us-central1', maxInstances: 3, tim
     return res.status(error.status || 500).json({ error: error.status ? error.message : 'unavailable' });
   }
 });
+exports.publicSiteChat = require("./chat").publicSiteChat;

@@ -27,6 +27,7 @@ const db = {
   }
 };
 const handlers = {
+  './chat': {publicSiteChat() {}},
   'firebase-functions/v2/https': {onRequest:(_options, handler)=>handler},
   'firebase-admin/app': {initializeApp(){}},
   'firebase-admin/auth': {getAuth:()=>({verifyIdToken:async uid=>({uid,email_verified:uid!=='unverified'})})},

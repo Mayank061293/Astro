@@ -17,7 +17,14 @@ module.exports = function buildCustomerAssets(root) {
     + '<div id="status" role="status" aria-live="polite" hidden></div>';
   for (const name of ['customer-locale','customer-catalog','customer-inbox']) copy('js/'+name+'.js','assets/'+name+'.js');
   copy('css/customer-inbox.css','assets/customer-inbox.css');
-  const customer = read('js/customer.js')
+  const customerSource = read('js/customer.js');
+  const configBefore = 'const config = ';
+  const configStart = customerSource.indexOf(configBefore);
+  const configEnd = customerSource.indexOf(';', configStart);
+  if (configStart < 0 || configEnd < 0) throw Error('Firebase web client configuration missing');
+  const authConfig = customerSource.slice(configStart + configBefore.length, configEnd);
+  save('assets/site-auth-config.js', 'window.bharatPatniAuthConfig = ' + authConfig + ';');
+  const customer = customerSource
     .replace("const active = view === 'account' ?", "const active = ['account','feedback','feedback-review'].includes(view) ?")
     .replace("view === 'account' && service === 'inbox') { state.tab = 'inbox'; document.querySelectorAll('[data-tab]').forEach(item => item.setAttribute('aria-selected', String(item.dataset.tab === 'inbox')))", "view === 'account' && ['bookings','reports','payments','profile','inbox'].includes(service)) { state.tab = service; document.querySelectorAll('[data-tab]').forEach(item => item.setAttribute('aria-selected', String(item.dataset.tab === service)))")
     .replace("location.hash.slice(1).split('/')", "(location.hash.slice(1) || 'account').split('/')")

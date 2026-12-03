@@ -207,7 +207,7 @@
   const aiLabel = element('label', '', 'help-ai');
   const aiCaption = element('span');
   aiLabel.append(ai, aiCaption);
-  aiLabel.hidden = true;
+  aiLabel.hidden = false;
   form.append(inputLabel, submit, aiLabel);
   dialog.append(header, suggestions, conversation, form);
   document.body.append(launcher, dialog);
@@ -235,11 +235,11 @@
   }
   function drawHelp() {
     launcher.setAttribute('aria-label', t('Open website chat', 'वेबसाइट सहायता चैट खोलें'));
-    heading.textContent = t('Website help', 'वेबसाइट सहायता');
+    heading.textContent = t('Ask Bharat Patni AI', 'भारत पाटनी एआई से पूछें');
     close.setAttribute('aria-label', t('Close chat', 'चैट बंद करें'));
-    inputCaption.textContent = t('Ask about the site or services', 'वेबसाइट या सेवाओं के बारे में पूछें');
+    inputCaption.textContent = t('Ask about the site or Vedic astrology', 'वेबसाइट या वैदिक ज्योतिष के बारे में पूछें');
     submit.textContent = t('Send', 'भेजें');
-    aiCaption.textContent = t('Send this question to AI. Do not include personal details.', 'यह प्रश्न एआई को भेजें। निजी जानकारी शामिल न करें।');
+    aiCaption.textContent = t('Send my question to Google Gemini. I will leave out private details.', 'मेरा प्रश्न Google Gemini को भेजें। मैं निजी जानकारी शामिल नहीं करूँगा।');
     suggestions.replaceChildren();
     for (const item of [topics[1], topics[10], topics[3], topics[2]]) {
       const choice = button(t(...item.title));
@@ -247,33 +247,104 @@
       suggestions.append(choice);
     }
   }
+  let authReady;
+  let subscriber;
+  let chatUser;
+  let history = [];
+  const chatEndpoint = '/api/site-chat';
+  const sdk = 'https://www.gstatic.com/firebasejs/8.10.0/';
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.append(script);
+    });
+  }
+  function getChatAuth() {
+    if (authReady) return authReady;
+    authReady = (async () => {
+      if (!window.firebase) await loadScript(sdk + 'firebase-app.js');
+      if (!firebase.apps.length) {
+        await loadScript('/assets/site-auth-config.js');
+        firebase.initializeApp(window.bharatPatniAuthConfig);
+      }
+      if (!firebase.auth) await loadScript(sdk + 'firebase-auth.js');
+      const instance = firebase.auth();
+      await new Promise(resolve => {
+        subscriber = instance.onAuthStateChanged(user => {
+          if (chatUser && user?.uid !== chatUser) {
+            history = [];
+            conversation.replaceChildren();
+            ai.checked = false;
+          }
+          chatUser = user?.uid;
+          resolve();
+        });
+      });
+      return instance;
+    })().catch(error => {
+      subscriber?.();
+      authReady = undefined;
+      throw error;
+    });
+    return authReady;
+  }
+  const chatErrors = {
+    'verify-email': ['Verify your email in My Account to use AI chat.', 'एआई चैट के लिए मेरा खाता में अपना ईमेल सत्यापित करें।'],
+    'chat-limit': ['The chat limit has been reached. Please try later.', 'चैट की सीमा पूरी हो गई है। बाद में फिर कोशिश करें।'],
+    'chat-slow-down': ['Wait a moment before sending another question.', 'अगला प्रश्न भेजने से पहले थोड़ा रुकें।'],
+    'chat-consent': ['Check the consent box to send your question to Gemini.', 'अपना प्रश्न Gemini को भेजने के लिए सहमति दें।'],
+    'sign-in-required': ['Sign in with a verified email to ask the AI assistant.', 'एआई सहायक से पूछने के लिए सत्यापित ईमेल से साइन इन करें।'],
+    'chat-unavailable': ['AI chat could not answer right now. Try again or use the quick links above.', 'एआई चैट अभी जवाब नहीं दे सकी। फिर कोशिश करें या ऊपर के लिंक देखें।']
+  };
+  function chatError(code) {
+    const box = element('div', '', 'help-reply');
+    box.append(element('p', t(...(chatErrors[code] || chatErrors['chat-unavailable']))));
+    if (code === 'sign-in-required' || code === 'verify-email') {
+      box.append(anchor(t('Open My Account', 'मेरा खाता खोलें'), accountUrl('account')));
+    }
+    conversation.append(box);
+    box.scrollIntoView({ block: 'nearest' });
+  }
   drawHelp();
-  launcher.onclick = async () => {
+  launcher.onclick = () => {
     drawHelp();
     dialog.showModal();
     question.focus();
-    aiLabel.hidden = true;
-    ai.checked = false;
-    if (auth()?.currentUser) {
-      try {
-        const capability = await request('capabilities', {}, '/api/site-guidance');
-        if (dialog.open) aiLabel.hidden = !capability.chat;
-      } catch { /* The website guide remains available without the AI service. */ }
-    }
+    getChatAuth().catch(() => {});
   };
   form.onsubmit = async event => {
     event.preventDefault();
     const message = question.value.trim();
-    if (!message) return;
-    conversation.append(element('p', message, 'help-question'));
-    question.value = '';
-    const topic = topics.find(item => item.keywords.test(message));
-    if (topic || !ai.checked || aiLabel.hidden) { reply(topic); return; }
+    if (!message || submit.disabled) return;
     submit.disabled = true;
+    const oldLabel = submit.textContent;
+    submit.textContent = t('Asking AI…', 'एआई से पूछ रहे हैं…');
     try {
-      const result = await request('chat', { message, consent: true, requestId: crypto.randomUUID() }, '/api/site-guidance');
-      conversation.append(element('p', result.answer, 'help-reply'));
-    } catch { reply(); }
-    finally { submit.disabled = false; }
+      const instance = await getChatAuth();
+      const user = instance.currentUser;
+      if (!user) throw Error('sign-in-required');
+      if (!user.emailVerified) {
+        await user.reload();
+        if (instance.currentUser?.uid !== user.uid) throw Error('sign-in-required');
+        if (!user.emailVerified) throw Error('verify-email');
+        await user.getIdToken(true);
+      }
+      if (!ai.checked) throw Error('chat-consent');
+      const result = await request('chat', { message, history, consent: true, language: hi() ? 'hi' : 'en' }, chatEndpoint);
+      if (instance.currentUser?.uid !== user.uid) return;
+      question.value = '';
+      conversation.append(element('p', message, 'help-question'));
+      const answer = element('article', '', 'help-reply');
+      answer.append(element('strong', t('AI reply', 'एआई का उत्तर')), element('p', result.answer));
+      const related = topics.find(item => item.keywords.test(message));
+      if (related) answer.append(anchor(t(...related.title) + ' →', related.link()));
+      conversation.append(answer);
+      answer.scrollIntoView({ block: 'nearest' });
+      history = [...history, { role: 'user', text: message }, { role: 'model', text: result.answer }].slice(-4);
+    } catch (error) { chatError(error.message); }
+    finally { submit.disabled = false; submit.textContent = oldLabel; }
   };
 })();
