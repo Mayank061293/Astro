@@ -7,7 +7,7 @@ async function run() {
   try {
     const page = await browser.newPage({viewport:{width:390,height:844}});
     for (const [mode, partner] of [['horoscope',false],['matchmaking',true],['muhurt',false],['consultation',false]]) {
-      await page.goto(new URL('welcome.html?lang=hi#book/'+mode,base).href);
+      await page.goto(new URL((process.env.PUBLIC_CUSTOMER ? 'account/' : 'welcome.html') + '?lang=hi#book/'+mode,base).href);
       await page.locator('#authPanel').waitFor({state:'attached'});
       await page.locator('#bookingForm').waitFor({state:'visible'});
       await page.waitForFunction(() => document.getElementById('signOut').hidden && !!window.firebase?.auth());

@@ -37,7 +37,7 @@ async function run() {
       return route.fulfill({ json });
     });
     await page.route('**/portalInboxApi', route => route.fulfill({json: route.request().postDataJSON().action === 'preferences' ? {preferences:{language:'hi'}} : { items: [] }}));
-    await page.goto(new URL('welcome.html?lang=hi#book/matchmaking/matchmaking', base).href);
+    await page.goto(new URL((process.env.PUBLIC_CUSTOMER ? 'account/' : 'welcome.html') + '?lang=hi#book/matchmaking/matchmaking', base).href);
     await page.locator('#bookingForm').waitFor({state:'visible'});
     const draft = page.locator('[name=clientName]');
     await draft.fill('Test draft');

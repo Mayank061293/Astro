@@ -30,9 +30,11 @@ For a content rollback, select the previous release in the public site's Firebas
 
 ## Bookings, payments and contact
 
-Bookings and payments go to the existing customer portal at `https://astrology-automation.web.app/welcome.html`. The customer portal requires a verified account to submit bookings. The office confirms the appointment and fees and issues payment instructions. The public site has no card fields, data writes, Firebase SDK or new Firestore permissions. Birth-time suggestion enquiries go directly to the office because the existing booking form expects an exact time. The contact form opens an email draft and Google Maps loads only when expanded.
+Bookings and My Account are served at `https://www.bharatpatni.com/account/`. Office-issued payment requests opened from My Account use `/pay/`. Existing Firebase identity, customer API and transaction verification are reused. Browser sign-in state is origin-specific, so customers who used the older portal must sign in on www once.
 
-The portal is English-only and anonymous visitors may need to select the service again. Preferences for appointment date and consultation method go in the existing notes field. A live authenticated booking, payment transaction, availability confirmation and email delivery require operational verification by the office.
+The public build generates the customer views and web assets using `scripts/build-public-customer.cjs`. The booking and account interface supports English and Hindi. Birth Time Rectification, Critical Illness Support and Child-birth Time Enquiry use the office enquiry path. The feedback form prepares an email draft with an optional publication permission. The office reviews the feedback and permission before publishing testimonials.
+
+The homepages select the current date in Asia/Kolkata from the Mumbai Panchang dataset copied from `https://app.bharatpatni.com/data/panchang-2026.json`. For an updated or new-year office calendar, copy its verified `panchang-YYYY.json` into `public-site/assets/` and redeploy. Dates without a source entry show an unavailable message.
 
 ## Maintenance
 

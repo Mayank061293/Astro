@@ -9,6 +9,7 @@ const widthList = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920];
 const routes = [
   '', 'about/', 'services/', 'services/birth-chart-reading/', 'services/match-making/',
   'services/muhurt/', 'services/birth-time-suggestion/', 'services/personal-consultation/',
+  'services/marriage-relationship/', 'services/critical-illness-support/', 'services/child-birth-time-enquiry/', 'account/',
   'consultation/', 'payments/', 'contact/', 'privacy/', 'terms/', 'disclaimer/', 'refunds/', 'cookies/'
 ];
 
@@ -23,6 +24,7 @@ async function checks() {
   try {
     for (const locale of ['', 'hi/']) {
       for (const route of routes) {
+        if (route === 'account/') continue;
         const response = await page.goto(new URL(locale + route, base).href);
         assert.equal(response.status(), 200, locale + route);
         assert.ok(await page.locator('h1').isVisible(), locale + route);
@@ -47,7 +49,7 @@ async function checks() {
     await page.locator('.menu > summary').click();
     assert.ok(await page.locator('.menu nav').isVisible());
     await page.locator('.menu .service-menu > summary').click();
-    assert.ok(await page.locator('.menu .service-menu').getByRole('link', { name: 'Birth-Time Suggestion' }).isVisible());
+    assert.ok(await page.locator('.menu .service-menu').getByRole('link', { name: 'Birth Time Rectification' }).isVisible());
     await page.getByRole('button', { name: 'Aries Mesh' }).click();
     assert.match(await page.locator('.zodiac-reading').textContent(), /Mesh/);
     assert.equal(await page.locator('.rim').evaluate(node => getComputedStyle(node).animationName), 'none');
@@ -58,20 +60,20 @@ async function checks() {
     assert.match(await page.locator('#portal-label').textContent(), /Match Making/);
     assert.equal(await page.locator('[data-booking-service][data-selected]').getAttribute('data-booking-service'), 'match-making');
     await page.locator('#booking-portal').click();
-    await page.waitForURL('https://astrology-automation.web.app/welcome.html#book/matchmaking/matchmaking');
+    await page.waitForURL(new URL('account/#book/matchmaking/matchmaking',base).href);
     await page.locator('#bookingForm').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#serviceSelect').inputValue(), 'matchmaking');
     assert.equal(await page.locator('#partnerFields').isVisible(), true);
     await page.goto(new URL('hi/consultation/?service=muhurt', base).href);
     await page.waitForFunction(() => document.querySelector('#booking-portal').href.endsWith('?lang=hi#book/muhurt/muhurat'));
     await page.locator('#booking-portal').click();
-    await page.waitForURL('https://astrology-automation.web.app/welcome.html?lang=hi#book/muhurt/muhurat');
+    await page.waitForURL(new URL('account/?lang=hi#book/muhurt/muhurat',base).href);
     await page.locator('#bookingForm').waitFor({state:'visible'});
     assert.equal(await page.locator('#bookingView').getAttribute('lang'), 'hi');
     assert.equal(await page.locator('#serviceSelect').inputValue(), 'muhurt');
     await page.goto(new URL('payments/', base).href);
     await page.getByRole('link', { name: /Open customer account/ }).click();
-    await page.waitForURL('https://astrology-automation.web.app/welcome.html#account');
+    await page.waitForURL(new URL('account/#account',base).href);
     await page.locator('#authForm').waitFor({ state: 'visible' });
     await page.goto(new URL('contact/', base).href);
     assert.equal(await page.locator('#contact-form').evaluate(form => form.checkValidity()), false);
