@@ -33,7 +33,7 @@ async function run() {
     await page.getByRole('button',{name:'वेबसाइट सहायता चैट खोलें'}).click();
     await page.getByLabel('वेबसाइट या वैदिक ज्योतिष के बारे में पूछें').fill('ईमेल सत्यापित कैसे करें?');
     await page.getByRole('button',{name:'भेजें', exact:true}).click();
-    await page.getByRole('link',{name:'मेरा खाता खोलें'}).waitFor();
+    await page.getByText('अपना प्रश्न Gemini को भेजने के लिए सहमति दें।',{exact:true}).waitFor();
     await page.getByRole('button',{name:'चैट बंद करें'}).click();
     assert.equal(await page.locator('.social-links a').count(),3);
     await page.getByRole('link',{name:'अपनी प्रतिक्रिया दें'}).click();

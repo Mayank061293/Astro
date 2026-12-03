@@ -247,64 +247,27 @@
       suggestions.append(choice);
     }
   }
-  let authReady;
-  let subscriber;
-  let chatUser;
   let history = [];
   const chatEndpoint = '/api/site-chat';
-  const sdk = 'https://www.gstatic.com/firebasejs/8.10.0/';
-  function loadScript(src) {
-    return new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = src;
-      script.onload = resolve;
-      script.onerror = reject;
-      document.head.append(script);
-    });
+  function chatVisitorId() {
+    try {
+      const previous = sessionStorage.getItem('bp-chat-visitor');
+      if (previous) return previous;
+      const id = crypto.randomUUID();
+      sessionStorage.setItem('bp-chat-visitor', id);
+      return id;
+    } catch { return crypto.randomUUID(); }
   }
-  function getChatAuth() {
-    if (authReady) return authReady;
-    authReady = (async () => {
-      if (!window.firebase) await loadScript(sdk + 'firebase-app.js');
-      if (!firebase.apps.length) {
-        await loadScript('/assets/site-auth-config.js');
-        firebase.initializeApp(window.bharatPatniAuthConfig);
-      }
-      if (!firebase.auth) await loadScript(sdk + 'firebase-auth.js');
-      const instance = firebase.auth();
-      await new Promise(resolve => {
-        subscriber = instance.onAuthStateChanged(user => {
-          if (chatUser && user?.uid !== chatUser) {
-            history = [];
-            conversation.replaceChildren();
-            ai.checked = false;
-          }
-          chatUser = user?.uid;
-          resolve();
-        });
-      });
-      return instance;
-    })().catch(error => {
-      subscriber?.();
-      authReady = undefined;
-      throw error;
-    });
-    return authReady;
-  }
+  let visitorId;
   const chatErrors = {
-    'verify-email': ['Verify your email in My Account to use AI chat.', 'एआई चैट के लिए मेरा खाता में अपना ईमेल सत्यापित करें।'],
     'chat-limit': ['The chat limit has been reached. Please try later.', 'चैट की सीमा पूरी हो गई है। बाद में फिर कोशिश करें।'],
     'chat-slow-down': ['Wait a moment before sending another question.', 'अगला प्रश्न भेजने से पहले थोड़ा रुकें।'],
     'chat-consent': ['Check the consent box to send your question to Gemini.', 'अपना प्रश्न Gemini को भेजने के लिए सहमति दें।'],
-    'sign-in-required': ['Sign in with a verified email to ask the AI assistant.', 'एआई सहायक से पूछने के लिए सत्यापित ईमेल से साइन इन करें।'],
     'chat-unavailable': ['AI chat could not answer right now. Try again or use the quick links above.', 'एआई चैट अभी जवाब नहीं दे सकी। फिर कोशिश करें या ऊपर के लिंक देखें।']
   };
   function chatError(code) {
     const box = element('div', '', 'help-reply');
     box.append(element('p', t(...(chatErrors[code] || chatErrors['chat-unavailable']))));
-    if (code === 'sign-in-required' || code === 'verify-email') {
-      box.append(anchor(t('Open My Account', 'मेरा खाता खोलें'), accountUrl('account')));
-    }
     conversation.append(box);
     box.scrollIntoView({ block: 'nearest' });
   }
@@ -313,7 +276,6 @@
     drawHelp();
     dialog.showModal();
     question.focus();
-    getChatAuth().catch(() => {});
   };
   form.onsubmit = async event => {
     event.preventDefault();
@@ -323,18 +285,14 @@
     const oldLabel = submit.textContent;
     submit.textContent = t('Asking AI…', 'एआई से पूछ रहे हैं…');
     try {
-      const instance = await getChatAuth();
-      const user = instance.currentUser;
-      if (!user) throw Error('sign-in-required');
-      if (!user.emailVerified) {
-        await user.reload();
-        if (instance.currentUser?.uid !== user.uid) throw Error('sign-in-required');
-        if (!user.emailVerified) throw Error('verify-email');
-        await user.getIdToken(true);
-      }
       if (!ai.checked) throw Error('chat-consent');
-      const result = await request('chat', { message, history, consent: true, language: hi() ? 'hi' : 'en' }, chatEndpoint);
-      if (instance.currentUser?.uid !== user.uid) return;
+      visitorId ||= chatVisitorId();
+      const response = await fetch(chatEndpoint, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message, history, consent: true, visitorId, language: hi() ? 'hi' : 'en' })
+      });
+      const result = await response.json();
+      if (!response.ok) throw Error(result.error);
       question.value = '';
       conversation.append(element('p', message, 'help-question'));
       const answer = element('article', '', 'help-reply');

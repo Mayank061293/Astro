@@ -8,15 +8,11 @@ async function run() {
     const page = await browser.newPage({viewport:{width:390,height:844}});
     let language;
     const requests = [];
-    await page.route('**/firebase-auth.js',route=>route.fulfill({contentType:'text/javascript',body:`
-      const user = {uid:'preview-ai',emailVerified:true,getIdToken:async()=> 'test-only'};
-      const auth = {currentUser:user,onAuthStateChanged(cb){queueMicrotask(()=>cb(user));return ()=>{};}};
-      firebase.auth=()=>auth;
-    `}));
     await page.route('**/api/site-chat', route => {
       const req = route.request();
-      assert.equal(req.headers().authorization,'Bearer test-only');
+      assert.equal(req.headers().authorization,undefined);
       const body = req.postDataJSON();
+      assert.match(body.visitorId,/^[a-f0-9-]{36}$/i);
       requests.push(body);
       return route.fulfill({ json: { answer: language === 'hi' ? 'वैदिक ज्योतिष में ये अलग अवधारणाएँ हैं।' : 'They describe different parts of a Vedic chart.' } });
     });
@@ -43,7 +39,9 @@ async function run() {
       assert.equal(requests.at(-1).history.length,2);
       assert.equal(requests.at(-1).consent,true);
     }
-    console.log('English/Hindi AI popup, consent, same-domain API and follow-up context passed.');
+    assert.equal(new Set(requests.map(request=>request.visitorId)).size,1);
+    assert.equal(await page.evaluate(()=>typeof window.firebase),'undefined');
+    console.log('Guest Hindi/English chat, consent, session quotas and follow-up context passed.');
   } finally { await browser.close(); }
 }
 run().catch(error=>{console.error(error);process.exitCode=1;});

@@ -1,1 +1,0 @@
-window.bharatPatniAuthConfig = { apiKey: 'AIzaSyD106wvdrJI0PKO93UOWCLRg94pck9O7EU', authDomain: 'astrology-automation.firebaseapp.com', projectId: 'astrology-automation', appId: '1:121376511405:web:f78dbff52d26b22640fd24' };
