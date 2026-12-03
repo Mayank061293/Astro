@@ -7,7 +7,9 @@
   const $ = id => document.getElementById(id);
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const state = { mode: 'login', tab: 'bookings', profile: {}, overview: null, pendingRoute: '', requestId: null, loading: false, epoch: 0 };
-  let bookingLanguage = new URLSearchParams(location.search).get('lang') === 'hi' ? 'hi' : 'en';
+  const locale = window.customerLocale || { language: new URLSearchParams(location.search).get('lang') === 'hi' ? 'hi' : 'en', text: value => value, translated: () => false, localize() {} };
+  let bookingLanguage = locale.language;
+  const ui = locale.text;
   let previousUserId;
   const bookingText = (english, hindi) => bookingLanguage === 'hi' ? hindi : english;
   function showBookingLanguage() {
@@ -27,22 +29,47 @@
     const topic = $('bookingForm').dataset.serviceTopic;
     $('bookingTitle').textContent = bookingText(topic || select.selectedOptions[0].textContent, select.selectedOptions[0].textContent);
   }
-  $('bookingLanguage').onclick = () => {
+  function showPortalLanguage() {
+    locale.language = bookingLanguage;
+    auth.languageCode = bookingLanguage;
+    for (const root of [$('accountView'), document.querySelector('header'), document.querySelector('footer')]) {
+      root.lang = bookingLanguage;
+      locale.localize(root);
+    }
+    const ending = $('accountTermsEnding');
+    if (ending) ending.textContent = bookingText('.', ' से सहमत हैं।');
+    const toggle = $('accountLanguage');
+    if (toggle) {
+      toggle.textContent = bookingText('हिन्दी', 'English');
+      toggle.lang = bookingText('hi', 'en');
+    }
+    $('authSubmit').textContent = ui(state.mode === 'signup' ? 'Create account' : 'Sign in');
+    $('status').lang = bookingLanguage;
+    if (!$('status').hidden) $('status').hidden = true;
+    showBookingLanguage();
+    updateVerificationButton();
+  }
+  function switchLanguage() {
     bookingLanguage = bookingText('hi', 'en');
     const url = new URL(location.href);
     if (bookingLanguage === 'hi') url.searchParams.set('lang', 'hi');
     else url.searchParams.delete('lang');
     history.replaceState(history.state, '', url);
-    showBookingLanguage();
-  };
+    showPortalLanguage();
+    if (!$('legalView').hidden) route();
+  }
+  $('bookingLanguage').onclick = switchLanguage;
+  $('accountLanguage')?.addEventListener('click', switchLanguage);
   let timer;
   function message(text, error = false) {
-    clearTimeout(timer); $('status').textContent = text; $('status').classList.toggle('error', error); $('status').hidden = false;
+    clearTimeout(timer); $('status').textContent = ui(text); $('status').classList.toggle('error', error); $('status').hidden = false;
     timer = setTimeout(() => { $('status').hidden = true; }, error ? 12000 : 7000);
   }
   function friendly(error) {
     const map = { 'auth/email-already-in-use': 'An account already exists for this email. Sign in or reset your password.', 'auth/wrong-password': 'Email or password is incorrect.', 'auth/invalid-login-credentials': 'Email or password is incorrect.', 'auth/user-not-found': 'Email or password is incorrect.', 'auth/too-many-requests': 'Too many attempts. Please try again later.', 'auth/network-request-failed': 'Please check your internet connection.', 'auth/operation-not-allowed': 'Email sign-in is not enabled yet. Please contact the office.' };
-    return map[error.code] || error.message || 'Something went wrong. Please try again.';
+    const known = map[error.code] || error.message;
+    if (bookingLanguage === 'hi' && !locale.translated(known)) return ui('Something went wrong. Please try again.');
+    return ui(known || 'Something went wrong. Please try again.');
   }
   async function api(action, data = {}) {
     const user = auth.currentUser;
@@ -54,7 +81,7 @@
     if (!response.ok) throw new Error(result.error || 'Unable to complete the request.');
     return result;
   }
-  function date(value) { return value ? new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; }
+  function date(value) { return value ? new Date(value).toLocaleDateString(bookingText('en-IN','hi-IN'), { day: 'numeric', month: 'short', year: 'numeric' }) : ''; }
   function empty(title, text, link = true) { return `<div class="empty"><h2>${title}</h2><p>${text}</p>${link ? '<a href="#book" class="button primary">Book a consultation ↗</a>' : ''}</div>`; }
   function fillProfile() {
     const form = $('profileForm');
@@ -62,6 +89,10 @@
     Object.entries(state.profile).forEach(([key, value]) => { if (form.elements.namedItem(key)) form.elements.namedItem(key).value = value; });
   }
   function renderAccount() {
+    renderAccountContent();
+    locale.localize($('accountContent'));
+  }
+  function renderAccountContent() {
     window.customerInbox?.destroy();
     if (!auth.currentUser) return;
     const root = $('accountContent');
@@ -77,14 +108,14 @@
         event.preventDefault(); const button = event.target.querySelector('button'); button.disabled = true;
         try { state.profile = (await api('saveProfile', { profile: Object.fromEntries(new FormData(event.target)) })).profile; message('Profile saved.'); } catch (error) { message(friendly(error), true); } finally { button.disabled = false; }
       });
-      $('deleteAccount').onclick = async () => { if (!confirm('Send an account deletion request to the office?')) return; try { await api('requestDeletion'); message('Deletion request received by the office.'); } catch (error) { message(friendly(error), true); } };
+      $('deleteAccount').onclick = async () => { if (!confirm(ui('Send an account deletion request to the office?'))) return; try { await api('requestDeletion'); message('Deletion request received by the office.'); } catch (error) { message(friendly(error), true); } };
       return;
     }
     if (!state.overview) { root.innerHTML = '<p>Your account could not be loaded.</p><button class="button secondary" id="retryAccount">Retry</button>'; $('retryAccount').onclick = refresh; return; }
     const rows = [...(state.overview[state.tab] || [])].sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
     const labels = { bookings: ['Your next chapter starts here.', 'Your consultation requests will appear here.'], reports: ['Your reports, kept together.', 'After your account is linked, your Horoscope and MatchMaking files appear here. Files hidden by the office are not shown.'], payments: ['No payment requests yet.', 'Confirmed fees and payment requests from the office will appear here.'] };
     if (!rows.length) { root.innerHTML = empty(...labels[state.tab], state.tab === 'bookings'); return; }
-    root.innerHTML = rows.map(row => `<article class="record"><div class="receipt-row"><h3>${escape(row.serviceType || row.title || row.description || 'Consultation payment')}</h3><p>${escape(date(row.createdAt))}${state.tab === 'payments' ? ` · ${escape(row.currency || 'INR')} ${escape(Number(row.amount || 0).toLocaleString('en-IN'))}` : ''}</p>${row.paymentStatus ? `<p>Payment: ${escape(row.paymentStatus)}</p>` : ''}</div><span class="badge">${escape(row.status || 'Pending')}</span>${state.tab === 'reports' || state.tab === 'payments' ? `<button class="button secondary" data-open="${escape(row.id)}">${state.tab === 'reports' ? 'Open report ↗' : 'View payment ↗'}</button>` : ''}</article>`).join('');
+    root.innerHTML = rows.map(row => `<article class="record"><div class="receipt-row"><h3>${escape(row.serviceType || row.title || row.description || 'Consultation payment')}</h3><p>${escape(date(row.createdAt))}${state.tab === 'payments' ? ` · ${escape(row.currency || 'INR')} ${escape(Number(row.amount || 0).toLocaleString('en-IN'))}` : ''}</p>${row.paymentStatus ? `<p><span>Payment:</span> <span>${escape(row.paymentStatus)}</span></p>` : ''}</div><span class="badge">${escape(row.status || 'Pending')}</span>${state.tab === 'reports' || state.tab === 'payments' ? `<button class="button secondary" data-open="${escape(row.id)}">${state.tab === 'reports' ? 'Open report ↗' : 'View payment ↗'}</button>` : ''}</article>`).join('');
     root.querySelectorAll('[data-open]').forEach(button => { button.onclick = async () => {
       button.disabled = true;
       try { const result = await api(state.tab === 'reports' ? 'report' : 'payment', { id: button.dataset.open }); const url = new URL(result.url); if (url.protocol !== 'https:') throw new Error('Invalid document link.'); window.location.assign(result.url); } catch (error) { message(friendly(error), true); button.disabled = false; }
@@ -109,7 +140,13 @@
       const defaults = { clientName: state.profile.fullName, clientPhone: state.profile.phone, person_name: state.profile.fullName, person_dob: state.profile.dob, person_time: state.profile.time, person_city: state.profile.city };
       Object.entries(defaults).forEach(([key,value]) => { if (value && !form.elements[key].value) form.elements[key].value = value; });
     }
-    if (active === 'legalView') {
+    if (active === 'legalView' && bookingLanguage === 'hi') {
+      $('legalView').lang = 'hi';
+      $('legalView').innerHTML = view === 'privacy'
+        ? '<h1>गोपनीयता जानकारी</h1><p>आपके खाते में संपर्क और जन्म विवरण, परामर्श अनुरोध, भुगतान संदर्भ और रिपोर्ट सहेजे जाते हैं। इनका उपयोग आपकी सेवाएँ देने और ग्राहक रिकॉर्ड बनाए रखने के लिए किया जाता है।</p><p>Firebase पहचान सत्यापन और डेटा संग्रहण की सुविधा देता है। रिपोर्ट आपके खाते और अधिकृत कार्यालय कर्मचारियों तक सीमित हैं। पासवर्ड या निजी रिपोर्ट लिंक साझा न करें।</p><p>मेरा खाता में आप अपनी प्रोफ़ाइल बदल सकते हैं या खाता हटाने का अनुरोध कर सकते हैं। गोपनीयता से जुड़े प्रश्न कार्यालय से पूछें। कार्यालय डेटा रखने और हटाने के अनुरोधों की समीक्षा करता है।</p>'
+        : '<h1>सेवा की शर्तें और भुगतान</h1><p>अनुरोध भेजने के बाद कार्यालय परामर्श का विषय, उपलब्धता, शुल्क और अगली प्रक्रिया की पुष्टि करेगा। ज्योतिषीय व्याख्या किसी परिणाम की गारंटी नहीं देती।</p><p>बैंक हस्तांतरण संदर्भ की जाँच कार्यालय करता है। भुगतान संदर्भ भेजने पर भुगतान प्राप्ति की पुष्टि अलग से होती है।</p><p>रद्दीकरण या धनवापसी के लिए अपना बुकिंग संदर्भ लेकर कार्यालय से संपर्क करें। भुगतान से पहले अपनी सेवा की लागू शर्तें जान लें।</p><p>ज्योतिष चिकित्सा, कानूनी या वित्तीय सलाह का विकल्प नहीं है।</p>';
+    } else if (active === 'legalView') {
+      $('legalView').lang = 'en';
       $('legalView').innerHTML = view === 'privacy' ? '<p class="eyebrow">YOUR INFORMATION</p><h1>Privacy information</h1><p>Your account stores contact and birth details, consultation requests, payment references and reports. These are used to provide your requested services and maintain your client record.</p><p>Firebase provides account authentication and data storage. Report access is limited to your account and authorised office users. Do not share account passwords or private report links.</p><p>You can update your profile or request account deletion from My account. Contact the office at bharatpatniastrogler@gmail.com for privacy questions. Retention and deletion requests are reviewed by the office.</p>' : '<p class="eyebrow">CONSULTATIONS</p><h1>Service terms & payments</h1><p>A submitted request is not a confirmed appointment. The office confirms scope, availability, fees and delivery before you pay. Published reports contain interpretive astrological guidance; results are not guaranteed.</p><p>Bank transfer references are subject to office verification. A submitted transaction is not confirmation that payment has been received.</p><p>For cancellation or refund requests, contact bharatpatniastrogler@gmail.com with your booking reference. The office must confirm the cancellation and refund terms applicable to your service before payment.</p><p>Astrological guidance is not a substitute for qualified medical, legal or financial advice.</p>';
     }
     if (active !== 'homeView') window.scrollTo(0,0);
@@ -125,7 +162,7 @@
     grid.innerHTML = [['name','Full name','पूरा नाम','text'],['dob','Date of birth','जन्म तिथि','date'],['time','Local birth time','स्थानीय जन्म समय','time'],['city','Birth city','जन्म का शहर','text'],['country','Birth country','जन्म का देश','text'],['timezone','Birth timezone','जन्म का समय क्षेत्र','text']].map(([key,label,hi,type]) => `<label><span data-booking-hi="${hi}">${label}</span><input name="${prefix}_${key}" type="${type}" required maxlength="${key === 'timezone' ? 80 : key === 'country' ? 100 : 160}" ${type === 'date' ? `min="1850-01-01" max="${new Date().toISOString().slice(0,10)}"` : ''} value="${key === 'country' ? 'India' : key === 'timezone' ? 'Asia/Kolkata' : ''}"></label>`).join('');
   });
   document.querySelectorAll('[data-auth]').forEach(button => { button.onclick = () => {
-    state.mode = button.dataset.auth; document.querySelectorAll('[data-auth]').forEach(item => item.classList.toggle('active', item === button)); $('signupName').hidden = state.mode !== 'signup'; $('signupName').querySelector('input').required = state.mode === 'signup'; $('authSubmit').textContent = state.mode === 'signup' ? 'Create account' : 'Sign in'; $('authForm').elements.password.autocomplete = state.mode === 'signup' ? 'new-password' : 'current-password';
+    state.mode = button.dataset.auth; document.querySelectorAll('[data-auth]').forEach(item => item.classList.toggle('active', item === button)); $('signupName').hidden = state.mode !== 'signup'; $('signupName').querySelector('input').required = state.mode === 'signup'; $('authSubmit').textContent = ui(state.mode === 'signup' ? 'Create account' : 'Sign in'); $('authForm').elements.password.autocomplete = state.mode === 'signup' ? 'new-password' : 'current-password';
   }; });
   $('authForm').onsubmit = async event => {
     event.preventDefault(); $('authSubmit').disabled = true;
@@ -148,7 +185,8 @@
   function updateVerificationButton(){
     const remaining=Math.max(0,Math.ceil((verificationUntil()-Date.now())/1000));
     $('sendVerification').disabled=verificationBusy || remaining>0;
-    $('sendVerification').textContent=remaining ? `Resend available in ${Math.ceil(remaining/60)} min` : 'Send verification email';
+    const minutes = Math.ceil(remaining/60);
+    $('sendVerification').textContent=remaining ? bookingText(`Resend available in ${minutes} min`, `${minutes} मिनट बाद दोबारा भेजें`) : ui('Send verification email');
   }
   async function checkEmailVerification(showMessage=true){
     const user=auth.currentUser;if(!user)return;
@@ -225,7 +263,9 @@
     }
     previousUserId = user?.uid;
   });
-  window.addEventListener('hashchange', route); route();
+  window.addEventListener('hashchange', route);
+  showPortalLanguage();
+  route();
   if (window.Capacitor?.isNativePlatform()) {
     document.body.classList.add('native-app'); const nav = document.createElement('nav'); nav.className = 'mobile-bottom-nav'; nav.setAttribute('aria-label','App navigation'); nav.innerHTML = '<a href="#home">Home</a><a href="#book">Consult</a><a href="#account">My account</a>'; document.body.append(nav);
     if (!location.hash) location.hash = 'account';
