@@ -19,7 +19,7 @@ async function run() {
     for (language of ['en','hi']) {
       const hi = language === 'hi';
       await page.goto(new URL(hi ? '/hi/' : '/',base).href);
-      await page.getByRole('button',{name:hi ? 'वेबसाइट सहायता चैट खोलें' : 'Open website chat'}).click();
+      await page.getByRole('button',{name:hi ? 'ज्योतिष एआई से पूछें' : 'Ask Astro AI'}).click();
       const field = page.getByLabel(hi ? 'वेबसाइट या वैदिक ज्योतिष के बारे में पूछें' : 'Ask about the site or Vedic astrology');
       const send = page.getByRole('button',{name:hi ? 'भेजें' : 'Send',exact:true});
       const consent = page.getByRole('checkbox',{name:/Google Gemini/});

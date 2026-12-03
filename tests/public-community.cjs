@@ -25,12 +25,12 @@ async function run() {
     }
     for(const path of links) assert.equal((await page.request.get(new URL(path,base).href)).status(), 200, path);
     await page.goto(base.href);
-    await page.getByRole('button',{name:'Open website chat'}).click();
-    await page.getByRole('button',{name:'Create an account'}).click();
+    await page.getByRole('button',{name:'Ask Astro AI'}).click();
+    await page.getByText('How do I create an account?',{exact:true}).click();
     assert.ok(await page.getByRole('link',{name:'Create an account →'}).isVisible());
     await page.getByRole('button',{name:'Close chat'}).click();
     await page.goto(new URL('/hi/',base).href);
-    await page.getByRole('button',{name:'वेबसाइट सहायता चैट खोलें'}).click();
+    await page.getByRole('button',{name:'ज्योतिष एआई से पूछें'}).click();
     await page.getByLabel('वेबसाइट या वैदिक ज्योतिष के बारे में पूछें').fill('ईमेल सत्यापित कैसे करें?');
     await page.getByRole('button',{name:'भेजें', exact:true}).click();
     await page.getByText('अपना प्रश्न Gemini को भेजने के लिए सहमति दें।',{exact:true}).waitFor();

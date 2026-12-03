@@ -180,8 +180,17 @@
       document.querySelector(selector)?.addEventListener('click', () => route());
     }
   }
-  const launcher = button('?', 'button help-launcher');
+  const launcher = button('', 'help-launcher');
+  const launcherIcon = element('span', '', 'help-launcher-icon');
+  launcherIcon.setAttribute('aria-hidden', 'true');
+  launcherIcon.append(element('span', '✦', 'help-launcher-star'));
+  const launcherLabel = element('span', '', 'help-launcher-label');
+  launcher.append(launcherIcon, launcherLabel);
+  launcher.setAttribute('aria-haspopup', 'dialog');
+  launcher.setAttribute('aria-controls', 'site-help');
+  launcher.setAttribute('aria-expanded', 'false');
   const dialog = element('dialog', '', 'help-dialog');
+  dialog.id = 'site-help';
   const heading = element('h2');
   heading.id = 'site-help-title';
   dialog.setAttribute('aria-labelledby', heading.id);
@@ -189,7 +198,12 @@
   const close = button('×');
   close.onclick = () => dialog.close();
   header.append(heading, close);
+  const introduction = element('p', '', 'help-intro');
+  const faq = element('details', '', 'help-faq');
+  faq.open = true;
+  const faqTitle = element('summary');
   const suggestions = element('div', '', 'help-suggestions');
+  faq.append(faqTitle, suggestions);
   const conversation = element('div', '', 'help-conversation');
   conversation.setAttribute('role', 'log');
   conversation.setAttribute('aria-live', 'polite');
@@ -209,7 +223,7 @@
   aiLabel.append(ai, aiCaption);
   aiLabel.hidden = false;
   form.append(inputLabel, submit, aiLabel);
-  dialog.append(header, suggestions, conversation, form);
+  dialog.append(header, introduction, faq, conversation, form);
   document.body.append(launcher, dialog);
 
   const topics = [
@@ -226,25 +240,33 @@
     { keywords:/book|appointment|consult|परामर्श|बुक|अपॉइंट/i, title:['Book a consultation','परामर्श बुक करें'], text:['Choose a service on the consultation page. Sign in with a verified email, complete the form and wait for the office to confirm the appointment.','परामर्श पृष्ठ पर सेवा चुनें। सत्यापित ईमेल से साइन इन करें, फ़ॉर्म भरें और कार्यालय की पुष्टि की प्रतीक्षा करें।'], link:()=>publicUrl('consultation/') },
     { keywords:/contact|call|location|office|address|संपर्क|फ़ोन|कार्यालय|पता/i, title:['Contact the office','कार्यालय से संपर्क करें'], text:['The office is at 1002 Victoria Urbane, 12 Park Road, Indore. Call, email or get directions on the Contact page.','कार्यालय 1002 विक्टोरिया अर्बेन, 12 पार्क रोड, इंदौर में है। संपर्क पृष्ठ पर फ़ोन, ईमेल और दिशाएँ उपलब्ध हैं।'], link:()=>publicUrl('contact/') }
   ];
-  function reply(topic) {
-    const response = element('article', '', 'help-reply');
-    response.append(element('p', topic ? t(...topic.text) : t('I can help you find booking, account, Panchang, payment and service information. Try one of the topics above, or contact the office for a personal question.', 'मैं बुकिंग, खाता, पंचांग, भुगतान और सेवाओं की जानकारी ढूँढने में मदद कर सकता हूँ। ऊपर कोई विषय चुनें या निजी प्रश्न के लिए कार्यालय से संपर्क करें।')));
-    response.append(topic ? anchor(t(...topic.title) + ' →', topic.link()) : anchor(t('Contact the office','कार्यालय से संपर्क करें'), publicUrl('contact/')));
-    conversation.append(response);
-    response.scrollIntoView({block:'nearest'});
-  }
+  const faqQuestions = [
+    ['Create an account', 'How do I create an account?', 'मैं खाता कैसे बनाऊँ?'],
+    ['Book a consultation', 'How do I book a consultation?', 'परामर्श कैसे बुक करूँ?'],
+    ['Verify email', 'How do I verify my email?', 'ईमेल कैसे सत्यापित करूँ?'],
+    ['Personal Kundli', 'What do I need for a Kundli reading?', 'कुंडली परामर्श के लिए क्या चाहिए?'],
+    ['Today’s Panchang', 'Where can I find today’s Panchang?', 'आज का पंचांग कहाँ देखें?'],
+    ['My reports', 'Where can I see my reports?', 'अपनी रिपोर्ट कहाँ देखें?']
+  ];
   function drawHelp() {
-    launcher.setAttribute('aria-label', t('Open website chat', 'वेबसाइट सहायता चैट खोलें'));
+    launcherLabel.textContent = t('Ask Astro AI', 'ज्योतिष एआई से पूछें');
+    launcher.setAttribute('aria-label', t('Ask Astro AI', 'ज्योतिष एआई से पूछें'));
+    introduction.textContent = t('Browse the FAQs or ask your own question in Hindi or English.', 'अक्सर पूछे जाने वाले सवाल देखें या हिन्दी और अंग्रेज़ी में अपना सवाल पूछें।');
+    faqTitle.textContent = t('Frequently asked questions', 'अक्सर पूछे जाने वाले सवाल');
     heading.textContent = t('Ask Bharat Patni AI', 'भारत पाटनी एआई से पूछें');
     close.setAttribute('aria-label', t('Close chat', 'चैट बंद करें'));
     inputCaption.textContent = t('Ask about the site or Vedic astrology', 'वेबसाइट या वैदिक ज्योतिष के बारे में पूछें');
     submit.textContent = t('Send', 'भेजें');
     aiCaption.textContent = t('Send my question to Google Gemini. I will leave out private details.', 'मेरा प्रश्न Google Gemini को भेजें। मैं निजी जानकारी शामिल नहीं करूँगा।');
     suggestions.replaceChildren();
-    for (const item of [topics[1], topics[10], topics[3], topics[2]]) {
-      const choice = button(t(...item.title));
-      choice.onclick = () => reply(item);
-      suggestions.append(choice);
+    for (const [title, english, hindi] of faqQuestions) {
+      const topic = topics.find(item => item.title[0] === title);
+      const details = element('details', '', 'help-faq-item');
+      const summary = element('summary', t(english, hindi));
+      const answer = element('div', '', 'help-faq-answer');
+      answer.append(element('p', t(...topic.text)), anchor(t(...topic.title) + ' →', topic.link()));
+      details.append(summary, answer);
+      suggestions.append(details);
     }
   }
   let history = [];
@@ -275,8 +297,13 @@
   launcher.onclick = () => {
     drawHelp();
     dialog.showModal();
-    question.focus();
+    launcher.setAttribute('aria-expanded', 'true');
+    close.focus();
   };
+  dialog.addEventListener('close', () => {
+    launcher.setAttribute('aria-expanded', 'false');
+    launcher.focus();
+  });
   form.onsubmit = async event => {
     event.preventDefault();
     const message = question.value.trim();
