@@ -31,20 +31,29 @@ for (const sign of signs) {
   });
 }
 const booking = document.querySelector('#booking-portal');
+const enquiry = document.querySelector('#contact-form');
 const service = new URLSearchParams(location.search).get('service');
-if (booking && service) {
+let selectedService;
+if ((booking || enquiry) && service) {
   fetch('/assets/booking-links.json').then(response => response.ok ? response.json() : null)
     .then(links => {
-      if (links && Object.hasOwn(links, service)) booking.href = links[service];
+      if (!links || !Object.hasOwn(links, service)) return;
+      const option = links[service];
+      selectedService = option[document.documentElement.lang];
+      if (!booking || !option.url) return;
+      booking.href = option.url;
+      document.querySelector('#portal-label').textContent += ' · ' + selectedService;
+      const item = [...document.querySelectorAll('[data-booking-service]')]
+        .find(element => element.dataset.bookingService === service);
+      item?.setAttribute('data-selected', '');
     }).catch(() => {});
 }
-const enquiry = document.querySelector('#contact-form');
 if (enquiry) {
   enquiry.addEventListener('submit', event => {
     event.preventDefault();
     const values = new FormData(enquiry);
     const body = String(values.get('name')).trim() + '\n\n' + String(values.get('message')).trim();
-    location.href = 'mailto:bharatpatniastrogler@gmail.com?subject=' + encodeURIComponent('Website enquiry') + '&body=' + encodeURIComponent(body);
+    location.href = 'mailto:bharatpatniastrogler@gmail.com?subject=' + encodeURIComponent(selectedService ? 'Website enquiry — ' + selectedService : 'Website enquiry') + '&body=' + encodeURIComponent(body);
   });
 }
 const mapPanel = document.querySelector('.map');

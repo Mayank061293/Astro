@@ -44,8 +44,10 @@ async function checks() {
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(base);
-    await page.locator('.menu summary').click();
+    await page.locator('.menu > summary').click();
     assert.ok(await page.locator('.menu nav').isVisible());
+    await page.locator('.menu .service-menu > summary').click();
+    assert.ok(await page.locator('.menu .service-menu').getByRole('link', { name: 'Birth-Time Suggestion' }).isVisible());
     await page.getByRole('button', { name: 'Aries Mesh' }).click();
     assert.match(await page.locator('.zodiac-reading').textContent(), /Mesh/);
     assert.equal(await page.locator('.rim').evaluate(node => getComputedStyle(node).animationName), 'none');
@@ -53,6 +55,8 @@ async function checks() {
     assert.equal(await page.locator('html').getAttribute('lang'), 'hi');
     await page.goto(new URL('consultation/?service=match-making', base).href);
     await page.waitForFunction(() => document.querySelector('#booking-portal').href.endsWith('#book/matchmaking/matchmaking'));
+    assert.match(await page.locator('#portal-label').textContent(), /Match Making/);
+    assert.equal(await page.locator('[data-booking-service][data-selected]').getAttribute('data-booking-service'), 'match-making');
     await page.locator('#booking-portal').click();
     await page.waitForURL('https://astrology-automation.web.app/welcome.html#book/matchmaking/matchmaking');
     await page.locator('#bookingForm').waitFor({ state: 'visible' });
