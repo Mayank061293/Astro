@@ -6,7 +6,9 @@ const { chromium, devices } = require('playwright');
 const [base, output] = process.argv.slice(2);
 if (!base) throw Error('Pass a Firebase preview URL or production origin.');
 const widthList = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920];
+const rashiNames = ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
 const routes = [
+  'blog/', ...rashiNames.map(name=>'rashi/'+name+'/'),
   '', 'about/', 'services/', 'services/birth-chart-reading/', 'services/match-making/',
   'services/muhurt/', 'services/birth-time-suggestion/', 'services/personal-consultation/',
   'services/marriage-relationship/', 'services/critical-illness-support/', 'services/child-birth-time-enquiry/', 'account/',

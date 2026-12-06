@@ -99,3 +99,4 @@ exports.publicFeedback = onRequest({ region: 'us-central1', maxInstances: 3, tim
   }
 });
 exports.publicSiteChat = require("./chat").publicSiteChat;
+exports.websiteDesk = require("./website-desk")({ signedIn, requireReviewer, review });

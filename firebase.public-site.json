@@ -110,6 +110,13 @@
           "functionId": "publicSiteChat",
           "region": "us-central1"
         }
+      },
+      {
+        "source": "/api/website",
+        "function": {
+          "functionId": "websiteDesk",
+          "region": "us-central1"
+        }
       }
     ]
   }

@@ -27,6 +27,7 @@ const db = {
   }
 };
 const handlers = {
+  './website-desk': ()=>()=>{},
   './chat': {publicSiteChat() {}},
   'firebase-functions/v2/https': {onRequest:(_options, handler)=>handler},
   'firebase-admin/app': {initializeApp(){}},

@@ -41,3 +41,13 @@ The homepages select the current date in Asia/Kolkata from the Mumbai Panchang d
 Update service and legal text in both languages in the generator, regenerate the pages and rerun the checks. Keep the public pages and the linked customer portal's terminology and behaviour aligned. Check the Firebase custom-domain certificate status, Search Console reports and the sitemap after changes that affect routing.
 
 The feedback service is deployed separately with `.\firebase.cmd deploy --only functions:public-site --project astrology-automation --config firebase.site-functions.json --non-interactive`. The popup chat uses bilingual site answers for common questions. Typed AI questions use the dedicated `publicSiteChat` function, a billing-disabled Gemini project and the server-only `PUBLIC_CHAT_GEMINI_KEY` secret. Visitors can use AI chat without an account after giving consent. The browser keeps the last four conversation turns for follow-up questions and sends them to Gemini with each request. The API stores usage counters, not conversation text. The website enforces per-browser-session and site-wide daily usage limits.
+
+## Website management
+
+Open **Website management** from Client & Operations in the office dashboard, or go directly to `https://app.bharatpatni.com/website.html`. The module reuses Firebase sign-in and allows only active owners and admins with verified email to read or change office data.
+
+- **Enquiries & callbacks** includes the form details, requested service, callback preference, status and office note. The public form returns a reference and saves the request in the office queue. Follow-up calls are made by the office.
+- **Blog posts** accepts a title and article body in English, Hindi or both. Save a draft, publish or return a published post to draft. Drafts are private. The public Blog page renders the authored language and uses the available language when a translation is missing.
+- **Testimonials** shows the pending queue and published entries. Approval requires customer publication consent. An office reviewer can also unpublish a testimonial.
+
+The website service deploys independently with `.\firebase.cmd deploy --only functions:public-site:websiteDesk --project astrology-automation --config firebase.site-functions.json --non-interactive`. Public Hosting uses the public-site preview workflow. To deploy the office module, run `node scripts/deploy-website-desk.cjs preview` from the repo root. Test the preview before running `node scripts/deploy-website-desk.cjs promote`. The script retains deployed office files and changes the dashboard navigation entry plus three module files. It checks the office site release version before promotion. The previous Hosting version is recorded for rollback.
