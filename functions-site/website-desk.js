@@ -83,7 +83,7 @@ async function listEnquiries(body) {
   }).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)))};
 }
 
-module.exports = function websiteDesk({ signedIn, requireReviewer, review }) {
+module.exports = function websiteDesk({ signedIn, requireOfficeRole, review }) {
   return onRequest({region:'us-central1',maxInstances:4,timeoutSeconds:20,cors:['https://app.bharatpatni.com', /^https:\/\/astrology-automation--website-desk-[a-z0-9]+\.web\.app$/]},async(req,res)=>{
     res.set('Cache-Control','no-store');
     try {
@@ -93,7 +93,7 @@ module.exports = function websiteDesk({ signedIn, requireReviewer, review }) {
       const body=req.body||{};
       if(body.action==='submitEnquiry') return res.json(await submit(body));
       const user=await signedIn(req);
-      await requireReviewer(user);
+      await requireOfficeRole(user);
       if(body.action==='staff') return res.json({authorized:true});
       if(body.action==='blogs') {
         const batch=await posts.orderBy('updatedAt','desc').limit(120).get();

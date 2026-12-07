@@ -48,14 +48,14 @@ async function submit(user, body) {
   return { received: true };
 }
 
-async function requireReviewer(user) {
-  if (!user.email_verified) throw fail(403, 'office-only');
+async function requireOfficeRole(user, code = 'office-role-required') {
   const profile = (await db.collection('adminUsers').doc(user.uid).get()).data();
-  if (profile?.status !== 'active' || !['owner', 'admin'].includes(profile.role)) throw fail(403, 'office-only');
+  if (profile?.status !== 'active' || !['owner', 'admin'].includes(profile.role)) {
+    throw fail(403, code);
+  }
 }
 
 async function review(user, body) {
-  await requireReviewer(user);
   if (body.action === 'queue') {
     const batch = await feedback.where('status', '==', 'pending').limit(100).get();
     return { items: batch.docs.map(doc => ({ id: doc.id, name: doc.get('name'), message: doc.get('message'), consent: doc.get('consent') })) };
@@ -91,7 +91,11 @@ exports.publicFeedback = onRequest({ region: 'us-central1', maxInstances: 3, tim
     const body = req.body || {};
     const user = await signedIn(req);
     if (body.action === 'submit') return res.json(await submit(user, body));
-    if (['queue','approve','decline'].includes(body.action)) return res.json(await review(user, body));
+    if (['queue','approve','decline'].includes(body.action)) {
+      if (!user.email_verified) throw fail(403, 'office-only');
+      await requireOfficeRole(user, 'office-only');
+      return res.json(await review(user, body));
+    }
     throw fail(400, 'invalid-input');
   } catch (error) {
     if (!error.status) console.error('Feedback request failed', error.code || 'internal');
@@ -99,4 +103,4 @@ exports.publicFeedback = onRequest({ region: 'us-central1', maxInstances: 3, tim
   }
 });
 exports.publicSiteChat = require("./chat").publicSiteChat;
-exports.websiteDesk = require("./website-desk")({ signedIn, requireReviewer, review });
+exports.websiteDesk = require("./website-desk")({ signedIn, requireOfficeRole, review });

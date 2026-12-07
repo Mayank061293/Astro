@@ -1,5 +1,17 @@
 (() => {
   'use strict';
+  const frame = window.frameElement;
+  if (!frame) {
+    location.replace('/dashboard.html#website-management-panel');
+    return;
+  }
+  {
+    document.body.classList.add('inside-dashboard');
+    new ResizeObserver(() => {
+      const height = document.querySelector('main').getBoundingClientRect().height;
+      if (height > 0) frame.style.height = Math.ceil(height) + 'px';
+    }).observe(document.querySelector('main'));
+  }
   const $=id=>document.getElementById(id);
   if(!window.firebase){$('status').textContent='Could not load office sign-in. Reload and try again.';return;}
   firebase.initializeApp({
@@ -33,6 +45,7 @@
   }
   function explain(e){return {
     'office-only':'An active owner or admin account with a verified email is required.',
+    'office-role-required':'Your office profile needs an active Owner or Admin role to manage the website.',
     'sign-in-required':'Sign in again to continue.',
     'invalid-input':'Check the required fields and their lengths.',
     'version-conflict':'This post changed in another session. Reload its latest version before saving.',
@@ -182,13 +195,17 @@
   signOut.onclick=()=>auth.signOut().catch(e=>msg(explain(e)));
   for(const tab of tabs)tab.onclick=()=>change(tab.dataset.view);
   window.addEventListener('beforeunload',event=>{if(draftDirty){event.preventDefault();event.returnValue='';}});
-  auth.onAuthStateChanged(async user=>{
+  async function checkAccess(user){
     const version=++generation;
     pane.replaceChildren();draftDirty=false;
     workspace.hidden=true;signOut.hidden=!user;signIn.hidden=!!user;
     if(!user){msg('');return;}
     msg('Checking office access…');
     try{await api('staff');if(version!==generation)return;workspace.hidden=false;await load();}
-    catch(e){if(version===generation)msg(explain(e));}
-  });
+    catch(e){
+      if(version!==generation)return;
+      msg(explain(e));
+    }
+  }
+  auth.onAuthStateChanged(checkAccess);
 })();

@@ -39,8 +39,25 @@ async function main() {
   const liveDashboard = await fetch('https://app.bharatpatni.com/dashboard.html?website-preview='+current.name.split('/').pop()).then(response=>{if(!response.ok)throw Error('Could not read live dashboard'); return response.text();});
   const anchor = '<button class="nav-btn" onclick="openCustomerAccounts()">Customer Accounts</button>';
   if(!liveDashboard.includes(anchor))throw Error('Dashboard nav anchor not found');
-  const dashboard = liveDashboard.includes('href="/website.html"') ? liveDashboard : liveDashboard.replace(anchor,anchor+'\n<a class="nav-btn" href="/website.html" style="display:block;text-decoration:none">Website management</a>');
-  for (const file of ['/dashboard.html','/website.html','/website-desk.css','/website-desk.js']) {
+  const quickGrid = '<div class="quick-access-grid">';
+  if (!liveDashboard.includes(quickGrid)) throw Error('Quick Access grid not found');
+  const dashboardSource = fs.readFileSync('public/dashboard.html', 'utf8');
+  const customerSection = '<section id="customer-accounts"';
+  if (!liveDashboard.includes(customerSection)) throw Error('Customer Accounts section not found');
+  const websitePanel = dashboardSource.match(/<section id="website-management-panel"[^\n]+<\/section>/)?.[0];
+  const sidebarButton = dashboardSource.match(/<button class="nav-btn" id="website-management"[^\n]+<\/button>/)?.[0];
+  const quickCard = dashboardSource.match(/<button class="quick-launch-card" id="quick-website-management"[\s\S]*?<\/button>/)?.[0];
+  if (!websitePanel || !sidebarButton || !quickCard) throw Error('Website Management dashboard markup missing');
+  const dashboard = liveDashboard
+    .replace(/\n<a class="nav-btn" href="\/website\.html"[^>]*>Website management<\/a>/, '')
+    .replace(/\n<button class="nav-btn" id="website-management"[^>]*>Website Management<\/button>/, '')
+    .replace(/\n<button class="quick-launch-card" id="quick-website-management"[^>]*>[\s\S]*?<\/button>/, '')
+    .replace(/\n<section id="website-management-panel"[^\n]+<\/section>/, '')
+    .replace(anchor, anchor + '\n' + sidebarButton)
+    .replace(quickGrid, quickGrid + '\n' + quickCard)
+    .replace(customerSection, websitePanel + '\n' + customerSection);
+  const updatedFiles = ['/dashboard.html','/website.html','/website-desk-panel.html','/website-desk.css','/website-desk.js'];
+  for (const file of updatedFiles) {
     const data = zlib.gzipSync(file==='/dashboard.html'?Buffer.from(dashboard):fs.readFileSync('office-website'+file),{level:9});
     const hash = crypto.createHash('sha256').update(data).digest('hex');
     files[file] = hash;
@@ -58,7 +75,7 @@ async function main() {
   await hosting.createRelease(site,site,channel,version,{message:'Website management preview'});
   fs.mkdirSync(pathUtil.dirname(backup),{recursive:true});
   fs.writeFileSync(backup, JSON.stringify({previous:current.name,preview:version,url:preview.url},null,2));
-  console.log(JSON.stringify({version,url:preview.url,files:Object.keys(files).length,changed:['/dashboard.html','/website.html','/website-desk.css','/website-desk.js']}));
+  console.log(JSON.stringify({version,url:preview.url,files:Object.keys(files).length,changed:updatedFiles}));
 }
 main().catch(error=>{console.error(error.message);process.exitCode=1});
 
