@@ -48,7 +48,7 @@ async function main() {
   const sidebarButton = dashboardSource.match(/<button class="nav-btn" id="website-management"[^\n]+<\/button>/)?.[0];
   const quickCard = dashboardSource.match(/<button class="quick-launch-card" id="quick-website-management"[\s\S]*?<\/button>/)?.[0];
   if (!websitePanel || !sidebarButton || !quickCard) throw Error('Website Management dashboard markup missing');
-  const dashboard = liveDashboard
+  let dashboard = liveDashboard
     .replace(/\n<a class="nav-btn" href="\/website\.html"[^>]*>Website management<\/a>/, '')
     .replace(/\n<button class="nav-btn" id="website-management"[^>]*>Website Management<\/button>/, '')
     .replace(/\n<button class="quick-launch-card" id="quick-website-management"[^>]*>[\s\S]*?<\/button>/, '')
@@ -57,8 +57,21 @@ async function main() {
     .replace(quickGrid, quickGrid + '\n' + quickCard)
     .replace(customerSection, websitePanel + '\n' + customerSection);
   const updatedFiles = ['/dashboard.html','/website.html','/website-desk-panel.html','/website-desk.css','/website-desk.js'];
+  const dashboardAssets = ['/js/modules/whatsapp.js', '/images/whatsapp/birthday.png'];
+  if (process.argv.includes('--birthday')) {
+    const comparison = /<details[^>]*>\s*<summary[^>]*>Compare with a second Grah\/Rashi filter<\/summary>[\s\S]*?<\/details>/;
+    const script = /<script src="js\/modules\/whatsapp\.js\?[^"]+"><\/script>/;
+    if (!comparison.test(dashboard) || !script.test(dashboard)) {
+      throw Error('Birthday script or horoscope comparison markup missing');
+    }
+    const comparisonMarkup = fs.readFileSync('office-website/horoscope-comparison.html', 'utf8').trim();
+    dashboard = dashboard.replace(comparison, () => comparisonMarkup)
+      .replace(script, '<script src="js/modules/whatsapp.js?v=20261207birthday"></script>');
+    updatedFiles.push(...dashboardAssets);
+  }
   for (const file of updatedFiles) {
-    const data = zlib.gzipSync(file==='/dashboard.html'?Buffer.from(dashboard):fs.readFileSync('office-website'+file),{level:9});
+    const root = dashboardAssets.includes(file) ? 'public' : 'office-website';
+    const data = zlib.gzipSync(file==='/dashboard.html'?Buffer.from(dashboard):fs.readFileSync(root+file),{level:9});
     const hash = crypto.createHash('sha256').update(data).digest('hex');
     files[file] = hash;
     uploads.set(hash,data);
